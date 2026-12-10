@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.IDLAExercisesSharpness.Challenge",
+  "solution_module": "LaplacianGrowthAudit.IDLAExercisesSharpness.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.IDLAExercisesSharpness.x_quadraticexponent",
+    "LaplacianGrowthAudit.IDLAExercisesSharpness.x_sidereal"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

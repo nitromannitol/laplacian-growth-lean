@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleScalingExercisesMeanValue.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleScalingExercisesMeanValue.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleScalingExercisesMeanValue.x_discretemeanvalue"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

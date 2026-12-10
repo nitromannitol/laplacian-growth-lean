@@ -1,0 +1,17 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DiscretePotentialExercisesGreen.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DiscretePotentialExercisesGreen.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DiscretePotentialExercisesGreen.x_finite_resistance_escape",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesGreen.x_imageoflaplacian",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesGreen.x_laplacianofgreenkernel",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesGreen.x_probecoordinates"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

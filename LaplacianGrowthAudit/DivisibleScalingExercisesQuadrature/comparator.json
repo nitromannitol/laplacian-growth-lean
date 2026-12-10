@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleScalingExercisesQuadrature.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleScalingExercisesQuadrature.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleScalingExercisesQuadrature.x_boundarypath",
+    "LaplacianGrowthAudit.DivisibleScalingExercisesQuadrature.x_divisible_quadrature"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

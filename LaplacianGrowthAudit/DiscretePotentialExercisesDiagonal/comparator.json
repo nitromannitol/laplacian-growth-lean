@@ -1,0 +1,16 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DiscretePotentialExercisesDiagonal.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DiscretePotentialExercisesDiagonal.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DiscretePotentialExercisesDiagonal.x_2dreturn",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesDiagonal.x_diagonal_reflection",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesDiagonal.x_greedy_descent_can_fail"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

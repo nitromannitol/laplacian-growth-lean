@@ -1,0 +1,18 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesAverages.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesAverages.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesAverages.x_convexity",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesAverages.x_mvt_without_green",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesAverages.x_sequenceinf",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesAverages.x_supersmoothapprox",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesAverages.x_uniform_local_averages"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

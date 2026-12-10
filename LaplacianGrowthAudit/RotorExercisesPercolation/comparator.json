@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.RotorExercisesPercolation.Challenge",
+  "solution_module": "LaplacianGrowthAudit.RotorExercisesPercolation.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.RotorExercisesPercolation.x_percolation_annulus_cycle"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

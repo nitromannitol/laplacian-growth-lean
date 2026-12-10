@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.GuidedTourExercisesIDLA.Challenge",
+  "solution_module": "LaplacianGrowthAudit.GuidedTourExercisesIDLA.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.GuidedTourExercisesIDLA.x_idla_line",
+    "LaplacianGrowthAudit.GuidedTourExercisesIDLA.x_limitdeterminesclosure"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DiscretePotentialExercisesStopping.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DiscretePotentialExercisesStopping.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DiscretePotentialExercisesStopping.x_hitting_generating_function",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesStopping.x_natural_filtration",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesStopping.x_optional_stopping_simple",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesStopping.x_stoppingtimeintegrable"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleScalingExercisesInnerOuter.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleScalingExercisesInnerOuter.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleScalingExercisesInnerOuter.x_innerouter",
+    "LaplacianGrowthAudit.DivisibleScalingExercisesInnerOuter.x_innerouter_example",
+    "LaplacianGrowthAudit.DivisibleScalingExercisesInnerOuter.x_innerouter_neighborhoods"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

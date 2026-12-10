@@ -1,0 +1,16 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.SandpileExercisesRecurrent.Challenge",
+  "solution_module": "LaplacianGrowthAudit.SandpileExercisesRecurrent.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.SandpileExercisesRecurrent.x_discrete_divergence",
+    "LaplacianGrowthAudit.SandpileExercisesRecurrent.x_recurrent_absorption",
+    "LaplacianGrowthAudit.SandpileExercisesRecurrent.x_recurrentsandpile"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

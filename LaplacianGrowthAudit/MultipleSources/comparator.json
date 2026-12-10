@@ -1,0 +1,18 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.MultipleSources.Challenge",
+  "solution_module": "LaplacianGrowthAudit.MultipleSources.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.MultipleSources.l_ms_comparison",
+    "LaplacianGrowthAudit.MultipleSources.l_ms_domain_continuity",
+    "LaplacianGrowthAudit.MultipleSources.l_ms_growth",
+    "LaplacianGrowthAudit.MultipleSources.l_ms_potential_c1",
+    "LaplacianGrowthAudit.MultipleSources.t_ms_oval"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.MultipleSourcesExercisesOval.Challenge",
+  "solution_module": "LaplacianGrowthAudit.MultipleSourcesExercisesOval.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.MultipleSourcesExercisesOval.x_ms_components",
+    "LaplacianGrowthAudit.MultipleSourcesExercisesOval.x_ms_quadrature"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

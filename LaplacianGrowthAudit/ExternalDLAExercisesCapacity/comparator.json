@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ExternalDLAExercisesCapacity.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ExternalDLAExercisesCapacity.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ExternalDLAExercisesCapacity.x_capacity_maximum",
+    "LaplacianGrowthAudit.ExternalDLAExercisesCapacity.x_minimum_energy_capacity"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

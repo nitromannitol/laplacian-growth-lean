@@ -1,0 +1,18 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleSandpileExamples.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleSandpileExamples.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleSandpileExamples.E_nest",
+    "LaplacianGrowthAudit.DivisibleSandpileExamples.E_parallel",
+    "LaplacianGrowthAudit.DivisibleSandpileExamples.E_poisson2",
+    "LaplacianGrowthAudit.DivisibleSandpileExamples.E_steps",
+    "LaplacianGrowthAudit.DivisibleSandpileExamples.r_one_sided_integrability"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

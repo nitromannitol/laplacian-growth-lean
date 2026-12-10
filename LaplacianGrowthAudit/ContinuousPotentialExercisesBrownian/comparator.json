@@ -1,0 +1,16 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesBrownian.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesBrownian.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesBrownian.x_brownian_motion_superharmonic_nonnegative",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesBrownian.x_disk_chords",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesBrownian.x_halfdisk_exit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

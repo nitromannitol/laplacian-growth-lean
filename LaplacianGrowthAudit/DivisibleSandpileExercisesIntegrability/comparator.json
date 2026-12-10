@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleSandpileExercisesIntegrability.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleSandpileExercisesIntegrability.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleSandpileExercisesIntegrability.x_fatou_lowerbound",
+    "LaplacianGrowthAudit.DivisibleSandpileExercisesIntegrability.x_iid_ui"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

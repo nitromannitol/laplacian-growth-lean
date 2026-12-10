@@ -1,0 +1,18 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DiscretePotentialExercisesExit.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DiscretePotentialExercisesExit.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DiscretePotentialExercisesExit.x_ball_exit_tails",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesExit.x_coordinate_subspaces",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesExit.x_exit_time_volume",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesExit.x_halfspace_conditioning",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesExit.x_infiniteexit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

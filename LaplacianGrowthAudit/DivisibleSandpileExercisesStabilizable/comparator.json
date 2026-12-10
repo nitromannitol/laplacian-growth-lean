@@ -1,0 +1,16 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleSandpileExercisesStabilizable.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleSandpileExercisesStabilizable.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleSandpileExercisesStabilizable.x_2explodes",
+    "LaplacianGrowthAudit.DivisibleSandpileExercisesStabilizable.x_divsandwithcapacity",
+    "LaplacianGrowthAudit.DivisibleSandpileExercisesStabilizable.x_finite_stabilizable"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.RotorExercisesRecurrence.Challenge",
+  "solution_module": "LaplacianGrowthAudit.RotorExercisesRecurrence.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.RotorExercisesRecurrence.x_fin_rotormechanism_differ",
+    "LaplacianGrowthAudit.RotorExercisesRecurrence.x_recurrent_rotor_general_graph",
+    "LaplacianGrowthAudit.RotorExercisesRecurrence.x_reflecting_general_graph"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

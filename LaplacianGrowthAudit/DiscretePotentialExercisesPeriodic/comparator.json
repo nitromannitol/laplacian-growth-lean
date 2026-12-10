@@ -1,0 +1,17 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DiscretePotentialExercisesPeriodic.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DiscretePotentialExercisesPeriodic.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DiscretePotentialExercisesPeriodic.x_degreeatmost3",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesPeriodic.x_periodic",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesPeriodic.x_powersofz",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesPeriodic.x_quadraticplusperiodic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

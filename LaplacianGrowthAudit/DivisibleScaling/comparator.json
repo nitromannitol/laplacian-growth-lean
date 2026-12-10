@@ -1,0 +1,19 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleScaling.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleScaling.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleScaling.l_finite_source_topplings",
+    "LaplacianGrowthAudit.DivisibleScaling.l_finite_source_topplings_v2",
+    "LaplacianGrowthAudit.DivisibleScaling.l_pointsourceobstacle",
+    "LaplacianGrowthAudit.DivisibleScaling.p_abelian_ball_bounds",
+    "LaplacianGrowthAudit.DivisibleScaling.p_divsandodomquadraticgrowth",
+    "LaplacianGrowthAudit.DivisibleScaling.t_divsandcirc"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

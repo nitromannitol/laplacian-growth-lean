@@ -1,0 +1,101 @@
+name: CI
+
+permissions:
+  contents: read
+
+# Adapted from the green workflow of nitromannitol/Exploding-Sandpiles (same toolchain v4.32.0 and Mathlib 81a5d257).
+# GitHub-hosted runner; Mathlib oleans from the public cache; the library's build directory is cached, and with it the
+# build directory of the Lattice-Probability package (Lake clones the package from lake-manifest.json; it has no olean cache).
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, warnings, frozen statements, axioms
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Reclaim runner disk space
+        shell: bash
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+                      /usr/local/.ghcup /usr/local/share/powershell \
+                      /usr/share/swift /usr/local/share/boost || true
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h /
+
+      - name: Prefetch the pinned Lean toolchain with retries
+        run: python3 tools/prefetch_toolchain.py
+
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+          use-mathlib-cache: true
+
+      - name: Restore build artifacts
+        id: cache-restore
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/lattice-probability/.lake/build
+          key: lake-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            lake-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+
+      - name: Forbidden tokens, declaration lengths and library layering
+        shell: bash
+        run: |
+          python3 tools/forbidden.py LaplacianGrowth
+          python3 tools/decl_length.py LaplacianGrowth
+          if grep -rln '^import LaplacianGrowth.Book' LaplacianGrowth --include=*.lean | grep -v '^LaplacianGrowth/Book/'; then
+            echo "The library must not import Book."; exit 1
+          fi
+
+      - name: Build the library and enforce zero warnings
+        shell: bash
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee production-build.log
+          echo "Warnings: $(grep -c '^warning:' production-build.log || true)"
+          if grep -E '^(warning|error)' production-build.log; then
+            echo "The build must have zero warnings and no errors."
+            exit 1
+          fi
+
+      - name: Frozen statement hashes
+        run: python3 tools/frozen.py check
+
+      - name: Axiom closures
+        run: python3 tools/axioms.py
+
+      - name: Retain build logs
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: build-logs-${{ github.sha }}
+          path: production-build.log
+          if-no-files-found: warn
+
+      - name: Save build artifacts
+        if: ${{ !cancelled() && steps.cache-restore.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/lattice-probability/.lake/build
+          key: lake-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}

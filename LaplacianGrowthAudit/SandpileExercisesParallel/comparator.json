@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.SandpileExercisesParallel.Challenge",
+  "solution_module": "LaplacianGrowthAudit.SandpileExercisesParallel.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.SandpileExercisesParallel.x_explosive_background",
+    "LaplacianGrowthAudit.SandpileExercisesParallel.x_monotonicity_hyperplane"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,20 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialBrownian.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialBrownian.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialBrownian.c_continuum_beurling",
+    "LaplacianGrowthAudit.ContinuousPotentialBrownian.c_projection_beurling",
+    "LaplacianGrowthAudit.ContinuousPotentialBrownian.l_harmonic_exit",
+    "LaplacianGrowthAudit.ContinuousPotentialBrownian.l_reflection",
+    "LaplacianGrowthAudit.ContinuousPotentialBrownian.l_slit_escape",
+    "LaplacianGrowthAudit.ContinuousPotentialBrownian.t_beurling_projection",
+    "LaplacianGrowthAudit.ContinuousPotentialBrownian.t_continuum_beurling"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

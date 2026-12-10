@@ -1,0 +1,29 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleSandpile.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleSandpile.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleSandpile.E_parallel_formal",
+    "LaplacianGrowthAudit.DivisibleSandpile.c_rwrep_infinite",
+    "LaplacianGrowthAudit.DivisibleSandpile.l_divsand_universal_return",
+    "LaplacianGrowthAudit.DivisibleSandpile.l_monotonicity",
+    "LaplacianGrowthAudit.DivisibleSandpile.l_odometer_sup",
+    "LaplacianGrowthAudit.DivisibleSandpile.l_recursion",
+    "LaplacianGrowthAudit.DivisibleSandpile.p_cden",
+    "LaplacianGrowthAudit.DivisibleSandpile.p_diracplusone",
+    "LaplacianGrowthAudit.DivisibleSandpile.p_finvol",
+    "LaplacianGrowthAudit.DivisibleSandpile.p_generalLAP",
+    "LaplacianGrowthAudit.DivisibleSandpile.p_generalcond",
+    "LaplacianGrowthAudit.DivisibleSandpile.p_notstab",
+    "LaplacianGrowthAudit.DivisibleSandpile.t_divsand_bounded_degree",
+    "LaplacianGrowthAudit.DivisibleSandpile.t_divsandquadrature",
+    "LaplacianGrowthAudit.DivisibleSandpile.t_nestedvol",
+    "LaplacianGrowthAudit.DivisibleSandpile.t_rwrep"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

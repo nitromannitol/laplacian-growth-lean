@@ -1,0 +1,19 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleFoundations.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleFoundations.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleFoundations.l_dichot_odometer",
+    "LaplacianGrowthAudit.DivisibleFoundations.l_divsand_harmonic_mass",
+    "LaplacianGrowthAudit.DivisibleFoundations.l_divsand_harmonic_mass_v2",
+    "LaplacianGrowthAudit.DivisibleFoundations.l_odom_support",
+    "LaplacianGrowthAudit.DivisibleFoundations.l_twofamilies",
+    "LaplacianGrowthAudit.DivisibleFoundations.t_LAP"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.RotorExercisesWalker.Challenge",
+  "solution_module": "LaplacianGrowthAudit.RotorExercisesWalker.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.RotorExercisesWalker.x_eulerian_walker",
+    "LaplacianGrowthAudit.RotorExercisesWalker.x_schramm_lower_bound_chan"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

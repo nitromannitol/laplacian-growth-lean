@@ -1,0 +1,19 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.RotorAggregate.Challenge",
+  "solution_module": "LaplacianGrowthAudit.RotorAggregate.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.RotorAggregate.l_greengradbound",
+    "LaplacianGrowthAudit.RotorAggregate.l_greengradient_local",
+    "LaplacianGrowthAudit.RotorAggregate.l_stackodometer",
+    "LaplacianGrowthAudit.RotorAggregate.p_HPgeneral",
+    "LaplacianGrowthAudit.RotorAggregate.t_boundeddiscrepancyinner",
+    "LaplacianGrowthAudit.RotorAggregate.t_rotor_shape"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

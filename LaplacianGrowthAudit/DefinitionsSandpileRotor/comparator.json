@@ -1,0 +1,17 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DefinitionsSandpileRotor.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DefinitionsSandpileRotor.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DefinitionsSandpileRotor.d_accessible_recurrent",
+    "LaplacianGrowthAudit.DefinitionsSandpileRotor.d_groupdef",
+    "LaplacianGrowthAudit.DefinitionsSandpileRotor.d_recu",
+    "LaplacianGrowthAudit.DefinitionsSandpileRotor.d_stabilization"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

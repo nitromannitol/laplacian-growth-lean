@@ -1,0 +1,16 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialRemarks.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialRemarks.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialRemarks.cor_after_t_harnack",
+    "LaplacianGrowthAudit.ContinuousPotentialRemarks.rem_after_d_ballaverage",
+    "LaplacianGrowthAudit.ContinuousPotentialRemarks.rem_dirichlet_punctured_disk"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleSandpileExercisesWalk.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleSandpileExercisesWalk.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleSandpileExercisesWalk.x_dipole_function_bounded",
+    "LaplacianGrowthAudit.DivisibleSandpileExercisesWalk.x_rwrep_optimalstopping"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

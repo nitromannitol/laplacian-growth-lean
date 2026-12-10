@@ -1,0 +1,18 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesElementary.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesElementary.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesElementary.x_boundedhessian",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesElementary.x_circleproduct",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesElementary.x_derivation_of_green",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesElementary.x_earnshaw",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesElementary.x_superharmonicinonedimension"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

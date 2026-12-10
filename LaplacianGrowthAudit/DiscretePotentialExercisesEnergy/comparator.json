@@ -1,0 +1,17 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DiscretePotentialExercisesEnergy.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DiscretePotentialExercisesEnergy.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DiscretePotentialExercisesEnergy.x_dirichlet_energy",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesEnergy.x_laplacian_extension",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesEnergy.x_laplacian_finitegraph",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesEnergy.x_odd_harmonic_sum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

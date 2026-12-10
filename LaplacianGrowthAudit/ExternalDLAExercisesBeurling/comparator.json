@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ExternalDLAExercisesBeurling.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ExternalDLAExercisesBeurling.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ExternalDLAExercisesBeurling.x_beurling_needs_connected",
+    "LaplacianGrowthAudit.ExternalDLAExercisesBeurling.x_halfline_independence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

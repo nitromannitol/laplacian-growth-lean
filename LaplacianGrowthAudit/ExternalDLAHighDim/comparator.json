@@ -1,0 +1,21 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ExternalDLAHighDim.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ExternalDLAHighDim.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ExternalDLAHighDim.l_hd_ancestral",
+    "LaplacianGrowthAudit.ExternalDLAHighDim.l_hd_budget",
+    "LaplacianGrowthAudit.ExternalDLAHighDim.l_hd_skeleton",
+    "LaplacianGrowthAudit.ExternalDLAHighDim.p_hd_capacity_diameter",
+    "LaplacianGrowthAudit.ExternalDLAHighDim.p_hd_harmonic",
+    "LaplacianGrowthAudit.ExternalDLAHighDim.p_hd_skeleton_potential",
+    "LaplacianGrowthAudit.ExternalDLAHighDim.t_hd_kesten",
+    "LaplacianGrowthAudit.ExternalDLAHighDim.t_hd_lawler"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

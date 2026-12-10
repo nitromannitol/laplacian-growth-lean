@@ -1,0 +1,43 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DiscretePotential.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DiscretePotential.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DiscretePotential.c_potential_subadditive",
+    "LaplacianGrowthAudit.DiscretePotential.l_ballexittime",
+    "LaplacianGrowthAudit.DiscretePotential.l_ballgreens",
+    "LaplacianGrowthAudit.DiscretePotential.l_continuous_killed_green",
+    "LaplacianGrowthAudit.DiscretePotential.l_crude_potential",
+    "LaplacianGrowthAudit.DiscretePotential.l_diagonal_potential",
+    "LaplacianGrowthAudit.DiscretePotential.l_dimension",
+    "LaplacianGrowthAudit.DiscretePotential.l_discreteMP",
+    "LaplacianGrowthAudit.DiscretePotential.l_discrete_harnack",
+    "LaplacianGrowthAudit.DiscretePotential.l_discretepolynomial",
+    "LaplacianGrowthAudit.DiscretePotential.l_exitharmonic",
+    "LaplacianGrowthAudit.DiscretePotential.l_external_harmonic_measure_exists",
+    "LaplacianGrowthAudit.DiscretePotential.l_finite_graph_maximum",
+    "LaplacianGrowthAudit.DiscretePotential.l_finite_graph_maximum_v2",
+    "LaplacianGrowthAudit.DiscretePotential.l_finitedif",
+    "LaplacianGrowthAudit.DiscretePotential.l_first_differences",
+    "LaplacianGrowthAudit.DiscretePotential.l_green_integral",
+    "LaplacianGrowthAudit.DiscretePotential.l_killed_green_convergence",
+    "LaplacianGrowthAudit.DiscretePotential.l_polya",
+    "LaplacianGrowthAudit.DiscretePotential.l_potential_kernel",
+    "LaplacianGrowthAudit.DiscretePotential.l_potential_killed_green",
+    "LaplacianGrowthAudit.DiscretePotential.l_reflectioncoupling",
+    "LaplacianGrowthAudit.DiscretePotential.l_slicedball",
+    "LaplacianGrowthAudit.DiscretePotential.l_taylor234",
+    "LaplacianGrowthAudit.DiscretePotential.l_zeroboundary",
+    "LaplacianGrowthAudit.DiscretePotential.t_DOST",
+    "LaplacianGrowthAudit.DiscretePotential.t_dirichletconvergenceC2",
+    "LaplacianGrowthAudit.DiscretePotential.t_dirichletconvergenceC2_v2",
+    "LaplacianGrowthAudit.DiscretePotential.t_greenasymp",
+    "LaplacianGrowthAudit.DiscretePotential.t_polynomialgrowth"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

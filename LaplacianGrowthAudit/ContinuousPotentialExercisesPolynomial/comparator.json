@@ -1,0 +1,18 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesPolynomial.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesPolynomial.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesPolynomial.x_conformal_laplacian",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesPolynomial.x_harmonic_polynomial_decomposition",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesPolynomial.x_powersofz_continuum",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesPolynomial.x_radial_factor_not_harmonic",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesPolynomial.x_vanishing_on_parabola"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

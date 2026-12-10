@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.SandpileExercisesLine.Challenge",
+  "solution_module": "LaplacianGrowthAudit.SandpileExercisesLine.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.SandpileExercisesLine.x_one_d_topple",
+    "LaplacianGrowthAudit.SandpileExercisesLine.x_sandpile_robust"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

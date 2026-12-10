@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.RotorExercisesVisits.Challenge",
+  "solution_module": "LaplacianGrowthAudit.RotorExercisesVisits.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.RotorExercisesVisits.x_swee_hong_lemma35"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

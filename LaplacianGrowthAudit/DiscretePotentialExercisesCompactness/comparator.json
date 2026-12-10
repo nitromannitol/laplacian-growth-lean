@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DiscretePotentialExercisesCompactness.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DiscretePotentialExercisesCompactness.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DiscretePotentialExercisesCompactness.x_discrete_harnack_improved_constant",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesCompactness.x_harmonic_compactness"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

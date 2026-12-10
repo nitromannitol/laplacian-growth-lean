@@ -1,0 +1,16 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DiscretePotentialExercisesBall.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DiscretePotentialExercisesBall.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DiscretePotentialExercisesBall.x_greenball",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesBall.x_greenlevelsets",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesBall.x_numberofreturns"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

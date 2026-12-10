@@ -1,0 +1,18 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesPotentials.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesPotentials.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesPotentials.x_counterexamplequadraticgrowth",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesPotentials.x_discontinuous_superharmonic",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesPotentials.x_poisson_kernel_no_derivative",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesPotentials.x_potentialofaballd2",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesPotentials.x_potentialofaballdg3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

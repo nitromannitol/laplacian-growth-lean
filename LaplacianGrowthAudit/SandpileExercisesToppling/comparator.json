@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.SandpileExercisesToppling.Challenge",
+  "solution_module": "LaplacianGrowthAudit.SandpileExercisesToppling.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.SandpileExercisesToppling.x_parallel_dominates",
+    "LaplacianGrowthAudit.SandpileExercisesToppling.x_pentagon_problem"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

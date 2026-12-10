@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ExternalDLAExercisesWeights.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ExternalDLAExercisesWeights.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ExternalDLAExercisesWeights.x_central_binomial_weights",
+    "LaplacianGrowthAudit.ExternalDLAExercisesWeights.x_diagonal_weights"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

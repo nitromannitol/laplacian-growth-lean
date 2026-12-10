@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.RotorExercisesComb.Challenge",
+  "solution_module": "LaplacianGrowthAudit.RotorExercisesComb.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.RotorExercisesComb.x_comb_lopsided"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

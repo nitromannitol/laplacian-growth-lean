@@ -1,0 +1,18 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesMuHarmonic.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesMuHarmonic.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesMuHarmonic.x_mu_convolution",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesMuHarmonic.x_mu_harmonic_quadratics",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesMuHarmonic.x_mu_stopping_time",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesMuHarmonic.x_muminimum",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesMuHarmonic.x_square_mu_harmonic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

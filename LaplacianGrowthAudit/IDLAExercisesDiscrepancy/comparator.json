@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.IDLAExercisesDiscrepancy.Challenge",
+  "solution_module": "LaplacianGrowthAudit.IDLAExercisesDiscrepancy.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.IDLAExercisesDiscrepancy.x_binomial_coupling",
+    "LaplacianGrowthAudit.IDLAExercisesDiscrepancy.x_iiddiscrepancy"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.RotorAggregateExercisesAbelian.Challenge",
+  "solution_module": "LaplacianGrowthAudit.RotorAggregateExercisesAbelian.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.RotorAggregateExercisesAbelian.x_rotor_1d",
+    "LaplacianGrowthAudit.RotorAggregateExercisesAbelian.x_rotor_abelian"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesHarnack.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesHarnack.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesHarnack.x_harmonic_polynomial_growth",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesHarnack.x_harnackotherdomains",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesHarnack.x_harnackpoisson",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesHarnack.x_nonnegharmonic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

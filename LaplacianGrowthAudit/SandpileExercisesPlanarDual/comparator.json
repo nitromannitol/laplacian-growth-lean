@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.SandpileExercisesPlanarDual.Challenge",
+  "solution_module": "LaplacianGrowthAudit.SandpileExercisesPlanarDual.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.SandpileExercisesPlanarDual.x_planardualiso"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

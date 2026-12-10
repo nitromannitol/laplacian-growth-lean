@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleSandpileExercisesPoisson.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleSandpileExercisesPoisson.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleSandpileExercisesPoisson.x_poisson3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

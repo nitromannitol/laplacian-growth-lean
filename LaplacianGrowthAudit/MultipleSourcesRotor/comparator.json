@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.MultipleSourcesRotor.Challenge",
+  "solution_module": "LaplacianGrowthAudit.MultipleSourcesRotor.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.MultipleSourcesRotor.l_ms_rotor_density",
+    "LaplacianGrowthAudit.MultipleSourcesRotor.l_ms_rotor_inner"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

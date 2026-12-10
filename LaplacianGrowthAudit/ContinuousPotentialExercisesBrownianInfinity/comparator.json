@@ -1,0 +1,16 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesBrownianInfinity.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesBrownianInfinity.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesBrownianInfinity.x_harmonic_measure_infinity",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesBrownianInfinity.x_segment_harmonic_measure",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesBrownianInfinity.x_sharp_continuum_beurling"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

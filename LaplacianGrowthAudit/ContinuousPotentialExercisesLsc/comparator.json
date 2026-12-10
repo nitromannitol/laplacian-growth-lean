@@ -1,0 +1,20 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesLsc.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesLsc.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesLsc.bridge_lowerSemicontinuousWithinAt_iff_seq",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesLsc.x_liminf",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesLsc.x_lowersemiinfimumattained",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesLsc.x_lowersemiinfimumattained_v2",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesLsc.x_openhalfline",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesLsc.x_supremumofcontinuous",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesLsc.x_supremumoflsc"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

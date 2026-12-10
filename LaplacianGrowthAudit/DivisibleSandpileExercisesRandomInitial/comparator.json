@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleSandpileExercisesRandomInitial.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleSandpileExercisesRandomInitial.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleSandpileExercisesRandomInitial.x_abelian_mean_height",
+    "LaplacianGrowthAudit.DivisibleSandpileExercisesRandomInitial.x_comb"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

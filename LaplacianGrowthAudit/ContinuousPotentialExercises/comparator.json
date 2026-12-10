@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialExercises.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialExercises.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialExercises.x_rotation_invariant_sphere_measure",
+    "LaplacianGrowthAudit.ContinuousPotentialExercises.x_spherical_measure_smoothing"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

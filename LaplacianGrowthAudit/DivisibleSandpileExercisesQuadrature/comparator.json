@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleSandpileExercisesQuadrature.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleSandpileExercisesQuadrature.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleSandpileExercisesQuadrature.x_sum_laplacian_zero",
+    "LaplacianGrowthAudit.DivisibleSandpileExercisesQuadrature.x_topplinginv"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

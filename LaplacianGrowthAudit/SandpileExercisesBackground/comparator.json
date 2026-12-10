@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.SandpileExercisesBackground.Challenge",
+  "solution_module": "LaplacianGrowthAudit.SandpileExercisesBackground.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.SandpileExercisesBackground.x_exploding_sandpile_det_condition",
+    "LaplacianGrowthAudit.SandpileExercisesBackground.x_square_background"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleScalingExercisesSupport.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleScalingExercisesSupport.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleScalingExercisesSupport.x_discreteharnack",
+    "LaplacianGrowthAudit.DivisibleScalingExercisesSupport.x_exact_lattice_mean_value",
+    "LaplacianGrowthAudit.DivisibleScalingExercisesSupport.x_supportofdivisiblesandpile"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

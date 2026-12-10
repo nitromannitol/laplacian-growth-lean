@@ -1,0 +1,68 @@
+# Errata: errors in the book found while formalizing it
+
+*Discrete Laplacian Growth: Sandpiles, Rotors, and DLA*, Volume I, by Ahmed Bou-Rabee, Lionel Levine and Yuval Peres.
+
+One line per error found while formalizing Volume I that the book (revision `65beea4`) has not yet corrected, most
+serious first. Listed are gaps in a printed proof and omitted steps; errors already
+corrected at `65beea4` are not. All line numbers refer to `65beea4`. Severity: S2 is a gap in a
+printed proof, S3 an omitted step, clause or construction.
+
+Each entry is filled in the Lean at the place where it occurs, and the docstring of the Lean declaration there names
+the entry (`ROUTE DEVIATION (erratum E-…)` where the Lean proof departs from the printed one).
+
+| id | item | severity | what is wrong | fix |
+|---|---|---|---|---|
+| E-075 | `l.finite-source-topplings` (ii) | S2 gap | the last step of the proof of the bound `n³/(2d)`, "`M_t ≤ ∑_{w∈W} σ_t(w)\|w\|²`", fails: `M_t` also counts grains next to `W` (`d = 1`, `n = 2`: `2 ≤ 0`) | every grain is in `W` or next to it, so within distance `\|W\|`; if `\|W\| = n+1` all `n` grains are in `W` by (i); so `M_t ≤ n·n² = n³` |
+| E-005 | `l.recurrent-rotors-acyclic` | S3 gap | asserts an acyclic rotor configuration exists without a construction (`chapter-rotor-basic.tex` lines 503-504 at `65beea4`) | after line 504, add: point each rotor along the first edge of a shortest path to the sink; following the rotors then strictly decreases the distance to the sink |
+
+## Other identifiers cited in the Lean
+
+The docstrings also cite the identifiers below. None of them is an error of the book: no change to the book was needed
+for any of them, and the book at `65beea4` prints the argument as the Lean follows it. They record either a proof that was
+first written along another route and then reworked to follow the book (E-001, E-003), an accepted rephrasing of a
+printed argument (E-007), or a `DIFFERENCE OF FORM`: a printed step carried out on the library's objects in a form the
+book does not literally print, with the same argument (all others).
+
+- E-001: `l.size` (`chapter-sandpile.tex`): the Lean proof was reworked to count the cosets by volume, as printed.
+- E-003: `l.finite-sandpile-stabilizes` (`chapter-sandpile.tex`): the Lean proof was reworked to use the printed lexicographic order of distances.
+- E-007: `l.rotor-cycle-reversal` (`chapter-rotor-basic.tex`): the printed argument (a spanning tree, the one new cycle, injectivity), phrased differently in the Lean.
+- E-009: `l.rotor-recurrence-start-independent`, `x.fin.rotormechanism.differ` (`chapter-rotor-basic.tex`): form: the abelian property applied on the split graph.
+- E-033: `l.finite-source-topplings` (i) (`chapter-divisible-zd-scaling.tex`): form: "the last grain that crosses it" (the library's sandpiles have heights, not individual grains).
+- E-034: `x.recurrent-edge-bound`, `x.finite-toppling-support` (solutions): form: grains remaining at a site, counted by mass balance after its last toppling.
+- E-035: `x.openhalfline`, `x.lowersemiinfimumattained`, `x.supremumoflsc`, `x.supremumofcontinuous` (solutions): form: lower semicontinuity by sequences, reached from Mathlib's definition through the library lemma `LscExercises.lowerSemicontinuousWithinAt_iff_seq`.
+- E-036: `x.liminf` (solutions): form: the balls `𝔹(x, 1/(n+1))`, sequences being indexed from `0`.
+- E-037: `x.supremumofcontinuous` (solutions): form: `arctan` extended to `[-∞, +∞]`; `δ` from Mathlib's lower semicontinuity.
+- E-038: `x.laplacian.finitegraph` (solutions): form: the expected number of visits written as a sum of probabilities.
+- E-039: `x.aboveharmonic` (solutions): form: the discrete minimum principle in the form of `Statement.l_discreteMP`.
+- E-040: `x.selfadjoint` (solutions): form: `𝒯_i^* = 𝒯_i⁻¹` as the two identities of inner products (no adjoint object).
+- E-042: `t.continuum-beurling` (`chapter-continuous-potential-theory.tex`): form: the bound on `E_z log||Z_{T_n}| - t|`.
+- E-043: `l.harmonic-exit` (`chapter-continuous-potential-theory.tex`): form: the expectations `E_z h(Z_{T_k})`.
+- E-044: `l.harmonic-exit`: form: "uniformly distributed on that circle given the path up to time `T_k`".
+- E-045: `l.harmonic-exit`: form: "Fix `z ∈ D`" (the motion from `z` as `z` plus the motion from `0`).
+- E-046: `x.spherical-measure-smoothing` (solutions): form: "by rotational invariance".
+- E-047: `t.dirichletconvergenceC2` (`chapter-discrete-potential-theory.tex`): form: the graph `δℤ^d`.
+- E-048: `t.harmonicsmooth` (`chapter-continuous-potential-theory.tex`): form: "the dominated convergence theorem applies".
+- E-049: `l.harmonic-holomorphic-composition` (`chapter-continuous-potential-theory.tex`): form: "integrating along a path in `Ω` from `z_0` to `z`".
+- E-050: `l.potential-regularity` (b) (`chapter-continuous-potential-theory.tex`): form: "differentiate twice under the integral sign".
+- E-051: `l.discrete-harnack` (`chapter-discrete-potential-theory.tex`): form: "for all sufficiently large `R`".
+- E-052: `x.lowersemiinfimumattained` (solutions): form: the printed infimum as an infimum in `ℝ`.
+- E-053: `x.square-mu-harmonic` (solutions): form: `E f(U)` for `U` of law `μ` written as `∫ f dμ`.
+- E-054: `x.square-mu-harmonic` (solutions): form: the Taylor expansion of a polynomial, monomial by monomial.
+- E-055: `x.harmonic-polynomial-decomposition` (solutions): form: "by counting stars and bars", as Mathlib's count.
+- E-056: `x.superharmonicinonedimension` (solutions): form: concavity of an `ℝ ∪ {+∞}`-valued function, in chord form.
+- E-057: `x.finite-toppling-support` (solutions): form: first toppling times of an infinite sequence, read in a finite prefix.
+- E-058: `x.idla-line` (solutions): form: `Y_n = a_n − b_n` through its square on the interval event.
+- E-061: `t.beurling-projection` (`chapter-continuous-potential-theory.tex`): form: the hitting probability `h_x(E)` for the law of `x` plus the motion from `0`.
+- E-062: `c.projection-beurling`, `x.sharp-continuum-beurling`: form: the strong Markov property at `τ_r`.
+- E-063: `c.projection-beurling`, `x.sharp-continuum-beurling`: form: rotation invariance and the motions from `-r`.
+- E-064: `t.layer`, `x.percolation-annulus-cycle` (solutions): form: the parity property (P) cited from the Jordan curve theorem, proved for each discrete instance by a mod-2 count.
+- E-065: `t.layer`, `x.percolation-annulus-cycle` (solutions): form: "by the Jordan curve theorem `z` lies inside this cycle", by the odd crossing count of the ray.
+- E-066: `t.square-recurrence` (`chapter-rotor-basic.tex`): form: "the directions inside the cycle", by ray parity.
+- E-067: `t.square-recurrence` (`chapter-rotor-basic.tex`): form: the cycle of Step 1 with odd ray parity at the origin.
+- E-068: `x.harmonic-polynomial-growth` (solutions): form: `D^α` for a multi-index as derivatives along a word of directions.
+- E-069: `x.optional.stopping.simple` (solutions): form: martingales and stopping times for the filtration of the walk's instructions.
+- E-070: `x.greenunique` (solutions): form: the martingale `u(X_{n∧τ_K})` as the library's compensated martingale, stopped.
+- E-071: `x.transient-harmonic-measure` (solutions): form: the path reversal in kernel form.
+- E-072: `x.harmonic-compactness` (solutions): form: harmonicity reached from the mean value property.
+- E-073: `x.planardualiso` (solutions): form: the circulation along closed walks of the dual, for the plane graph given with its dual.
+- E-074: `t.divsand-bounded-degree` (`chapter-divisible-sandpile.tex`): form: the martingale of revealed masses.

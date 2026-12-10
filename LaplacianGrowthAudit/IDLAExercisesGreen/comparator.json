@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.IDLAExercisesGreen.Challenge",
+  "solution_module": "LaplacianGrowthAudit.IDLAExercisesGreen.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.IDLAExercisesGreen.x_fat_event",
+    "LaplacianGrowthAudit.IDLAExercisesGreen.x_greensquotient"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

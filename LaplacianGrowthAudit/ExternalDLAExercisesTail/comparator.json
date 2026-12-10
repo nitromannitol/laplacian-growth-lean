@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ExternalDLAExercisesTail.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ExternalDLAExercisesTail.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ExternalDLAExercisesTail.x_dla_sharper_tail",
+    "LaplacianGrowthAudit.ExternalDLAExercisesTail.x_triangular_dla"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

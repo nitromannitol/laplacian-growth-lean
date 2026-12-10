@@ -1,0 +1,16 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DiscretePotentialExercisesPlanar.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DiscretePotentialExercisesPlanar.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DiscretePotentialExercisesPlanar.x_alpha_green_summability",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesPlanar.x_harmonic_halfplane",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesPlanar.x_planar_avoidance"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

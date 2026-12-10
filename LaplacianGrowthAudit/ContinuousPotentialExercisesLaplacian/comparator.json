@@ -1,0 +1,17 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesLaplacian.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesLaplacian.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesLaplacian.x_allsmallballs",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesLaplacian.x_comparison_with_laplacian",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesLaplacian.x_pointwise_laplacian_counterexample",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesLaplacian.x_two_dimensional_maximum_principle"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

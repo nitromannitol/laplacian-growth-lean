@@ -1,0 +1,18 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DefinitionsDivisible.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DefinitionsDivisible.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DefinitionsDivisible.d_def_stabilizable",
+    "LaplacianGrowthAudit.DefinitionsDivisible.d_defstab",
+    "LaplacianGrowthAudit.DefinitionsDivisible.d_legal_toppling",
+    "LaplacianGrowthAudit.DefinitionsDivisible.d_procedure_odometer",
+    "LaplacianGrowthAudit.DefinitionsDivisible.d_toppling"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

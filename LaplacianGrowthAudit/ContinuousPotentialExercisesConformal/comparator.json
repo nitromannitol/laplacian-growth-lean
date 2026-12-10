@@ -1,0 +1,17 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesConformal.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesConformal.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesConformal.x_conformalsuper",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesConformal.x_growth_rate_in_cylinder",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesConformal.x_log",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesConformal.x_mudonsker"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

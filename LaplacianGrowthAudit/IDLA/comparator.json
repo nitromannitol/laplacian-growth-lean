@@ -1,0 +1,23 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.IDLA.Challenge",
+  "solution_module": "LaplacianGrowthAudit.IDLA.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.IDLA.c_abelianproperty",
+    "LaplacianGrowthAudit.IDLA.c_idla_hausdorff",
+    "LaplacianGrowthAudit.IDLA.l_abelianproperty",
+    "LaplacianGrowthAudit.IDLA.l_boxshells",
+    "LaplacianGrowthAudit.IDLA.l_cubedeath",
+    "LaplacianGrowthAudit.IDLA.l_idla_fn_quadratic",
+    "LaplacianGrowthAudit.IDLA.l_idla_product",
+    "LaplacianGrowthAudit.IDLA.l_thetrenches",
+    "LaplacianGrowthAudit.IDLA.t_IDLAinner",
+    "LaplacianGrowthAudit.IDLA.t_idlaweak"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

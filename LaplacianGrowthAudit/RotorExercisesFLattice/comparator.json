@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.RotorExercisesFLattice.Challenge",
+  "solution_module": "LaplacianGrowthAudit.RotorExercisesFLattice.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.RotorExercisesFLattice.x_f_lattice_no_return"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

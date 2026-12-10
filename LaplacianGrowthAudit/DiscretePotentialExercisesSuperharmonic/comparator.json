@@ -1,0 +1,17 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DiscretePotentialExercisesSuperharmonic.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DiscretePotentialExercisesSuperharmonic.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DiscretePotentialExercisesSuperharmonic.x_aboveharmonic",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesSuperharmonic.x_discrete_perron",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesSuperharmonic.x_min_superharmonic",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesSuperharmonic.x_selfadjoint"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

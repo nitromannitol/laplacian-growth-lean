@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.RotorAggregateExercisesDiscrepancy.Challenge",
+  "solution_module": "LaplacianGrowthAudit.RotorAggregateExercisesDiscrepancy.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.RotorAggregateExercisesDiscrepancy.x_sharing_discrepancy",
+    "LaplacianGrowthAudit.RotorAggregateExercisesDiscrepancy.x_stack_local_time"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

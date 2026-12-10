@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.RotorExercisesRangeSharp.Challenge",
+  "solution_module": "LaplacianGrowthAudit.RotorExercisesRangeSharp.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.RotorExercisesRangeSharp.x_rotor_range_sharp"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

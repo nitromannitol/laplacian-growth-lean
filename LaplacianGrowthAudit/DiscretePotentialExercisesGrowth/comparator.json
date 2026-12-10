@@ -1,0 +1,17 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DiscretePotentialExercisesGrowth.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DiscretePotentialExercisesGrowth.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DiscretePotentialExercisesGrowth.x_Laplacianpoly",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesGrowth.x_periodiclaplacian",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesGrowth.x_planar_capacity_increment",
+    "LaplacianGrowthAudit.DiscretePotentialExercisesGrowth.x_vanishing_sum_recurrent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

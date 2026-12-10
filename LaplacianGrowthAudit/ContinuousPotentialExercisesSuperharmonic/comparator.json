@@ -1,0 +1,17 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesSuperharmonic.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ContinuousPotentialExercisesSuperharmonic.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesSuperharmonic.x_convexsubharmonic",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesSuperharmonic.x_linearquadratic",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesSuperharmonic.x_stepfunction",
+    "LaplacianGrowthAudit.ContinuousPotentialExercisesSuperharmonic.x_superharmonicboundedbelow"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

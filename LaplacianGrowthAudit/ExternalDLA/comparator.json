@@ -1,0 +1,21 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.ExternalDLA.Challenge",
+  "solution_module": "LaplacianGrowthAudit.ExternalDLA.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.ExternalDLA.c_beurling_connected",
+    "LaplacianGrowthAudit.ExternalDLA.d_external_dla",
+    "LaplacianGrowthAudit.ExternalDLA.l_arcsine_log_error",
+    "LaplacianGrowthAudit.ExternalDLA.l_kernel_log_error",
+    "LaplacianGrowthAudit.ExternalDLA.p_dla_diameter_from_boundary_bound",
+    "LaplacianGrowthAudit.ExternalDLA.p_horizontal_beurling_sharpness",
+    "LaplacianGrowthAudit.ExternalDLA.t_beurling",
+    "LaplacianGrowthAudit.ExternalDLA.t_external_dla_radius"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
