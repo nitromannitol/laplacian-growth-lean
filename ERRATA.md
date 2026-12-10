@@ -12,8 +12,8 @@ the entry (`ROUTE DEVIATION (erratum E-…)` where the Lean proof departs from t
 
 | id | item | severity | what is wrong | fix |
 |---|---|---|---|---|
-| E-075 | `l.finite-source-topplings` (ii) | S2 gap | the last step of the proof of the bound `n³/(2d)`, "`M_t ≤ ∑_{w∈W} σ_t(w)\|w\|²`", fails: `M_t` also counts grains next to `W` (`d = 1`, `n = 2`: `2 ≤ 0`) | every grain is in `W` or next to it, so within distance `\|W\|`; if `\|W\| = n+1` all `n` grains are in `W` by (i); so `M_t ≤ n·n² = n³` |
-| E-005 | `l.recurrent-rotors-acyclic` | S3 gap | asserts an acyclic rotor configuration exists without a construction (`chapter-rotor-basic.tex` lines 503-504 at `65beea4`) | after line 504, add: point each rotor along the first edge of a shortest path to the sink; following the rotors then strictly decreases the distance to the sink |
+| E-075 | `l.finite-source-topplings` (ii) | S2 gap | the last step of the proof of the bound `n³/(2d)` (`chapter-divisible-zd-scaling.tex` line 466), "`M_t ≤ ∑_{w∈W} σ_t(w)\|w\|²`", fails: `M_t` also counts grains next to `W` (`d = 1`, `n = 2`: `2 ≤ 0`) | every grain lies in `W` or next to it, hence within distance `\|W\|` of `0`; if `\|W\| ≤ n` this is at most `n`; if `\|W\| = n+1`, then by (i) all `n` grains end in `W`, within distance `n`; so `2dt = M_t ≤ n·n² = n³` |
+| E-005 | `l.recurrent-rotors-acyclic` | S3 omitted construction | asserts that an acyclic rotor configuration exists "because every vertex has a directed path to the sink" (`chapter-rotor-basic.tex` lines 503-504) without constructing one | after line 504, add: point each rotor along the first edge of a shortest path to the sink; following the rotors then strictly decreases the distance to the sink |
 
 ## Other identifiers cited in the Lean
 
@@ -45,7 +45,7 @@ book does not literally print, with the same argument (all others).
 - E-049: `l.harmonic-holomorphic-composition` (`chapter-continuous-potential-theory.tex`): form: "integrating along a path in `Ω` from `z_0` to `z`".
 - E-050: `l.potential-regularity` (b) (`chapter-continuous-potential-theory.tex`): form: "differentiate twice under the integral sign".
 - E-051: `l.discrete-harnack` (`chapter-discrete-potential-theory.tex`): form: "for all sufficiently large `R`".
-- E-052: `x.lowersemiinfimumattained` (solutions): form: the printed infimum as an infimum in `ℝ`.
+- E-052: `x.supremumofcontinuous` (solutions): form: the infimum `f_n(x) = inf_{y∈K} {ψ(y) + n|x − y|}` as an infimum in `ℝ`.
 - E-053: `x.square-mu-harmonic` (solutions): form: `E f(U)` for `U` of law `μ` written as `∫ f dμ`.
 - E-054: `x.square-mu-harmonic` (solutions): form: the Taylor expansion of a polynomial, monomial by monomial.
 - E-055: `x.harmonic-polynomial-decomposition` (solutions): form: "by counting stars and bars", as Mathlib's count.

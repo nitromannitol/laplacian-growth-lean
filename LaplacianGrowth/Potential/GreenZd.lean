@@ -31,11 +31,11 @@ def zdBall (d : ℕ) (r : ℝ) : Set (Fin d → ℤ) := {y | zdNorm y < r}
 noncomputable def zdGreenN (d n : ℕ) (x : Fin d → ℤ) : ℝ :=
   (1 / (2 * d : ℝ)) * ∑ k ∈ Finset.range (n + 1), (driverLaw {ω | (zd d).walkPath 0 ω k = x}).toReal
 
-/-- The potential kernel `a(x) = lim_{n→∞} (𝒢_n(0) - 𝒢_n(x))` (65beea4 line 543, `eq:potentialkerneldef`), `limUnder` of the sequence (the existence
+/-- The potential kernel `a(x) = lim_{n→∞} (𝒢_n(0) - 𝒢_n(x))` (65beea4 lines 546-553, `eq:potentialkerneldef`), `limUnder` of the sequence (the existence
 of the limit is asserted by the statements that need it). -/
 noncomputable def potentialKernel (d : ℕ) (x : Fin d → ℤ) : ℝ := limUnder atTop fun n => zdGreenN d n 0 - zdGreenN d n x
 
-/-- The Green function of the book (65beea4 lines 520-535 and 574): `𝒢(x) = lim_{n→∞} 𝒢_n(x)` for `d ≥ 3`, and `𝒢 = -a` for `d = 1, 2`. -/
+/-- The Green function of the book (65beea4 lines 530-539 and 565): `𝒢(x) = lim_{n→∞} 𝒢_n(x)` for `d ≥ 3`, and `𝒢 = -a` for `d = 1, 2`. -/
 noncomputable def zdGreen (d : ℕ) (x : Fin d → ℤ) : ℝ :=
   if d ≤ 2 then - potentialKernel d x else limUnder atTop fun n => zdGreenN d n x
 
@@ -51,10 +51,11 @@ noncomputable def zdExitExp (d : ℕ) (A : Set (Fin d → ℤ)) (f : (Fin d → 
 /-- `ω_d`, the volume of the unit ball of `ℝ^d`. -/
 noncomputable def unitBallVolume (d : ℕ) : ℝ := (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)).toReal
 
-/-- `a_d = 1/(d (d - 2) ω_d)` (65beea4 line 783). -/
+/-- `a_d = 1/(d (d - 2) ω_d)` (65beea4 `chapter-discrete-potential-theory.tex` line 785;
+`chapter-continuous-potential-theory.tex` line 977). -/
 noncomputable def greenConstAd (d : ℕ) : ℝ := 1 / (d * (d - 2) * unitBallVolume d)
 
-/-- `κ = (2 γ_E + log 8)/(4π)` (65beea4 line 794), `γ_E` Euler's constant. -/
+/-- `κ = (2 γ_E + log 8)/(4π)` (65beea4 line 797), `γ_E` Euler's constant. -/
 noncomputable def potentialKappa : ℝ := (2 * Real.eulerMascheroniConstant + Real.log 8) / (4 * Real.pi)
 
 /-- `ℝ^d` with the Euclidean norm. -/

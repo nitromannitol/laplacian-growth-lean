@@ -6,7 +6,7 @@ import LaplacianGrowth.Sandpile.GroupOrderCount
 The book's proof (`chapter-sandpile.tex` at pin `65beea4`, statement lines 669-673, proof lines 678-695): the case
 `m = 0` (line 679), then, for `m ≥ 1`, the tile `P = [0,1)^m Δ'` has volume `|det Δ'|`, its translates by
 `ℤ^m Δ'` partition `ℝ^m`, and cutting `P` along unit cubes counts the cosets (`Sandpile/GroupOrderTiling.lean`,
-`Sandpile/GroupOrderCount.lean`). Errata ledger E-001: reworked to follow the book.
+`Sandpile/GroupOrderCount.lean`). E-001 (see ERRATA.md): reworked to follow the book.
 -/
 
 namespace LaplacianGrowth.Digraph

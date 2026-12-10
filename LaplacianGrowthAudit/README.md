@@ -49,7 +49,8 @@ COMPARATOR_BIN=<comparator> COMPARATOR_LANDRUN=<landrun> COMPARATOR_LEAN4EXPORT=
   COMPARATOR_NANODA=<nanoda_bin> bash LaplacianGrowthAudit/run_comparators.sh IDLA
 ```
 
-which prints `IDLA: OK` when comparator prints `Your solution is okay!` with both kernels. Without pair names the
+which prints `IDLA: OK (<seconds> s)` (and `comparator: 1 of 1 pairs OK`) when comparator exits 0, prints
+`Your solution is okay!`, and nanoda accepts the solution. Without pair names the
 script runs every pair; `--shard i/n` runs the pairs whose index is `i` modulo `n`, as the workflow does with `n = 8`.
 One pair can also be run directly, with the three variables `COMPARATOR_LANDRUN`, `COMPARATOR_LEAN4EXPORT`,
 `COMPARATOR_NANODA` exported as above:

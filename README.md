@@ -17,8 +17,9 @@ Laplacian growth models build a random or deterministic cluster in a graph by mo
 the shape of the cluster is governed by the Laplacian. Volume I develops the potential theory these models need, in
 `ℝ^d` and in `ℤ^d` (harmonic and superharmonic functions, Green functions, Brownian motion and random walk, harmonic
 measure), and then studies the models themselves: the divisible sandpile and its scaling limit in `ℤ^d`, internal DLA,
-rotor aggregation, aggregation from several sources, external DLA, the abelian sandpile, the divisible sandpile on
-graphs, and rotor walk. The book proves its results from first principles.
+rotor aggregation, aggregation from two sources in `ℤ^2`, external DLA, the abelian sandpile, the divisible sandpile on
+graphs, and rotor walk. The book proves its results from first principles, apart from a few standard facts it cites
+(such as a consequence of the Jordan curve theorem).
 
 ## What is proved
 
@@ -46,15 +47,16 @@ proof.
 
 **Every statement is frozen.** The statements are `Prop` definitions in
 [`LaplacianGrowth/Book/Statements/`](LaplacianGrowth/Book/Statements/), each with the book label, the book lines and,
-where the Lean form needs one, the reading of the statement in its docstring. They are frozen: a statement is never
+where the Lean form needs one, the reading of the statement in its docstring. They are frozen: the Lean text of a statement is never
 edited once recorded (a changed statement gets a successor `<name>_v2`),
-[`tools/frozen.tsv`](tools/frozen.tsv) holds one hash for each of the 467 frozen blocks (443 statements and 24
+[`tools/frozen.tsv`](tools/frozen.tsv) holds one hash of the `def` text (not of its docstring) for each of the 467 frozen blocks (443 statements and 24
 Book-level definitions they use), and `python3 tools/frozen.py check` fails if one changed (it prints
 `frozen: OK (467 statements)`, counting all 467 blocks). Each of the 443 statements is
 proved by a Book theorem: the statements of the 436 items (the examples `E.poisson` and `E.poisson2` share one; the
 unlabelled definition of lower semicontinuity, `chapter-continuous-potential-theory.tex` line 125, is stated as
 `bridge_lowerSemicontinuousWithinAt_iff_seq`), the earlier forms of six statements whose successors `<name>_v2` state
-the items, part (a) `x_reduced_laplacian_positive_definite_a` of a two-part exercise, and one bridge
+the items, the second statement of the two-part exercise `x.reduced-laplacian-positive-definite` (its parts (a) and
+(b) are stated separately), and one bridge
 (`bridge_isMVHarmonicOn_iff_isHarmonicR`) between the two definitions of a harmonic function in `ℝ^d`.
 (`l_lemma_toppling_inf_often_criteria_v2` replaced a draft before it was frozen and has no earlier form.)
 
@@ -86,9 +88,12 @@ A book item is found from its `\label`:
   grouped by chapter and topic), whose docstring starts with the book label in backquotes and the book lines of the
   statement, followed by the reading of the statement where the Lean form needs one;
 - its proof is `theorem <name> : Statement.<name>` under `LaplacianGrowth/Book/` (one directory per chapter,
-  `Potential/` for both potential-theory chapters, `Definitions/` for the definitions), a short application of library
+  `Potential/` for both potential-theory chapters, `Definitions/` for most of the definitions), a short application of library
   theorems whose docstrings cite the book lines of the proof they formalize; `grep -rn 'theorem <name> '
   LaplacianGrowth/Book` finds it.
+
+Nine items have no `\label`; their statements are named after the item (`rem_after_d_ballaverage`,
+`cor_after_t_harnack`, `d_stabilization`, ...) and their docstrings start with the chapter file and line.
 
 Every book line number cited in the library and in the Book proofs refers to the pinned revision `65beea4`; the
 docstrings of the frozen statements cite `65beea4` too. A citation names another revision only on purpose, for a
@@ -103,13 +108,12 @@ cites. Where the printed text has an error, a statement or a proof departs from 
 the Lean declaration says so (`ROUTE DEVIATION (erratum E-…)` for a proof). The errors found in the book while
 formalizing it that the cited revision has not yet corrected are listed in [`ERRATA.md`](ERRATA.md); in short: one gap
 in a printed bound (E-075, the `n³/(2d)` bound of `l.finite-source-topplings` (ii)), one existence claim without a
-construction (E-005, `l.recurrent-rotors-acyclic`), and a few omitted one-line steps and clauses (E-015, E-016,
-E-018, E-022, E-023). Each is filled in the Lean at the place where it occurs.
+construction (E-005, `l.recurrent-rotors-acyclic`). Each is filled in the Lean at the place where it occurs.
 
 Docstrings use these marks: `FILL` for a step the book leaves to the reader, proved by the minimal argument;
 `DIFFERENCE OF FORM` where the book's step is carried out on the library's objects in a form the book does not
 literally print (same argument); `ROUTE DEVIATION (erratum E-…)` where the printed step has an error
-([`ERRATA.md`](ERRATA.md)). A reading ("reading:") is the interpretation of a book sentence recorded in the
+([`ERRATA.md`](ERRATA.md): E-075, E-005). A reading ("reading:") is the interpretation of a book sentence recorded in the
 statement's docstring.
 
 ## Building
@@ -153,15 +157,16 @@ LaplacianGrowth/
   Order/ Graph/ Lattice/   orders for termination, digraphs (Laplacian, Eulerian digraphs, spanning trees and the
                            matrix-tree theorem), the lattice ℤ^d with its balls and cubes
   Walk/ Potential/         random walk on digraphs; discrete potential theory on ℤ^d (harmonic functions, Green
-                           function and potential kernel, Harnack, Beurling)
+                           function and potential kernel, Harnack, external harmonic measure)
   Continuum/               potential theory in ℝ^d (mean values, Newtonian and logarithmic potentials, Poisson
                            integral) and the bridge to Brownian motion
   Sandpile/ Divisible/     the abelian sandpile and the divisible sandpile (odometer, least action, stabilization)
   Stack/ Rotor/            stacks of instructions, rotor walks
   Growth/                  aggregation in ℤ^d: the divisible sandpile from one source, internal DLA, rotor
-                           aggregation, external DLA
+                           aggregation, external DLA (with the discrete Beurling estimate)
   MultipleSources/         aggregation in the plane from two sources (the comparison with the continuum limit)
-  Percolation/             bond percolation on ℤ^2 (duality, Harris), for the exercises on rotor walk
+  Percolation/             bond percolation on ℤ^2 (duality, Harris), for the recurrence of rotor walk
+                           on ℤ^2 (`t.layer`, `t.square-recurrence`) and its exercises
   Book/Statements/         the frozen statements, one Prop per book item, by chapter
   Book/<Dir>/              the Book theorems, by chapter (and Definitions/)
 LaplacianGrowth.lean       the root module, importing the whole library

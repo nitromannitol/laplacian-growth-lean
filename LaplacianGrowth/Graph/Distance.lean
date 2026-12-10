@@ -87,7 +87,7 @@ noncomputable section
 
 variable {V : Type*} [DecidableEq V] (G : Digraph V)
 
-/-- The ball `B(x, r)` (book line 1086): the vertices reachable from `x` by a directed path of length at most `r`. -/
+/-- The ball `B(x, r)` (`chapter-rotor-basic.tex` lines 1058-1059): the vertices reachable from `x` by a directed path of length at most `r`. -/
 def ballOut (x : V) (r : ℕ) : Set V := {y | ∃ k ≤ r, G.ReachesIn k x y}
 
 end

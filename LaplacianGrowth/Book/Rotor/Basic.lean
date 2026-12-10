@@ -34,7 +34,7 @@ theorem l_abelian_rotor : Statement.l_abelian_rotor.{u} :=
 theorem l_rotor_last_departures : Statement.l_rotor_last_departures.{u} :=
   fun G _ hs σ ρ l hl hst u n hn hcyc => G.not_mem_of_rotorNext_cycle hs σ ρ l hl hst u n hn hcyc
 
-/-- ROUTE DEVIATION (erratum E-007): `chapter-rotor-basic.tex` (pin 65beea4), proof lines 367-381. The book's
+/-- DIFFERENCE OF FORM (E-007): `chapter-rotor-basic.tex` (pin 65beea4), proof lines 367-381. The book's
 steps are kept, in the vocabulary of the functional graph `rotorNext`: "removing the rotor edge at `x` leaves an oriented
 spanning tree rooted at `x`" (lines 369-371) is replaced by "every vertex reaches `x` along the other rotors"
 (`iterate_agree_of_ne`, `reach_of_agree`), and "`x` is the vertex preceding `y` on the cycle" (lines 377-378) by "two

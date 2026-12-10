@@ -52,7 +52,7 @@ every Book proof and of everything it uses down to the Lean core.
 A comparator challenge for a single headline theorem often rebuilds its vocabulary from Mathlib primitives. Here the
 object of trust is the set of all 467 frozen records of a whole book, and these are already written as a separate
 layer: the Statements files contain
-only the frozen statements and the Book-level definitions, each statement was checked against the book by a reviewer
+only the frozen statements, the Book-level definitions and seven lemmas about those definitions, each statement was checked against the book by a reviewer
 who did not write it (the reviews are not part of this repository), and their bytes are pinned by hash. A challenge that imports a Statements module trusts exactly that file, the
 library definitions it imports, and Mathlib, which is the surface a reader of the formalization checks. Copying the
 library's definition layer into 94 Mathlib-only challenges would duplicate it without adding a check the comparator
@@ -75,7 +75,8 @@ comparator `5756749`, nanoda `6ae1f0c`, landrun `811cfff`, both kernels, on a sh
 | `ContinuousPotential` | 40 | 779 s | `Your solution is okay!` |
 | `Rotor` | 45 | 825 s | `Your solution is okay!` |
 
-At about five to ten minutes a pair, the 94 pairs take far longer than the 350-minute limit of one hosted runner job.
+At about five to fifteen minutes a pair, the 94 pairs take far longer than one job's time limit (the workflow sets 350
+minutes; GitHub's limit is six hours).
 The workflow [`.github/workflows/comparator.yml`](../.github/workflows/comparator.yml) therefore builds the library and
 the pairs once, builds the verification tools once, and runs the pairs in eight parallel jobs, the pairs being split
 by their index in alphabetical order modulo 8 (`run_comparators.sh --shard i/8`, about twelve pairs a job). Merging the
