@@ -26,7 +26,11 @@ theorem toppleList_eq_sub_vecMul [Fintype G.NonSink] (σ : G.Sandpile) (l : List
   rw [← G.toppleBy_count σ l]
   exact G.toppleBy_apply_eq_sub_vecMul σ (fun v => l.count v)
 
-/-- If `σ` is stable and accessible, `ξ` is stable, and `σ - ξ = zΔ'`, then `z ≥ 0`. -/
+/-- If `σ` is stable and accessible, `ξ` is stable, and `σ - ξ = z · rLap`, then `z ≥ 0`. Proof of `l.rec1`
+(`chapter-sandpile.tex` lines 870-899 at 65beea4): `b = |z| deg` (871-874); `σ` is reached from some `α ≥ b`, all
+additions first (874-880); `deg(v) > σ(v) ≥ (|z(v)| - u(v)) deg(v)`, so `u ≥ |z|` (882-891); toppling `u + z ≥ 0` times
+takes `α` to the stable sandpile `ξ`, so `u ≤ u + z` by `l.lemma:lap` (891-899, `odometer_le_of_isStable_toppleBy`). The
+library `rLap` is `-L'`, so the book's `ξ - σ = zL'` reads `σ - ξ = z · rLap`. -/
 theorem nonneg_of_sub_eq_vecMul [Fintype G.NonSink] {σ ξ : G.Sandpile} (hσs : G.IsStable σ) (hσ : G.Accessible σ)
     (hξ : G.IsStable ξ)
     (z : G.NonSink → ℤ) (h : σ - ξ = Matrix.vecMul z G.rLap) : 0 ≤ z := by
@@ -78,7 +82,9 @@ theorem nonneg_of_sub_eq_vecMul [Fintype G.NonSink] {σ ξ : G.Sandpile} (hσs :
   show (0 : ℤ) ≤ z v
   linarith
 
-/-- On a finite digraph, two recurrent sandpiles in the same class of `ℤ^{n-1}/ℤ^{n-1}Δ'` are equal. -/
+/-- `l.rec1` (`chapter-sandpile.tex` lines 863-902): on a finite digraph, two recurrent sandpiles in the same class of
+`ℤ^{n-1}/ℤ^{n-1}L'` are equal: `z ≥ 0` (`nonneg_of_sub_eq_vecMul`), and exchanging the roles of `σ` and `ξ` gives
+`-z ≥ 0` (900-901). -/
 theorem eq_of_isRecurrent_of_mk_eq [Fintype G.NonSink] {σ ξ : G.Sandpile} (hσ : G.IsRecurrent σ)
     (hξ : G.IsRecurrent ξ) (h : (QuotientAddGroup.mk σ : G.SandpileGroup) = QuotientAddGroup.mk ξ) : σ = ξ := by
   have hmem := QuotientAddGroup.eq.1 h

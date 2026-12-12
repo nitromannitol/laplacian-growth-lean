@@ -32,7 +32,11 @@ theorem isAcyclic_of_routesTo_of_pos {s : V} (hs : G.IsGlobalSink s) (σ : V →
   intro u hu n hn hcyc
   exact G.not_mem_of_rotorNext_cycle hs σ ρ₀ l hl hst u n hn hcyc ⟨u, hu⟩ (hall ⟨u, hu⟩) 0 (by omega) rfl
 
-/-- `l.recurrent-rotors-acyclic`, library form. -/
+/-- `l.recurrent-rotors-acyclic` (`chapter-rotor-basic.tex` lines 496-515 at 65beea4). (⇒) lines 503-506: an acyclic
+configuration exists (`exists_isAcyclic`, FILL (E-005)), and a configuration reachable from an acyclic one is acyclic by
+`l.rotor-last-departures` (`isAcyclic_of_routesTo`, the remark of lines 348-349). (⇐) lines 508-514: routing one
+particle from each non-sink vertex gives an acyclic configuration (`isAcyclic_of_routesTo_of_pos`, lines 350-351), from
+which `ρ` is reachable by `l.rotor-action-transitive` (`exists_routesTo_of_isAcyclic`); compose (`routesTo_add`). -/
 theorem forall_rotorReachable_iff {s : V} (hs : G.IsGlobalSink s) (ρ : G.RotorConfig {s}) :
     (∀ ρ₀, G.RotorReachable ρ₀ ρ) ↔ G.IsAcyclic ρ := by
   constructor

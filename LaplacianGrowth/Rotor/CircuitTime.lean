@@ -3,7 +3,7 @@ import LaplacianGrowth.Rotor.CircuitGrowth
 /-!
 # The length of a circuit (`p.circuit-time`)
 
-`chapter-rotor-basic.tex`, lines 1007-1024: the length `T(n+1) - T(n)` of the `(n+1)`st circuit is its number of
+`chapter-rotor-basic.tex`, statement lines 1007-1021, proof lines 1023-1028: the length `T(n+1) - T(n)` of the `(n+1)`st circuit is its number of
 departures; it has exactly `deg x` departures from each `x ∈ A_n`, at most `deg x` from each `x ∈ A_{n+1}`, and none from
 other vertices.
 -/
@@ -89,7 +89,10 @@ theorem circuitTime_succ_sub_eq_finsum (ρ : G.RotorConfig (∅ : Set V)) (o : V
       (fun r hr => Finset.mem_image_of_mem _ (Finset.mem_coe.1 hr)), Nat.cast_sum]
   exact Finset.sum_congr rfl (fun x _ => (G.circTime_departures_eq_card ρ o n t s ht.symm hs.symm x).symm)
 
-/-- `p.circuit-time` (line 1007). -/
+/-- `p.circuit-time` (line 1007; proof lines 1023-1028): lines 1025-1026, exactly `deg x` departures from each
+`x ∈ A_n` (`l.circuit-growth`(ii), `circuitDepartures_succ_eq_of_mem`); lines 1026-1027, at most `deg x` from each
+`x ∈ A_{n+1}` (`l.circuit-growth`(i), `circuitDepartures_le`) and none from other vertices
+(`circTime_departures_support`). -/
 theorem circuitTime_succ_sub_bounds (hE : G.IsEulerianLF) (ρ : G.RotorConfig (∅ : Set V)) (o : V) (hdeg : 1 ≤ G.deg o)
     (hall : ∀ n, G.circuitTime ρ o n < ⊤) (n : ℕ) :
     ((∑ᶠ x ∈ G.circuitRange ρ o n, G.deg x : ℕ) : ℕ∞) ≤ G.circuitTime ρ o (n + 1) - G.circuitTime ρ o n ∧

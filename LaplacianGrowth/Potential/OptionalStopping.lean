@@ -93,6 +93,7 @@ theorem dost_expectation_stopped (hM : Martingale M ℱ μ) (hT : IsStoppingTime
   linarith
 
 omit [IsProbabilityMeasure μ] in
+/-- FILL: `M_{T∧n}` is integrable (a martingale stopped at a bounded time). -/
 theorem dost_integrable_stoppedProcess (hM : Martingale M ℱ μ) (hT : IsStoppingTime ℱ T) (n : ℕ) :
     Integrable (stoppedProcess M T n) μ :=
   hM.submartingale.integrable_stoppedValue ((isStoppingTime_const ℱ n).min hT)
@@ -105,8 +106,9 @@ theorem dost_tendsto_stopped {ω : Ω} (h : T ω ≠ ⊤) :
   rw [stoppedProcess, stoppedValue, ← hk]
   rw [min_eq_right (WithTop.coe_le_coe.2 hn)]
 
-/-- Dominated convergence step: if the stopped values are dominated by an integrable `B`, then
-`M_T` is integrable and `E[M_T] = E[M_0]`. -/
+/-- Case (a) of `t.DOST` (`chapter-discrete-potential-theory.tex` lines 220-222): dominated convergence with the
+integrable bound `B` in `E[M_{T∧n}] = E[M_0]` (display 188-192) gives `E[M_T] = E[M_0]`. FILL: `M_T` is integrable,
+since `|M_T| ≤ B` almost surely as the limit of `|M_{T∧n}|`. -/
 theorem dost_of_bound (hM : Martingale M ℱ μ) (hT : IsStoppingTime ℱ T) (hfin : ∀ᵐ ω ∂μ, T ω ≠ ⊤)
     (B : Ω → ℝ) (hB : Integrable B μ) (hbd : ∀ n, ∀ᵐ ω ∂μ, |stoppedProcess M T n ω| ≤ B ω) :
     Integrable (stoppedValue M T) μ ∧ ∫ ω, stoppedValue M T ω ∂μ = ∫ ω, M 0 ω ∂μ := by

@@ -8,7 +8,7 @@ extend by truncation to laws integrable on one side only."
 
 Book-line map:
 * lines 1488-1489, "The truncations are integrable, their means tend to `E σ(o)` by monotone convergence", in the form
-  used on lines 1481-1482 ("choose `M` so large that `E[σ(o) ∧ M] > 1`") and 1481-1482 ("choose `M` so large that
+  used on lines 1481-1482 ("choose `M` so large that `E[σ(o) ∧ M] > 1`") and 1485-1486 ("choose `M` so large that
   `E[σ(o) ∨ (-M)] < 1`"): `integrable_min_natCast`, `ofReal_neg_min_natCast`, `iSup_lintegral_ofReal_min`,
   `exists_integral_min_gt`, `exists_integral_max_lt`;
 * lines 1489-1490, "truncating coordinatewise preserves invariance and ergodicity": `measurable_coordwise`,

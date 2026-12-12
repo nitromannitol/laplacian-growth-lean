@@ -93,6 +93,8 @@ theorem payoff_exitTrunc (ζ : V → ℝ) (A : Set V) (n : ℕ) (p : ℕ → V) 
     exact ⟨h2, by exact_mod_cast h1⟩
 
 omit [DecidableEq V] in
+/-- eq:voltageidentity (`chapter-divisible-sandpile.tex` lines 816-822) at the bounded time `τ_{A^c} ∧ n`, with the
+truncated Green function `killedGreenN`: grouping the steps of the walk by the vertex visited. -/
 theorem walkExp_exitTrunc (σ : V → ℝ) {A : Set V} (hA : A.Finite) (n : ℕ) (y : V) :
     G.walkExp y (rwRepPayoff (fun v => (σ v - 1) / G.deg v) (exitTrunc Aᶜ n)) =
       ∑ v ∈ hA.toFinset, killedGreenN G A n y v * (σ v - 1) := by
@@ -216,7 +218,13 @@ theorem tendsto_walkExp_exitTrunc (hc : G.IsStronglyConnected) [Nontrivial V] (�
   exact tendsto_finsetSum _ fun v _ => (tendsto_killedGreenN G hc hA hAu y v).mul_const _
 
 omit [DecidableEq V] in
-/-- The voltage `uA` is a lower bound for `w_K`. -/
+/-- `p.finvol`, the lower bound (`chapter-divisible-sandpile.tex` lines 872-878 at 65beea4): for connected `A ⊆ K`
+containing `o`, `∑_{v∈A} 𝒢_A(o, v)(σ(v) − 1) ≤ w_K(o)`. DIFFERENCE OF FORM (E-076): the book applies the definition of
+`w_K` to `T = τ_{A^c}` ('τ_{A^c} is admissible, so by eq:voltageidentity'). In the statement's reading, stopping times are
+`ℕ`-valued with `T ≤ τ_{K^c}` on every path, and `τ_{A^c}` is infinite on the paths that never leave `A`, so it is applied
+at the admissible times `τ_{A^c} ∧ n` (`admissible_exitTrunc`, `le_Wval`). There eq:voltageidentity holds with the
+truncated Green function, by grouping the steps by the vertex visited (`walkExp_exitTrunc`, lines 816-822), and `n → ∞`
+(`tendsto_killedGreenN`, `tendsto_walkExp_exitTrunc`) gives the bound. -/
 theorem uA_le_Wval (hc : G.IsStronglyConnected) [Nontrivial V] (σ : V → ℝ) {K : Set V} (hK : K.Finite)
     (hKu : K ≠ Set.univ) {C : ℝ} (hC0 : 0 ≤ C) (hC : ∀ v ∈ K, |(σ v - 1) / G.deg v| ≤ C) {A : Set V}
     (hAK : A ⊆ K) (hA : A.Finite) (hAu : A ≠ Set.univ) (y : V) :
@@ -650,6 +658,10 @@ end Upper
 
 /-! ### Assembly: `p.finvol` -/
 
+/-- `p.finvol` (`chapter-divisible-sandpile.tex` lines 825-840, proof 842-898): finiteness and `w_K ≥ 0`, `w_K = 0` off
+`K` (843-845, `abs_walkExp_le`, `Wval_nonneg`, `Wval_of_notMem`); eq:wK-bounded (846-859, `tendsto_walkExp_trunc`, used in
+`bellman`); eq:bellmanvK (861-870, `Wval_le_bellman`); lower bound (872-881, `uA_le_Wval`, DIFFERENCE OF FORM E-076);
+reverse inequality (883-898, `exists_component`, `le_uA_of_laplacian`). -/
 theorem finvol [DecidableEq V] [Nontrivial V] (hs : G.IsSimple) (hsym : G.IsSymmetric) (hc : G.IsStronglyConnected)
     (σ : V → ℝ) (o : V) (K : Set V) (hK : K.Finite) (hKu : K ≠ Set.univ) (_hoK : o ∈ K)
     (w : V → EReal)

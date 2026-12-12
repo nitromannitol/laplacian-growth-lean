@@ -66,3 +66,4 @@ book does not literally print, with the same argument (all others).
 - E-072: `x.harmonic-compactness` (solutions): form: harmonicity reached from the mean value property.
 - E-073: `x.planardualiso` (solutions): form: the circulation along closed walks of the dual, for the plane graph given with its dual; the solution's topological step (a simple closed dual walk separates the vertices of `G`) enters through the field `dual_cycle` of the statement's plane-dual structure (every circulation of the dual is a difference of a function on `G`), since no plane embedding exists in the library.
 - E-074: `t.divsand-bounded-degree` (`chapter-divisible-sandpile.tex`): form: the martingale of revealed masses.
+- E-076: `p.finvol` (`chapter-divisible-sandpile.tex`): form: eq:voltageidentity at the bounded times `τ_{A^c} ∧ n` and a limit (stopping times are `ℕ`-valued on every path).

@@ -211,7 +211,7 @@ theorem isProb_uniformRotorLaw : IsProbabilityMeasure L.digraph.uniformRotorLaw 
   unfold Digraph.uniformRotorLaw
   infer_instance
 
-/-- Step 1 of the book proof: if the first-glance mirror walk is almost surely recurrent, so is uniform rotor walk
+/-- `t.directed-recurrent`, `chapter-rotor-basic.tex` lines 1498-1499: if the first-glance mirror walk is almost surely recurrent, so is uniform rotor walk
 (`l.mirror-rotor-coupling`, via the laws of the paths on the cylinders). -/
 theorem rotor_recurrent_of_mirror
     (h : ∀ᵐ ω ∂percHalf, ∀ e : Fin 2, IsRecurrentPath (mirrorPath L ω e)) :
@@ -488,7 +488,7 @@ theorem finite_ptR_ccube (R : ℝ) : {v : Fin 2 → ℤ | ptR v ∈ ccube R}.Fin
 
 variable (L : DirectedLattice) (ω : (Fin 2 → ℤ) → Bool) (e : Fin 2)
 
-/-- Steps 3-4 of the book proof: if the closed cycles `Λ 1, …, Λ m` surround the origin and lie in the annuli of the strictly increasing
+/-- `t.directed-recurrent` lines 1501-1505 and `t.quant-recurrence` lines 1540-1548: if the closed cycles `Λ 1, …, Λ m` surround the origin and lie in the annuli of the strictly increasing
 scales `jj 1 < … < jj m`, and `F` contains the lattice points of `ccube(0, 3 9^{jj m})`, then the first `m` circuits of the mirror walk are
 complete and `T(m) ≤ m ∑_{x ∈ F} deg x = 2 m |F|`. By `l.cycle` the walk stays inside the outermost cycle until `T(m)`, and an incomplete circuit
 cannot stay in a finite set (`l.circuit-visit-upper`). -/
@@ -525,7 +525,7 @@ theorem circuitTime_le_of_cycles (m : ℕ) (hm : 1 ≤ m) (jj : ℕ → ℕ) (hj
   have hs : ∑ x ∈ F, L.digraph.deg x = 2 * F.card := by simp [DirectedLattice.digraph_deg, mul_comm]
   rwa [hct, hs] at this
 
-/-- Steps 2-4 of the book proof: if `ω` has closed cycles around the origin in infinitely many of the annuli `ccube(0, 3 9^j) ∖ ccube(0, 9^j)`,
+/-- `t.directed-recurrent` lines 1499-1505: if `ω` has closed cycles around the origin in infinitely many of the annuli `ccube(0, 3 9^j) ∖ ccube(0, 9^j)`,
 then the first-glance mirror walk is recurrent: for every `m`, `m` of the cycles complete `m` circuits, so the origin is visited at least `2m` times. -/
 theorem isRecurrentPath_of_frequently (hω : ∃ᶠ j in atTop, ω ∈ Ev (scale j)) : IsRecurrentPath (mirrorPath L ω e) := by
   have hJ : {j | ω ∈ Ev (scale j)}.Infinite := Nat.frequently_atTop_iff_infinite.1 hω

@@ -672,9 +672,13 @@ theorem T_eq (hm : 0 ≤ m) (hn : 0 ≤ n) (htop : ∀ d ∈ Bfin ω m n, d.2 �
   · intro i _ j _ hij
     simpa using hij
 
-/-- If `R` has no horizontal crossing, some dual vertex of the top row is joined to the bottom row by a path in `G` (the parity argument of
-`chapter-solutions.tex` line 5215: otherwise the degrees in `B` add up to an even number, but they add up to the number of changes of membership
-in `M` along the bottom side of `R`, which is odd). -/
+/-- If `R` has no horizontal crossing, some dual vertex of the top row is joined to the bottom row by a path in `G`.
+Step 1 of the solution of x.percolation-annulus-cycle (`chapter-solutions.tex` lines 5213-5217 at 65beea4). Line 5216
+picks a component of `G` with an odd number of degree-one vertices of the bottom row (their total is odd, line 5215) and
+applies the handshake count to it. Here the same count is summed over all components meeting the bottom row, i.e.
+applied to their union `B`. If `B` missed the top row, the vertices of odd degree in `B` would be exactly the degree-one
+vertices of the bottom row, so their number, the number of changes of membership in `M` along the bottom side (odd),
+would be even. The conclusion is the printed one: a path of `G` from the bottom row to the top row. -/
 theorem exists_top (hm : 0 ≤ m) (hn : 0 ≤ n) : ∃ d, BSet ω m n d ∧ d.2 = n := by
   by_contra h
   push Not at h

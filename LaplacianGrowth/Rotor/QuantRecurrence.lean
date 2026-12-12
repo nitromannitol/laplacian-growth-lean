@@ -84,7 +84,8 @@ theorem real_chernoff_bound {δ : ℝ} (hδ1 : δ ≤ 1) (J : ℕ) :
   rw [← Real.exp_add]
   congr 1; ring
 
-/-- Step 3 of the book proof (Markov for `2^{-S}`): `ℙ{S < δJ/2} ≤ exp(-½δ(1-log 2)J)`. -/
+/-- `t.quant-recurrence`, `chapter-rotor-basic.tex` lines 1527-1537: the indicators `I_j` are independent with
+`P{I_j = 1} ≥ δ`, and Markov's inequality for `2^{-S}` gives `ℙ{S < δJ/2} ≤ exp(-½δ(1-log 2)J)`. -/
 theorem prob_layerCount_lt {δ : ℝ} (hδ1 : δ ≤ 1) (hb : ∀ j, ENNReal.ofReal δ ≤ percHalf (Ev (scale j))) (J : ℕ) :
     percHalf {ω | (layerCount J ω : ℝ) < δ * J / 2} ≤ ENNReal.ofReal (Real.exp (-(1 / 2) * δ * (1 - Real.log 2) * J)) := by
   set ε : ℝ := (1 / 2 : ℝ) ^ (δ * J / 2) with hε
