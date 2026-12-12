@@ -70,10 +70,10 @@ theorem distTo_iterate_or (ρ : G.RotorConfig {s})
       · omega
 
 omit [Fintype V] in
-/-- ROUTE DEVIATION (erratum E-005): `chapter-rotor-basic.tex` (book `65beea4`) lines 503-504, proof of
-`l.recurrent-rotors-acyclic`, assert "There is an acyclic configuration, because every vertex has a directed path to
-the sink" without a construction. Here each rotor points along the first edge of a shortest path to the sink
-(`exists_head_distTo`); following the rotors then strictly decreases the distance to the sink, so there is no cycle. -/
+/-- FILL (E-005): the book's reason, "every vertex has a directed path to the sink" (`chapter-rotor-basic.tex`, book
+`65beea4`, lines 503-504, proof of `l.recurrent-rotors-acyclic`), made explicit: each rotor points along the first edge of
+a shortest path to the sink (`exists_head_distTo`); following the rotors then strictly decreases the distance to the
+sink, so there is no cycle. -/
 theorem exists_isAcyclic (hs : G.IsGlobalSink s) : ∃ ρ : G.RotorConfig {s}, G.IsAcyclic ρ := by
   have hne : ∀ v : {v : V // v ∉ ({s} : Set V)}, v.1 ≠ s := fun v => by simpa using v.2
   obtain ⟨ρ, hρ⟩ : ∃ ρ : G.RotorConfig {s}, ∀ v : {v : V // v ∉ ({s} : Set V)},

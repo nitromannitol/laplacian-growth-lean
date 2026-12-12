@@ -107,13 +107,13 @@ The Lean proofs are written along the book's proofs, step by step and in the boo
 cites. Where the printed text has an error, a statement or a proof departs from it at that place only: the docstring of
 the Lean declaration says so (`ROUTE DEVIATION (erratum E-…)` for a proof). The errors found in the book while
 formalizing it that the cited revision has not yet corrected are listed in [`ERRATA.md`](ERRATA.md); in short: one gap
-in a printed bound (E-075, the `n³/(2d)` bound of `l.finite-source-topplings` (ii)), one existence claim without a
-construction (E-005, `l.recurrent-rotors-acyclic`). Each is filled in the Lean at the place where it occurs.
+in a printed bound (E-075, the `n³/(2d)` bound of `l.finite-source-topplings` (ii)). It is filled in the Lean at the
+place where it occurs.
 
 Docstrings use these marks: `FILL` for a step the book leaves to the reader, proved by the minimal argument;
 `DIFFERENCE OF FORM` where the book's step is carried out on the library's objects in a form the book does not
 literally print (same argument); `ROUTE DEVIATION (erratum E-…)` where the printed step has an error
-([`ERRATA.md`](ERRATA.md): E-075, E-005). A reading ("reading:") is the interpretation of a book sentence recorded in the
+([`ERRATA.md`](ERRATA.md): E-075). A reading ("reading:") is the interpretation of a book sentence recorded in the
 statement's docstring.
 
 ## Building

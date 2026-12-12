@@ -223,10 +223,9 @@ theorem finrank_harm (hd : 1 ≤ d) (n : ℕ) :
 integers, so by counting stars and bars `dim 𝒫_m(d) = binom(d + m - 1, m)` (which is `binom(d + m - 1, d - 1)` for
 `d ≥ 1`). The monomials of degree `m` are a basis of `𝒫_m(d)` (Mathlib's `basisRestrictSupport`), and the count is
 Mathlib's `Finset.card_finsuppAntidiag_nat_eq_choose`.
-DIFFERENCE OF FORM (E-055): line 715, 'by counting stars and bars': the
-standard count, cited as Mathlib's `Finset.card_finsuppAntidiag_nat_eq_choose` (the number of solutions of
-`k_1 + ⋯ + k_d = m` in nonnegative integers, that is of multisets of size `m` from `d` elements); the book prints no
-argument for it. FILL (in `harmonic_polynomial_decomposition`, `ExercisesPolynomialDecomposition.lean`): the symmetry
+Line 715, 'by counting stars and bars': the standard count, cited as Mathlib's
+`Finset.card_finsuppAntidiag_nat_eq_choose` (the number of solutions of `k_1 + ⋯ + k_d = m` in nonnegative integers,
+that is of multisets of size `m` from `d` elements). FILL (in `harmonic_polynomial_decomposition`, `ExercisesPolynomialDecomposition.lean`): the symmetry
 `binom(d + m - 1, m) = binom(d + m - 1, d - 1)`, `Nat.choose_symm_of_eq_add`. -/
 theorem finrank_homogeneousSubmodule (d m : ℕ) :
     Module.finrank ℝ ↥(homogeneousSubmodule (Fin d) ℝ m) = (d + m - 1).choose m := by

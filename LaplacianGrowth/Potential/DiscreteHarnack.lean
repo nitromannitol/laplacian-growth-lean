@@ -62,8 +62,9 @@ theorem ballGreen_harnack_bound (hd : 2 ≤ d) {s t r : ℝ} (hs : 0 < s) (hst :
 open scoped Classical in
 /-- `l.discrete-harnack` at `z = 0` (proof lines 1539-1625). `R₀ := R₁` is the threshold of
 `eq:harnack-bulk-green-comparison` (`bulk_green_comparison`, "for all sufficiently large `R`", lines 1589-1590), with `R₁ ≥ 32`
-("Let `R ≥ 32`", line 1539); FILL: the book does not name `R₀(d)`. DIFFERENCE OF FORM (E-051):
-the threshold of 1589 is chosen first, as the statement's `R₀(d)`; it depends only on `d`, as printed.
+("Let `R ≥ 32`", line 1539); FILL: the book does not name `R₀(d)`.
+The threshold of 1589 is chosen first, as the statement's `R₀(d)` (the order of quantifiers of the statement); it
+depends only on `d`, as printed.
 The printed `R ≥ 32` (line 1539) is part of the max that defines it (`bulk_green_comparison`:
 `R₁ = max 32 (max R₀' (...))`, so `R₁ ≥ 32`). For `R ≥ R₀` and `x, y ∈ 𝔹^∙(0, R/2)`:
 * lines 1548-1550: `Ā ⊂ B` (`closure_A_subset_B`) and `B̄ ⊂ 𝔹^∙(0, R)` (`closure_B_subset_ball`), so `h` is discrete harmonic

@@ -21,11 +21,10 @@ no site topples (`FiniteTopplingSupport.not_isLegal_cons_of_zero`). Finite seque
 every site of `A` topples, line 37) and `FiniteTopplingSupport.component_finite_card_le`, assembled in
 `FiniteTopplingSupport.finite_range_of_legal`.
 
-DIFFERENCE OF FORM (E-034): the book's sentence "the last toppling of `v_j` in the prefix
-sends a grain to `v_i` after `v_i` has toppled for the last time in the prefix" (Step 2, lines 39-42, as in the solution
-of `x.recurrent-edge-bound`, lines 59-60) follows an individual grain. The library's sandpile records only heights and
-topplings, not individual grains, so this is written as the count of grains received by `v_i` after its last toppling
-(`DivisibleScaling.sum_nbrs_le_height`, through `DivisibleScaling.edge_count_le`). -/
+Step 2 (lines 39-45) argues with heights: "The number of grains at `v_i` is nonnegative after that last toppling, so
+at the end of the prefix `v_i` holds at least #{j>i : v_j ∼ v_i} grains". This is the count of grains received by `v_i`
+after its last toppling (`DivisibleScaling.sum_nbrs_le_height`, through `DivisibleScaling.edge_count_le`), as in the
+solution of `x.recurrent-edge-bound`. -/
 theorem x_finite_toppling_support : Statement.x_finite_toppling_support :=
   fun _ hd σ hσ hfin =>
     ⟨FiniteTopplingSupport.exists_card_bound hd σ hσ hfin,

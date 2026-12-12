@@ -4,31 +4,33 @@
 
 One line per error found while formalizing Volume I that the book (revision `65beea4`) has not yet corrected, most
 serious first. Listed are gaps in a printed proof and omitted steps; errors already
-corrected at `65beea4` are not. All line numbers refer to `65beea4`. Severity: S2 is a gap in a
-printed proof, S3 an omitted step, clause or construction.
+corrected at `65beea4` are not. All line numbers refer to `65beea4`. Severity: S1 is a false statement or a gap the text
+cannot close; S2 a misleading or ambiguous passage, or a missing hypothesis or step; S3 notation, wording, a
+cross-reference, or a proof-route note with no mathematical problem.
 
 Each entry is filled in the Lean at the place where it occurs, and the docstring of the Lean declaration there names
-the entry (`ROUTE DEVIATION (erratum E-…)` where the Lean proof departs from the printed one).
+the entry (`ROUTE DEVIATION (erratum E-075)`, where the Lean proof departs from the printed one).
 
 | id | item | severity | what is wrong | fix |
 |---|---|---|---|---|
 | E-075 | `l.finite-source-topplings` (ii) | S2 gap | the last step of the proof of the bound `n³/(2d)` (`chapter-divisible-zd-scaling.tex` line 466), "`M_t ≤ ∑_{w∈W} σ_t(w)\|w\|²`", fails: `M_t` also counts grains next to `W` (`d = 1`, `n = 2`: `2 ≤ 0`) | every grain lies in `W` or next to it, hence within distance `\|W\|` of `0`; if `\|W\| ≤ n` this is at most `n`; if `\|W\| = n+1`, then by (i) all `n` grains end in `W`, within distance `n`; so `2dt = M_t ≤ n·n² = n³` |
-| E-005 | `l.recurrent-rotors-acyclic` | S3 omitted construction | asserts that an acyclic rotor configuration exists "because every vertex has a directed path to the sink" (`chapter-rotor-basic.tex` lines 503-504) without constructing one | after line 504, add: point each rotor along the first edge of a shortest path to the sink; following the rotors then strictly decreases the distance to the sink |
 
 ## Other identifiers cited in the Lean
 
 The docstrings also cite the identifiers below. None of them is an error of the book: no change to the book was needed
 for any of them, and the book at `65beea4` prints the argument as the Lean follows it. They record either a proof that was
-first written along another route and then reworked to follow the book (E-001, E-003), an accepted rephrasing of a
-printed argument (E-007), or a `DIFFERENCE OF FORM`: a printed step carried out on the library's objects in a form the
+first written along another route and then reworked to follow the book (E-001, E-003), a routine construction the book
+names with its reason and the Lean writes out (E-005), an accepted rephrasing of a printed argument (E-007), or a
+`DIFFERENCE OF FORM`: a printed step carried out on the library's objects in a form the
 book does not literally print, with the same argument (all others).
 
 - E-001: `l.size` (`chapter-sandpile.tex`): the Lean proof was reworked to count the cosets by volume, as printed.
 - E-003: `l.finite-sandpile-stabilizes` (`chapter-sandpile.tex`): the Lean proof was reworked to use the printed lexicographic order of distances.
+- E-005: `l.recurrent-rotors-acyclic` (`chapter-rotor-basic.tex`): fill: the book's reason, "every vertex has a directed path to the sink" (lines 503-504), made explicit: each rotor points along the first edge of a shortest path to the sink.
 - E-007: `l.rotor-cycle-reversal` (`chapter-rotor-basic.tex`): the printed argument (a spanning tree, the one new cycle, injectivity), phrased differently in the Lean.
-- E-009: `l.rotor-recurrence-start-independent`, `x.fin.rotormechanism.differ` (`chapter-rotor-basic.tex`): form: the abelian property applied on the split graph.
+- E-009: `l.rotor-recurrence-start-independent`, `x.fin.rotormechanism.differ` (`chapter-rotor-basic.tex`): form: the abelian property applied in its library form (locally finite digraphs) on the whole split graph, without the book's implicit restriction to a finite digraph.
 - E-033: `l.finite-source-topplings` (i) (`chapter-divisible-zd-scaling.tex`): form: "the last grain that crosses it" (the library's sandpiles have heights, not individual grains).
-- E-034: `x.recurrent-edge-bound`, `x.finite-toppling-support` (solutions): form: grains remaining at a site, counted by mass balance after its last toppling.
+- E-034: `x.recurrent-edge-bound` (solutions): form: grains remaining at a site, counted by mass balance after its last toppling.
 - E-035: `x.openhalfline`, `x.lowersemiinfimumattained`, `x.supremumoflsc`, `x.supremumofcontinuous` (solutions): form: lower semicontinuity by sequences, reached from Mathlib's definition through the library lemma `LscExercises.lowerSemicontinuousWithinAt_iff_seq`.
 - E-036: `x.liminf` (solutions): form: the balls `𝔹(x, 1/(n+1))`, sequences being indexed from `0`.
 - E-037: `x.supremumofcontinuous` (solutions): form: `arctan` extended to `[-∞, +∞]`; `δ` from Mathlib's lower semicontinuity.
@@ -39,16 +41,14 @@ book does not literally print, with the same argument (all others).
 - E-043: `l.harmonic-exit` (`chapter-continuous-potential-theory.tex`): form: the expectations `E_z h(Z_{T_k})`.
 - E-044: `l.harmonic-exit`: form: "uniformly distributed on that circle given the path up to time `T_k`".
 - E-045: `l.harmonic-exit`: form: "Fix `z ∈ D`" (the motion from `z` as `z` plus the motion from `0`).
-- E-046: `x.spherical-measure-smoothing` (solutions): form: "by rotational invariance".
+- E-046: `x.spherical-measure-smoothing` (solutions): form: "by rotational invariance", read as invariance under orthogonal maps (`chapter-continuous-potential-theory.tex` line 524); a reflection carries one point of the sphere to another, which also covers `d = 1`.
 - E-047: `t.dirichletconvergenceC2` (`chapter-discrete-potential-theory.tex`): form: the graph `δℤ^d`.
 - E-048: `t.harmonicsmooth` (`chapter-continuous-potential-theory.tex`): form: "the dominated convergence theorem applies".
 - E-049: `l.harmonic-holomorphic-composition` (`chapter-continuous-potential-theory.tex`): form: "integrating along a path in `Ω` from `z_0` to `z`".
 - E-050: `l.potential-regularity` (b) (`chapter-continuous-potential-theory.tex`): form: "differentiate twice under the integral sign".
-- E-051: `l.discrete-harnack` (`chapter-discrete-potential-theory.tex`): form: "for all sufficiently large `R`".
 - E-052: `x.supremumofcontinuous` (solutions): form: the infimum `f_n(x) = inf_{y∈K} {ψ(y) + n|x − y|}` as an infimum in `ℝ`.
 - E-053: `x.square-mu-harmonic` (solutions): form: `E f(U)` for `U` of law `μ` written as `∫ f dμ`.
 - E-054: `x.square-mu-harmonic` (solutions): form: the Taylor expansion of a polynomial, monomial by monomial.
-- E-055: `x.harmonic-polynomial-decomposition` (solutions): form: "by counting stars and bars", as Mathlib's count.
 - E-056: `x.superharmonicinonedimension` (solutions): form: concavity of an `ℝ ∪ {+∞}`-valued function, in chord form.
 - E-057: `x.finite-toppling-support` (solutions): form: first toppling times of an infinite sequence, read in a finite prefix.
 - E-058: `x.idla-line` (solutions): form: `Y_n = a_n − b_n` through its square on the interval event.
@@ -64,5 +64,5 @@ book does not literally print, with the same argument (all others).
 - E-070: `x.greenunique` (solutions): form: the martingale `u(X_{n∧τ_K})` as the library's compensated martingale, stopped.
 - E-071: `x.transient-harmonic-measure` (solutions): form: the path reversal in kernel form.
 - E-072: `x.harmonic-compactness` (solutions): form: harmonicity reached from the mean value property.
-- E-073: `x.planardualiso` (solutions): form: the circulation along closed walks of the dual, for the plane graph given with its dual.
+- E-073: `x.planardualiso` (solutions): form: the circulation along closed walks of the dual, for the plane graph given with its dual; the solution's topological step (a simple closed dual walk separates the vertices of `G`) enters through the field `dual_cycle` of the statement's plane-dual structure (every circulation of the dual is a difference of a function on `G`), since no plane embedding exists in the library.
 - E-074: `t.divsand-bounded-degree` (`chapter-divisible-sandpile.tex`): form: the martingale of revealed masses.
