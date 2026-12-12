@@ -92,7 +92,8 @@ def l_polya : Prop :=
   (∀ d : ℕ, 1 ≤ d → ∃ C : ℝ, ∀ n : ℕ, 1 ≤ n → ∀ x : Fin d → ℤ,
     (driverLaw {ω | (zd d).walkPath 0 ω n = x}).toReal ≤ C * (n : ℝ) ^ (-(d : ℝ) / 2))
 
-/-- `l.diagonal-potential` (65beea4 line 590): in dimension two the limit defining `a` exists at the diagonal sites `(n, n)`, and for every integer
+/-- `l.diagonal-potential` (65beea4 line 590): in dimension two the limit defining `a` exists at the diagonal sites `(n, n)`, `n ≥ 0` (the reading of the printed proof;
+every `x ∈ ℤ²` is `l.potential-kernel`), and for every integer
 `n ≥ 0`, `a(n+1, n+1) - a(n, n) = 1/(π (2n + 1))` and `a(n, n) = (1/π) ∑_{j=1}^n 1/(2j - 1)`. -/
 def l_diagonal_potential : Prop :=
   (∀ n : ℕ, ∃ L : ℝ, Tendsto (fun m : ℕ => zdGreenN 2 m 0 - zdGreenN 2 m ![(n : ℤ), (n : ℤ)]) atTop (𝓝 L)) ∧

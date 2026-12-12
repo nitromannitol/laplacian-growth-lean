@@ -7,7 +7,7 @@ import Mathlib.Order.Filter.AtTopBot.Tendsto
 /-!
 # Statements: three exercises of `chapter-divisible-sandpile.tex` (book pin `65beea4`)
 
-`x.finite-stabilizable` (line 1545), `x.divsandwithcapacity` (1556) and `x.2explodes` (1596), the three applications of
+`x.finite-stabilizable` (line 1545), `x.divsandwithcapacity` (1560) and `x.2explodes` (1600), the three applications of
 the least action principle `t.LAP`. Standing assumptions as in `Book/Statements/DivisibleFoundations.lean`: `G`
 undirected (simple and symmetric), locally finite (built into `Digraph`), connected, with at least two vertices. The
 Laplacian is `G.laplacian`, `Δf(v) = ∑_{w ∼ v} (f(w) - f(v))`, and "stabilizes" is `DivStabilizes`

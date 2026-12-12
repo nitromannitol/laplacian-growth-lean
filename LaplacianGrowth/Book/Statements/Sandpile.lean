@@ -127,13 +127,13 @@ def l_lemma_basic_rec_sandpile_equivalence : Prop :=
     ∀ σ ξ : G.Sandpile, G.IsRecurrent σ → 0 ≤ ξ →
       (∃ τ, G.StabilizesTo (σ + ξ) τ) ∧ ∀ τ, G.StabilizesTo (σ + ξ) τ → G.IsRecurrent τ
 
-/-- `l.rec0` (65beea4 line 825): every class of `ℤ^{n-1}/ℤ^{n-1}Δ'` contains a recurrent sandpile. -/
+/-- `l.rec0` (65beea4 line 825): every class of `ℤ^{n-1}/ℤ^{n-1}L'` contains a recurrent sandpile. -/
 def l_rec0 : Prop :=
   ∀ {V : Type u} [DecidableEq V] [Fintype V] (G : Digraph V) (s : V), G.IsGlobalSink s →
     ∀ α : G.NonSink → ℤ, ∃ σ : G.Sandpile, G.IsRecurrent σ ∧
       (QuotientAddGroup.mk α : G.SandpileGroup) = QuotientAddGroup.mk σ
 
-/-- `l.rec1` (65beea4 line 863): every class of `ℤ^{n-1}/ℤ^{n-1}Δ'` contains at most one recurrent sandpile. -/
+/-- `l.rec1` (65beea4 line 863): every class of `ℤ^{n-1}/ℤ^{n-1}L'` contains at most one recurrent sandpile. -/
 def l_rec1 : Prop :=
   ∀ {V : Type u} [DecidableEq V] [Fintype V] (G : Digraph V) (s : V), G.IsGlobalSink s →
     ∀ σ ξ : G.Sandpile, G.IsRecurrent σ → G.IsRecurrent ξ →
@@ -173,7 +173,7 @@ def l_eq : Prop :=
            ∀ τ : G.Sandpile, G.StabilizesTo (σ + Pi.single v 1) τ → G.ReachableFrom τ σ]
 
 /-- `c.corollary:least-action-principle` (65beea4 line 1259): on any digraph, if `g ≥ 0` is finitely supported (and lives on the
-non-sink vertices) and `σ - gΔ` is stable, then every legal toppling sequence from `σ` has odometer at most `g`, and there
+non-sink vertices) and `σ + gL` is stable (`L = A - diag(deg)`, the book's graph Laplacian; `toppleBy σ g`), then every legal toppling sequence from `σ` has odometer at most `g`, and there
 is no infinite legal toppling sequence from `σ`. -/
 def c_corollary_least_action_principle : Prop :=
   ∀ {V : Type u} [DecidableEq V] (G : Digraph V) (σ : G.Sandpile) (g : G.NonSink → ℕ),

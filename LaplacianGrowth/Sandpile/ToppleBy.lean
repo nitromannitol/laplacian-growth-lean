@@ -52,7 +52,7 @@ theorem toppleBy_count (σ : G.Sandpile) (l : List G.NonSink) :
   simp only [toppleBy]
   rw [finsum_eq_sum_of_support_subset _ hsub]
 
-/-- If `σ - gΔ` is stable, every legal toppling sequence from `σ` has odometer at most `g`. -/
+/-- If `σ + gL` is stable (`toppleBy σ g`), every legal toppling sequence from `σ` has odometer at most `g`. -/
 theorem odometer_le_of_isStable_toppleBy (σ : G.Sandpile) (g : G.NonSink → ℕ) (hg : (Function.support g).Finite)
     (hst : G.IsStable (G.toppleBy σ g)) (ys : List G.NonSink) (hys : G.IsLegal σ ys) (v : G.NonSink) :
     G.odometer ys v ≤ g v := by
@@ -69,7 +69,7 @@ theorem odometer_le_of_isStable_toppleBy (σ : G.Sandpile) (g : G.NonSink → �
   rw [← hl v]
   exact hle
 
-/-- If `σ - gΔ` is stable, there is no infinite legal toppling sequence from `σ`. -/
+/-- If `σ + gL` is stable (`toppleBy σ g`), there is no infinite legal toppling sequence from `σ`. -/
 theorem not_exists_infinite_legal (σ : G.Sandpile) (g : G.NonSink → ℕ) (hg : (Function.support g).Finite)
     (hst : G.IsStable (G.toppleBy σ g)) :
     ¬ ∃ f : ℕ → G.NonSink, ∀ n, G.IsLegal σ ((List.range n).map f) := by

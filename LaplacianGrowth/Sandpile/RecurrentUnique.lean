@@ -13,7 +13,7 @@ namespace LaplacianGrowth.Digraph
 
 variable {V : Type*} [DecidableEq V] (G : Digraph V)
 
-/-- Helper: toppling by `g` is `σ - gΔ'` (the reduced-Laplacian form of `toppleBy`). -/
+/-- Helper: toppling by `g` is `σ + gL' = σ - g·rLap` (the library's `rLap` is `-L'`; the reduced-Laplacian form of `toppleBy`). -/
 theorem toppleBy_apply_eq_sub_vecMul [Fintype G.NonSink] (σ : G.Sandpile) (g : G.NonSink → ℕ) :
     G.toppleBy σ g = σ - Matrix.vecMul (fun v => (g v : ℤ)) G.rLap := by
   funext w

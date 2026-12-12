@@ -62,7 +62,7 @@ namespace LaplacianGrowth.Digraph
 
 variable {V : Type*} [DecidableEq V] (G : Digraph V)
 
-/-- `σ - gΔ`: the sandpile reached from `σ` by toppling each non-sink vertex `v` exactly `g v` times, legal or not (`g`
+/-- `σ + gL` (`L = A - diag(deg)`, the book's graph Laplacian): the sandpile reached from `σ` by toppling each non-sink vertex `v` exactly `g v` times, legal or not (`g`
 is meant to be finitely supported; `finsum` is `0` otherwise). -/
 noncomputable def toppleBy (σ : G.Sandpile) (g : G.NonSink → ℕ) : G.Sandpile :=
   fun w => σ w + ∑ᶠ v, (g v : ℤ) * G.adj v w - (g w : ℤ) * G.deg w

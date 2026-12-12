@@ -9,7 +9,7 @@ import Mathlib.Probability.Distributions.Exponential
 /-!
 # Statements: examples and a remark of `chapter-divisible-sandpile.tex` (book pin `65beea4`)
 
-`E.parallel` (line 151), `E.nest` (436), `E.poisson2` (466), `E.steps` (506) and `r.one-sided-integrability` (1473).
+`E.parallel` (line 151), `E.nest` (437), `E.poisson2` (467), `E.steps` (507) and `r.one-sided-integrability` (1477).
 Standing assumptions as in `Book/Statements/DivisibleSandpile.lean`: `G` undirected (simple and symmetric), locally
 finite, connected, with at least two vertices.
 
