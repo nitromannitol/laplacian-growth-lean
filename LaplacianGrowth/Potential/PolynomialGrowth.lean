@@ -466,7 +466,14 @@ theorem eq_update_zero {h : (Fin d → ℤ) → ℝ} (k : Fin d) (hk : ∀ x, h 
   have := key (x k)
   rwa [Function.update_eq_self] at this
 
-/-- The converse direction of `l.finitedif` (book lines 1691-1702). -/
+/-- The converse direction of `l.finitedif` (65beea4 lines 1690-1702). "Changing one coordinate at a time along the path
+from `0` to `x`" (lines 1695-1696) is an induction over the set `T` of coordinates already restored, `zeroOut T f` being
+`f` with the coordinates outside `T` set to `0`. Restoring the coordinate `k`, the printed `P_k` (lines 1691-1695,
+`exists_antiderivative`) is taken for `zeroOut (insert k T) f`, whose `k`-th difference is `D_k f` with the same
+coordinates set to `0` and has degree at most `n - 1` (`zeroOut_mem`). `P` vanishes at `x_k = 0` and
+`zeroOut (insert k T) f - P` does not depend on `x_k` (`eq_update_zero`), so `zeroOut (insert k T) f = zeroOut T f + P`:
+the term `P_k(x_1, …, x_k, 0, …, 0)` of the display at line 1698. The empty set gives the constant `f(0)`, and the case
+`n = 0` (lines 1701-1702) needs no separate argument. -/
 theorem mem_of_D_mem {n : ℕ} {f : (Fin d → ℤ) → ℝ} (hf : ∀ i, D i f ∈ PS d ((n : ℤ) - 1)) : f ∈ PS d n := by
   have claim : ∀ T : Finset (Fin d), zeroOut T f ∈ PS d n := by
     intro T

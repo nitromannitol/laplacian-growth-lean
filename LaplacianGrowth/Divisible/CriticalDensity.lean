@@ -40,7 +40,8 @@ theorem lap_perm (hs : G.IsSimple) (ψ : Equiv.Perm V) (hψ : G.IsAutomorphism �
     G.laplacian (fun v => f (ψ v)) x = G.laplacian f (ψ x) := by
   rw [lap_eq G hs, lap_eq G hs, sum_nbrs_perm G ψ hψ f x, deg_perm G hs ψ hψ]
 
-/-- Parallel toppling commutes with automorphisms. -/
+/-- Parallel toppling commutes with automorphisms (book lines 1372-1373, parallel toppling commutes with every graph
+automorphism). -/
 theorem odometer_perm (hs : G.IsSimple) (hdeg : ∀ x, 1 ≤ G.deg x) (ψ : Equiv.Perm V) (hψ : G.IsAutomorphism ψ)
     (σ : V → ℝ) (k : ℕ) : ∀ x, G.parallelOdometer (fun v => σ (ψ v)) k x = G.parallelOdometer σ k (ψ x) := by
   induction k with
@@ -54,6 +55,8 @@ theorem odometer_perm (hs : G.IsSimple) (hdeg : ∀ x, 1 ≤ G.deg x) (ψ : Equi
 /-- `σ^U_k(v) = σ(v) + Δ U_k(v)`. -/
 noncomputable def cfg (σ : V → ℝ) (k : ℕ) (v : V) : ℝ := σ v + G.laplacian (G.parallelOdometer σ k) v
 
+/-- The configurations of parallel toppling commute with automorphisms (book lines 1372-1373, parallel toppling commutes
+with every graph automorphism). -/
 theorem cfg_perm (hs : G.IsSimple) (hdeg : ∀ x, 1 ≤ G.deg x) (ψ : Equiv.Perm V) (hψ : G.IsAutomorphism ψ) (σ : V → ℝ)
     (k : ℕ) (x : V) : cfg G (fun v => σ (ψ v)) k x = cfg G σ k (ψ x) := by
   unfold cfg
@@ -160,7 +163,7 @@ theorem Cd.deg_eq (H : Cd G Γ P) (x y : V) : G.deg x = G.deg y := by
   obtain ⟨ψ, hψ, rfl⟩ := H.htr x y
   exact (deg_perm G H.hs ψ (H.hΓ ψ hψ) x).symm
 
-/-- (a) of `p.cden`: `E U_k(v)` does not depend on `v`. -/
+/-- (a) of `p.cden`: `E U_k(v)` does not depend on `v` (book lines 1379-1381). -/
 theorem Cd.part_a [Nontrivial V] (H : Cd G Γ P) (k : ℕ) (v w : V) :
     ∫ σ, G.parallelOdometer σ k v ∂P = ∫ σ, G.parallelOdometer σ k w ∂P :=
   integral_transport (Γ := Γ) H.hP (h := fun x σ => G.parallelOdometer σ k x)
@@ -168,7 +171,7 @@ theorem Cd.part_a [Nontrivial V] (H : Cd G Γ P) (k : ℕ) (v w : V) :
     (fun ψ hψ x σ => odometer_perm G H.hs H.hdeg ψ (H.hΓ ψ hψ) σ k x) (H.htr v w)
 
 omit [DecidableEq V] in
-/-- Every `σ^U_k(v)` is integrable (book lines 1366-1370). -/
+/-- Every `σ^U_k(v)` is integrable (book lines 1375-1377). -/
 theorem Cd.integrable_cfg [Nontrivial V] [IsProbabilityMeasure P] (H : Cd G Γ P) {o : V} (hint : Integrable (fun σ : V → ℝ => σ o) P) (k : ℕ) :
     ∀ v, Integrable (fun σ => cfg G σ k v) P := by
   induction k with
@@ -190,7 +193,7 @@ theorem Cd.integrable_cfg [Nontrivial V] [IsProbabilityMeasure P] (H : Cd G Γ P
     · exact (integrable_comp_of_abs_le (measurable_cfg G k (G.head v i)) (ih _) (g := fun x => max (x - 1) 0)
         ((measurable_id.sub_const 1).max measurable_const) abs_max_sub_one_le).div_const _
 
-/-- (b) of `p.cden`: `E σ^U_k(o) = E σ(o)` (book lines 1372-1383). -/
+/-- (b) of `p.cden`: `E σ^U_k(o) = E σ(o)` (book lines 1383-1392). -/
 theorem Cd.part_b [Nontrivial V] [IsProbabilityMeasure P] (H : Cd G Γ P) {o : V} (hint : Integrable (fun σ : V → ℝ => σ o) P) (k : ℕ) :
     ∫ σ, cfg G σ k o ∂P = ∫ σ, σ o ∂P := by
   have hI := H.integrable_cfg hint
@@ -229,7 +232,7 @@ end Cden
 /-! ### Order preservation and the stable limit -/
 
 omit [DecidableEq V] in
-/-- Parallel toppling preserves the pointwise order of configurations (book lines 1356-1360). -/
+/-- Parallel toppling preserves the pointwise order of configurations (book lines 1370-1371). -/
 theorem cfg_mono (hs : G.IsSimple) (hsym : G.IsSymmetric) (hdeg : ∀ x, 1 ≤ G.deg x) {η σ : V → ℝ}
     (h : ∀ v, η v ≤ σ v) (k : ℕ) : ∀ v, cfg G η k v ≤ cfg G σ k v := by
   induction k with
@@ -244,7 +247,7 @@ theorem cfg_mono (hs : G.IsSimple) (hsym : G.IsSymmetric) (hdeg : ∀ x, 1 ≤ G
     exact div_le_div_of_nonneg_right (max_le_max (sub_le_sub_right (ih (G.head v i)) 1) le_rfl) (Nat.cast_nonneg _)
 
 omit [DecidableEq V] in
-/-- On a regular graph, parallel toppling started below the constant `M ≥ 1` stays below `M` (book lines 1356-1360). -/
+/-- On a regular graph, parallel toppling started below the constant `M ≥ 1` stays below `M` (book lines 1371-1372). -/
 theorem cfg_le_const (hs : G.IsSimple) (hsym : G.IsSymmetric) (hdeg : ∀ x, 1 ≤ G.deg x)
     (hreg : ∀ x y, G.deg x = G.deg y) {M : ℝ} (hM : 1 ≤ M) {η : V → ℝ} (h : ∀ v, η v ≤ M) (k : ℕ) :
     ∀ v, cfg G η k v ≤ M := by
@@ -380,7 +383,7 @@ theorem measurable_clipC (M : ℝ) : Measurable (clipC (V := V) M) :=
   measurable_pi_lambda _ fun v => (measurable_pi_apply v).min measurable_const
 
 omit [DecidableEq V] in
-/-- The law of `min {σ, M}` is again `Γ`-invariant (book line 1401). -/
+/-- The law of `min {σ, M}` is again `Γ`-invariant (book lines 1401-1402). -/
 theorem invariant_clip (hP : IsInvariantLaw Γ P) (M : ℝ) : IsInvariantLaw Γ (P.map (clipC M)) := by
   intro φ hφ
   rw [Measure.map_map (measurable_configAct φ) (measurable_clipC M),
@@ -414,7 +417,7 @@ theorem Cd.clip_part_b [Nontrivial V] [IsProbabilityMeasure P] (H : Cd G Γ P) {
   · exact (integrable_map_measure (measurable_cfg G k o).aestronglyMeasurable
       (measurable_clipC M).aemeasurable).1 (HQ.integrable_cfg hint' k o)
 
-/-- (c) of `p.cden` for the stable limit (book lines 1400-1420). -/
+/-- (c) of `p.cden` for the stable limit (book lines 1394-1420). -/
 theorem Cd.part_c [Nontrivial V] [IsProbabilityMeasure P] (H : Cd G Γ P) {o : V}
     (hint : Integrable (fun σ : V → ℝ => σ o) P) (hae : ∀ᵐ σ ∂P, G.DivStabilizes σ) :
     ∫ σ, stableFinal G σ o ∂P = ∫ σ, σ o ∂P := by

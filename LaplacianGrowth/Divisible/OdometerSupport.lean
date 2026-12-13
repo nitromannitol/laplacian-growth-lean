@@ -329,7 +329,8 @@ theorem divStabilizes_of_finite_support (hsimple : G.IsSimple) (hsymm : G.IsSymm
     G.DivStabilizes σ ∧ ∀ v : ℕ → V, IsThorough v → {x | 0 < G.divOdometerLim σ v x}.Finite := by
   have hdeg : ∀ x, 1 ≤ G.deg x := fun x => one_le_deg_of_isStronglyConnected G hc x
   obtain ⟨M, hMdef⟩ : ∃ M : ℝ, M = ∑ᶠ x, max (σ x) 0 := ⟨_, rfl⟩
-  -- Step 3: for any toppling sequence, the vertices that ever emit form a finite set.
+  -- Step 2 (lines 265-278): the vertices that ever emit form a finite set, since at most `M` of them have emitted by
+  -- any time (`ncard_divOdometer_pos_le`).
   have hunion : ∀ v : ℕ → V, {x | ∃ k, 0 < G.divOdometer σ v k x}.Finite := by
     intro v
     by_contra hinf
@@ -376,6 +377,8 @@ theorem divStabilizes_of_finite_support (hsimple : G.IsSimple) (hsymm : G.IsSymm
     exact exists_isThorough (V := V)
   obtain ⟨v, hv⟩ := hv0
   refine ⟨?_, fun v' _ => hfinite v'⟩
+  -- Step 3 (lines 280-284): by `l.dichot-odometer` the odometer is finite everywhere or infinite everywhere; infinite
+  -- everywhere would make the finite set of Step 2 all of the infinite `V`.
   rcases G.divOdometerLim_lt_top_or_eq_top hsimple hsymm hc hdeg σ v hv with h | h
   · exact ⟨v, hv, h⟩
   · exfalso

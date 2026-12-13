@@ -89,7 +89,10 @@ theorem stabilizes_of_nonneg_of_finite {s : V} (hs : G.IsGlobalSink s)
     (σ : G.Sandpile) (_hσ : 0 ≤ σ) (hfin : (Function.support σ).Finite) : G.Stabilizes σ :=
   G.stabilizes_of_finite_posMass hs σ (hfin.subset fun x (hx : 0 < σ x) => Function.mem_support.2 hx.ne')
 
-/-- On a finite digraph with a global sink every sandpile stabilizes, including signed ones. -/
+/-- `c.signed-sandpile-stabilizes` (`chapter-sandpile.tex` at 65beea4, statement lines 276-279, proof lines 281-285): on a
+finite digraph every sandpile has finite positive mass (line 282, `Set.toFinite`), and the proof of
+`l.finite-sandpile-stabilizes` in its general form (lines 235-238, sandpiles possibly with negative entries and finite
+positive mass; `stabilizes_of_finite_posMass`) shows that it stabilizes (lines 282-284). -/
 theorem stabilizes_of_finite [Finite V] {s : V} (hs : G.IsGlobalSink s) (σ : G.Sandpile) : G.Stabilizes σ :=
   G.stabilizes_of_finite_posMass hs σ (Set.toFinite _)
 

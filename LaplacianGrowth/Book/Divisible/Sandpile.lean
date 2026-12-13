@@ -114,7 +114,8 @@ theorem t_divsand_bounded_degree : Statement.t_divsand_bounded_degree.{u} := by
     fun h1 hnc => BoundedDegreeB.explodes_of_eq_one G hs hsym hc D hD ν hb μ hμ h1 hnc,
     fun h1 => BoundedDegreeC.stabilizes_of_lt_one G hs hsym hc D hD ν hb μ hμ h1⟩
 
-/-- `p.cden`. -/
+/-- `p.cden` (65beea4 statement lines 1340-1359, proof lines 1361-1427; `CriticalDensity.Cd.part_a`,
+`CriticalDensity.Cd.part_b`, `CriticalDensity.Cd.part_c`, `CriticalDensity.Cd.part_d`). -/
 theorem p_cden : Statement.p_cden.{u} := by
   intro V _ G hs hsym hc _ Γ hΓ htrans o P _ hinv hint
   have H : CriticalDensity.Cd G Γ P := ⟨hs, hsym, hc, hΓ, htrans, hinv⟩

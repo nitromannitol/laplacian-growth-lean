@@ -8,7 +8,8 @@ import Mathlib.Topology.Order.IntermediateValue
 
 Lemma `l.reflection` of the chapter on continuous potential theory (pin 65beea4,
 `chapter-continuous-potential-theory.tex`, statement lines 1752-1761, proof lines 1763-1848) compares the hitting
-probabilities `h_x(E) = P_x{τ_E ≤ τ_r}` (line 1738; `hitProb r E x`, `Continuum/Brownian/HittingProbability.lean`) of a
+probabilities `h_x(E) = P_x{τ_E ≤ τ_r}` (line 1738; `hitProb r E x`, `Continuum/Brownian/HittingProbability.lean`; `h_x(E)` in the form of E-061, see
+`reflection`) of a
 compact set `K ⊂ {|z| ≥ r}` and of the set `K̃ = K⁺ ∪ R K⁻` obtained by reflecting its part `K⁻` in the closed lower
 half-plane across the real axis. This file has the objects of the proof and its Step 1 (lines 1776-1804).
 

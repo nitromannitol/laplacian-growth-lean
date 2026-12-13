@@ -25,7 +25,8 @@ different argument. -/
 theorem l_finite_sandpile_stabilizes : Statement.l_finite_sandpile_stabilizes.{u} :=
   fun G _ hs σ hσ hfin => G.stabilizes_of_nonneg_of_finite hs σ hσ hfin
 
-/-- `c.signed-sandpile-stabilizes`. -/
+/-- `c.signed-sandpile-stabilizes` (`chapter-sandpile.tex` at 65beea4, statement lines 276-279, proof lines 281-285;
+`stabilizes_of_finite`). -/
 theorem c_signed_sandpile_stabilizes : Statement.c_signed_sandpile_stabilizes.{u} :=
   fun G _ hs σ => G.stabilizes_of_finite hs σ
 

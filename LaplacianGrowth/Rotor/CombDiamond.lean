@@ -243,7 +243,12 @@ theorem comb_diamond (d : ℕ) (hd : 2 ≤ d) (a : ℝ) (ha : 0 < a) : ∃ c C :
     intro ρ hρ
     exact fun h => hρ h.1
 
-/-- `c.comb-range-growth` (`chapter-rotor-basic.tex` line 2388). -/
+/-- `c.comb-range-growth` (`chapter-rotor-basic.tex` at 65beea4, statement lines 2387-2400, proof lines 2402-2418).
+Line 2403, "Apply Theorem t.comb-diamond with a = 2": `comb_diamond_main d hd 2` (part (b) of `t.comb-diamond` together
+with the finiteness of `{h ≤ n}`); lines 2403-2405, summability of `C n^{-2}` and the Borel-Cantelli lemma:
+`ae_eventually_good`; lines 2405-2411, `#A_n` and `T(n)` from the count of `#B(0,R)`: `range_growth_of_good`
+(`comb_ball_card`, `rg_ball_tendsto`, `rg_time_tendsto`); lines 2412-2414, `A_n ⊆ R_t ⊆ A_{n+1}` by
+`eq:comb-circuit-range`: `comb_range_sandwich`; lines 2414-2417, the squeeze: `comb_squeeze`. -/
 theorem comb_range_growth (d : ℕ) (hd : 2 ≤ d) (G : Digraph (Fin d → ℤ)) (hG : IsCombMechanism G) (hH : IsCombHalfTurn G) :
     ∀ᵐ ρ ∂G.uniformRotorLaw,
       Tendsto (fun t : ℕ => ((G.rotorRange ρ 0 t).ncard : ℝ) / (t : ℝ) ^ ((d : ℝ) / (d + 1))) atTop

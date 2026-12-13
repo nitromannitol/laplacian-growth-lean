@@ -25,7 +25,7 @@ theorem l_comb_concentration : Statement.l_comb_concentration :=
 theorem t_comb_diamond : Statement.t_comb_diamond :=
   fun d hd a ha => comb_diamond d hd a ha
 
-/-- `c.comb-range-growth`. -/
+/-- `c.comb-range-growth` (65beea4 statement lines 2387-2400, proof lines 2402-2418; `comb_range_growth`). -/
 theorem c_comb_range_growth : Statement.c_comb_range_growth :=
   fun d hd G hG hH => comb_range_growth d hd G hG hH
 

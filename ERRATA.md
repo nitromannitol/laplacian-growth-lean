@@ -52,7 +52,7 @@ book does not literally print, with the same argument (all others).
 - E-056: `x.superharmonicinonedimension` (solutions): form: concavity of an `ℝ ∪ {+∞}`-valued function, in chord form.
 - E-057: `x.finite-toppling-support` (solutions): form: first toppling times of an infinite sequence, read in a finite prefix.
 - E-058: `x.idla-line` (solutions): form: `Y_n = a_n − b_n` through its square on the interval event.
-- E-061: `t.beurling-projection` (`chapter-continuous-potential-theory.tex`): form: the hitting probability `h_x(E)` for the law of `x` plus the motion from `0`.
+- E-061: `t.beurling-projection`, `l.reflection` (`chapter-continuous-potential-theory.tex`): form: the hitting probability `h_x(E)` for the law of `x` plus the motion from `0`.
 - E-062: `c.projection-beurling`, `x.sharp-continuum-beurling`: form: the strong Markov property at `τ_r`.
 - E-063: `c.projection-beurling`, `x.sharp-continuum-beurling`: form: rotation invariance and the motions from `-r`.
 - E-064: `t.layer`, `x.percolation-annulus-cycle` (solutions): form: the parity property (P) cited from the Jordan curve theorem, proved for each discrete instance by a mod-2 count.

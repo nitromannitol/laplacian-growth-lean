@@ -342,7 +342,10 @@ theorem hitProb_reflect_le {r : ℝ} (hr : 0 < r) {K : Set ℂ} (hK : IsCompact 
 frozen statement `l_reflection`: for `r > 0`, a compact `K ⊂ {|z| ≥ r}`, a real `a` with `|a| > r` and a planar Brownian
 motion `Z` from `a` with measurable values and continuous paths, `P{τ_r < τ_K} ≤ P{τ_r < τ_K̃}`. Proof (lines
 1767-1769): `P{τ_r < τ_E} = 1 - h_a(E)` for `E = K, K̃` (`measure_hittingAfter_sphere_lt`), so it suffices that
-`h_a(K̃) ≤ h_a(K)` (`hitProb_reflect_le`). The book says "Since `τ_r` is finite almost surely, we must show that
+`h_a(K̃) ≤ h_a(K)` (`hitProb_reflect_le`). DIFFERENCE OF FORM (E-061): the proof (lines 1767-1848) is written, as
+printed, with `h_x(E)` of line 1738, which here is the law-level `hitProb r E x` (one law for each starting point,
+`HittingProbability.lean`); `measure_hittingAfter_sphere_lt` identifies `P{τ_r < τ_E}` with `1 - h_a(E)` for the given
+motion `Z`, and no printed step of the proof changes. The book says "Since `τ_r` is finite almost surely, we must show that
 `h_a(K̃) ≤ h_a(K)`"; the identity `P{τ_r < τ_E} = 1 - h_a(E)` used here holds without it (complement of
 `{τ_E ≤ τ_r}`). -/
 theorem reflection {r : ℝ} (hr : 0 < r) {K : Set ℂ} (hK : IsCompact K) (hKr : ∀ z ∈ K, r ≤ ‖z‖) {a : ℝ}

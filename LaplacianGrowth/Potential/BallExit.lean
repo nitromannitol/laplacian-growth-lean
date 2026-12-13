@@ -250,6 +250,8 @@ theorem integrable_nsq_walk (hd : 1 ≤ d) (x : Fin d → ℤ) (n : ℕ) :
   exact Integrable.of_bound ((measurable_nsq_walk x n).mono (walkSM_driverSigma_le n) le_rfl).aestronglyMeasurable C
     (ae_of_all _ fun ω => by rw [Real.norm_eq_abs, abs_of_nonneg (nsq_nonneg _)]; exact hC ω)
 
+/-- `|X_n|² - n` is a martingale (book lines 262-264, "Each step of the walk increases the squared norm by one in
+conditional expectation"). -/
 theorem martingale_mart (hd : 1 ≤ d) (x : Fin d → ℤ) : Martingale (mart d x) driverFiltration driverLaw := by
   haveI : IsProbabilityMeasure driverLaw := by unfold driverLaw; infer_instance
   have hint : ∀ n, Integrable (mart d x n) driverLaw := fun n =>
@@ -401,7 +403,8 @@ theorem stopped_mart_eq (n : ℕ) (ω : ℕ → ℝ) :
       nsq ((zd d).walkPath x ω (tau d r x n ω)) - (tau d r x n ω : ℝ) :=
   stoppedProcess_eq_toNat _ _ n ω
 
-/-- Stopping `|X_n|² - n` at the bounded time `τ ∧ n` (book lines 258-266): `E[τ ∧ n] = E|X_{τ ∧ n}|² - |x|²`. -/
+/-- Stopping `|X_n|² - n` at the bounded time `τ ∧ n` (book lines 262-273: the martingale `|X_n|² - n`, lines 262-264,
+stopped at the bounded time `τ ∧ n`, display lines 266-273): `E[τ ∧ n] = E|X_{τ ∧ n}|² - |x|²`. -/
 theorem integral_tau_eq (hd : 1 ≤ d) (n : ℕ) :
     Integrable (fun ω => nsq ((zd d).walkPath x ω (tau d r x n ω))) driverLaw ∧
       ∫ ω, (tau d r x n ω : ℝ) ∂driverLaw = ∫ ω, nsq ((zd d).walkPath x ω (tau d r x n ω)) ∂driverLaw - nsq x := by

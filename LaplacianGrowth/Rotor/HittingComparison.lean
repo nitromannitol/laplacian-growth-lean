@@ -24,7 +24,12 @@ theorem hpC_harmonic_off (Z Y : Set V) (hYZ : Y ⊆ Z) (hpath : ∀ v, v ∉ Z �
   exact G.hitProbIn_harmonic Z Y hYZ v hv hdeg
 
 open Classical in
-/-- `p.hp` (line 188). -/
+/-- `p.hp` (65beea4 statement lines 188-205, proof lines 208-235). The proof is the printed one (lines 209-234): the weight
+`h(v)` of a particle at `v` (`h = hitProbIn Z Y`) is harmonic off `Z` (`hpC_harmonic_off`, line 217), and the weight
+changes by at most the bound (`abs_weight_final_sub_le`, lines 213-234). The final weight is the number of particles in
+`Y`, since the final state is `0` off `Z`, `h = 1` on `Y` and `h = 0` on `Z ∖ Y` (lines 211-213). The printed appeal to
+`l.rotor-hits-absorbing-set` (lines 210-211, "every particle reaches `Z`") is not needed: the statement takes a legal
+actuation list that ends in a stable state, so the final state is stable by hypothesis. -/
 theorem abs_hittingCount_sub_le (Y Z : Set V) (hYZ : Y ⊆ Z) (hpath : ∀ v, v ∉ Z → ∃ z ∈ Z, G.Reaches v z)
     (σ : V → ℕ) (ρ : G.RotorConfig Z) (l : List {v : V // v ∉ Z}) (hl : G.IsLegalAct ⟨σ, ρ⟩ l)
     (hst : (G.actuateList ⟨σ, ρ⟩ l).IsStable) :

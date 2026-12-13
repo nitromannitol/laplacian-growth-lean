@@ -130,7 +130,16 @@ theorem outerBoundary_finite (S : Set V) (hS : S.Finite) : (G.outerBoundary S).F
   rintro y ⟨-, x, hx, i, hi⟩
   exact Set.mem_biUnion hx ⟨i, hi⟩
 
-/-- `l.reflecting-boundary-return`, library form. -/
+/-- `l.reflecting-boundary-return`, library form (65beea4 statement lines 742-750, proof lines 753-762). Proof as printed.
+The first step from `∂S` to `V ∖ S`, from `y` at time `t`, is taken with `Nat.find` (lines 753-754). Since `S` has a
+reflecting boundary, the departures of `y` before this one reached every neighbour of `y` in `S` (lines 754-755), so
+there are at most `M` such neighbours, where `M + 1` is the number of departures of `y` up to time `t` (`card_nbrs_le`).
+By minimality of `t` the walk stayed in `S ∪ ∂S` (`walk_mem_of_no_bad`), so `y ∉ S` received the particle only from
+neighbours in `S`, `M + 1` times, and did not start the walk (lines 756-758). Pigeonhole gives a neighbour that sent the
+particle twice, and `l.first-repeated-edge` (`exists_return_of_repeat`) gives a return to `x` before time `t` (lines
+758-760). If no such step occurs, the walk stays in the finite set `S ∪ ∂S`, so it repeats a directed edge, and
+`l.first-repeated-edge` again gives a return (lines 760-762). FILL (`exists_return_of_repeat`): `l.first-repeated-edge`
+concerns the first repeated edge, which `Nat.find` selects from the repeated edge that the printed proof provides. -/
 theorem exists_return_of_hasReflectingBoundary (hs : G.IsSimple) (hsym : G.IsSymmetric) (hc : G.IsStronglyConnected)
     (ρ : G.RotorConfig (∅ : Set V)) (S : Set V) (hS : S.Finite) (hR : G.HasReflectingBoundary S ρ) (x : V)
     (hx : x ∈ S) (_hdeg : 1 ≤ G.deg x) :

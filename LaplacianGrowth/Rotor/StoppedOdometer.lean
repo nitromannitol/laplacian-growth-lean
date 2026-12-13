@@ -386,7 +386,15 @@ theorem so_inF (hlf : G.IsLocallyFinite) (y : V) : ∃ F : Finset V, ∀ w, G.Ad
 /-! ### `l.rotor-stopped-odometer` -/
 
 /-- The first `k ≤ n` particles of the finite experiment depart from every vertex at most as often as the `n` particles of
-the infinite experiment. -/
+the infinite experiment. `l.rotor-stopped-odometer` (65beea4 statement lines 1722-1729, proof lines 1732-1740), the
+induction behind the printed proof. The book takes the first departure of the finite experiment after which the
+departures from its tail `x` exceed `N_n(x)` and derives a contradiction (lines 1732-1733). Here the same step is the
+inductive step over particles `k` and their steps `t`. Before the step every vertex has been left at most `N_n` times
+(the induction hypothesis; lines 1734-1735). If `x = o`, each particle departs from `o` once in both experiments
+(`so_exp_self`; lines 1733-1734). If `x ≠ o`, every vertex sends particles along the same sequence of edges in both
+experiments (`so_arrivals`, `so_cnt_mono`), so the arrivals at `x`, the present particle included, are at most the
+arrivals at `x` in the infinite experiment. Those equal `N_n(x)`, because every particle that enters `x ≠ o` also leaves
+it (`so_exp_arr`; lines 1735-1739). The departure therefore keeps the count at `x` at most `N_n(x)` (lines 1739-1740). -/
 theorem so_main (hc : G.IsStronglyConnected) (hlf : G.IsLocallyFinite) (o : V) (r : ℕ)
     (ρ : G.RotorConfig (∅ : Set V)) (n : ℕ) :
     ∀ k ≤ n, ∀ w, (G.expDepartures (G.finiteStopSet o r) o ρ k w).toNat ≤
@@ -451,7 +459,8 @@ theorem so_main (hc : G.IsStronglyConnected) (hlf : G.IsLocallyFinite) (o : V) (
     rw [G.so_toNat_succ hc _ o hoA ρ k w, hT]
     exact inner T hTs w
 
-/-- `N_{n,r} ≤ N_n` at every vertex (`l.rotor-stopped-odometer`). -/
+/-- `l.rotor-stopped-odometer` (65beea4 statement lines 1722-1729, proof lines 1732-1740): `N_{n,r} ≤ N_n` at every
+vertex (`so_main` at `k = n`). -/
 theorem expDepartures_finite_le (hc : G.IsStronglyConnected) (hlf : G.IsLocallyFinite) (o : V) (r : ℕ)
     (ρ : G.RotorConfig (∅ : Set V)) (n : ℕ) (x : V) :
     G.expDepartures (G.finiteStopSet o r) o ρ n x ≤ G.expDepartures {o} o ρ n x := by

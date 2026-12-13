@@ -82,7 +82,7 @@ theorem routesTo_of_prefix {s : V} {σ β : V → ℕ} {ρ ρ₁ ρ' : G.RotorCo
     exact hr
 
 /-- One step for each particle: with `α v` particles at `v`, where `α v` steps turn `ρ v` into `ρ₁ v`, firing each `v`
-exactly `α v` times is legal and leaves the rotors `ρ₁`. -/
+exactly `α v` times is legal and leaves the rotors `ρ₁` (`l.rotor-action-transitive`, lines 462-468). -/
 theorem exists_one_step_routing {s : V} (hs : G.IsGlobalSink s) (ρ ρ₁ : G.RotorConfig {s}) :
     ∃ (α β : V → ℕ), ∀ ρ', G.RoutesTo α ρ ρ' ↔ G.RoutesTo β ρ₁ ρ' := by
   classical
@@ -113,6 +113,13 @@ theorem exists_one_step_routing {s : V} (hs : G.IsGlobalSink s) (ρ ρ₁ : G.Ro
   rw [e]
   exact hρ''
 
+/-- `l.rotor-action-transitive` (`chapter-rotor-basic.tex` at 65beea4, statement lines 454-459, proof lines 461-480).
+Lines 462-468: `α(v)` rotor steps turn `ρ(v)` into `ρ₁(v)`; one step per particle gives `ρ₁` and `β`, and
+`α(ρ) = β(ρ₁)` by `l.abelian-rotor`(b) (`exists_one_step_routing`). Lines 470-471: `l.grain` gives a nonnegative
+stable `σ` equivalent to `α - β` (`exists_nonneg_stable_mk_eq`). Lines 472-477: `β(σ(ρ)) = (σ + β)(ρ) = α(ρ) = β(ρ₁)`
+by `l.abelian-rotor`(b) (`routesTo_add`) and `l.rotor-action-equivalence` (`eq_of_routesTo_of_sub_mem_rowLattice`).
+Lines 478-479: by `l.bij`, `β` acts injectively on the acyclic configurations (`eq_of_routesTo_of_isAcyclic`), and
+cancelling gives `σ(ρ) = ρ₁`. -/
 theorem exists_routesTo_of_isAcyclic {s : V} (hs : G.IsGlobalSink s) {ρ ρ₁ : G.RotorConfig {s}}
     (hρ : G.IsAcyclic ρ) (hρ₁ : G.IsAcyclic ρ₁) : ∃ σ : V → ℕ, G.RoutesTo σ ρ ρ₁ := by
   classical
