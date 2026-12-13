@@ -171,7 +171,9 @@ theorem zdDiam_KL (L : ℕ) : zdDiam (KL L) = L := by
 
 /-- `x.beurling-needs-connected` (65beea4 line 1301; solution lines 3748-3768). (a) is
 `ExternalDLA.BeurlingReflect.extHarmonicMeasure_KL`. (b), lines 3760-3762: since `diam(K_L) = L`, the bound would
-give `1/2 ≤ C(1+L)^{-β}` for every `L ≥ 2`, which fails as `L → ∞`. -/
+give `1/2 ≤ C(1+L)^{-β}` for every `L ≥ 2`, which fails as `L → ∞`. Solution lines 3762-3768 (the hypothesis of
+`t.beurling` cannot be weakened to one point of `K` at distance at least `n - 1` from `x`) answer the second lead-in
+sentence of the exercise, which the statement reads as commentary; they are not formalized here. -/
 theorem x_beurling_needs_connected :
     (∀ L : ℕ, 2 ≤ L →
       extHarmonicMeasure (({0, ![(L : ℤ), 0]} : Finset (Fin 2 → ℤ)) : Set (Fin 2 → ℤ)) 0 = 1 / 2) ∧

@@ -2,6 +2,11 @@ import LaplacianGrowth.Rotor.Basic
 
 /-!
 # Rotor walk reaches the absorbing set (`l.rotor-hits-absorbing-set`)
+
+`chapter-rotor-basic.tex` at 65beea4, lines 113-120: if the particle never enters `Z`, some vertex is visited infinitely
+often (114-115, `exists_infinitely_visited`); then so is every out-neighbour, since each visit advances the rotor
+(115-118, `infinitely_visited_head`); along a path to `Z` a vertex of `Z` is visited (118-119,
+`infinitely_visited_reaches`, `no_avoid`).
 -/
 
 namespace LaplacianGrowth.Digraph

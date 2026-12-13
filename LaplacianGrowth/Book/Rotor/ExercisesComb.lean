@@ -13,7 +13,7 @@ namespace LaplacianGrowth.Book
 
 open LaplacianGrowth
 
-/-- `x.comb-lopsided` (`chapter-rotor-basic.tex` 2539-2580; solution `chapter-solutions.tex` 5370-5446): the labels
+/-- `x.comb-lopsided` (`chapter-rotor-basic.tex` 2539-2581; solution `chapter-solutions.tex` 5374-5451, pin 65beea4): the labels
 concentrate around `F(x) = ∑ q_{j,s_j} |x_j|`, so the circuit ranges are squeezed between `(1 ∓ ε) n K`, from which
 `Leb(K)`, `T(n)` and the range follow, part (a) being the case `d = 2` with the order N, E, W, S; the route is in
 `Rotor/ExercisesCombLopsidedShape.lean`, `ExercisesCombLopsidedVolume.lean`, `ExercisesCombLopsidedRange.lean` and

@@ -51,7 +51,11 @@ theorem stabilizesTo_add_sum_take (vs : List G.NonSink) (σ : G.Sandpile) (τ : 
       List.map_append, List.sum_append, ← add_assoc]
     simpa using h3
 
-/-- Corollary after `l.com` (line 368). -/
+/-- Corollary after `l.com` (65beea4 statement lines 372-382, proof lines 383-389). Lines 384-387 of the printed proof:
+the grain additions moved to the front (`stabilizesTo_add_single_of_chain`, induction in `stabilizesTo_add_sum_take`),
+so `(E_{v_k} ∘ ⋯ ∘ E_{v_1})(σ)` is a stabilization of `σ + ∑ δ_{v_i}`. The statement reads `(σ + ∑ δ_{v_i})°` as
+`StabilizesTo`, so the final appeal to `l.toppling-sequence-comparison`(b) (lines 387-388), which makes the
+stabilization unique, is not needed here; uniqueness is `stabilizesTo_unique`. -/
 theorem stabilizesTo_add_sum_of_chain (vs : List G.NonSink) (hvs : vs ≠ []) (σ : G.Sandpile)
     (τ : ℕ → G.Sandpile) (h0 : τ 0 = σ)
     (hτ : ∀ i (h : i < vs.length), G.StabilizesTo (τ i + Pi.single vs[i] 1) (τ (i + 1))) :

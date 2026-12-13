@@ -3,7 +3,7 @@ import LaplacianGrowth.Sandpile.HigherdLayers
 /-!
 # The growing cubes of `p.higherd-exploding` and the deterministic criterion
 
-`chapter-sandpile.tex`, lines 2319-2379. `J_N = [-⌊(N-1)/2⌋, ⌊N/2⌋]` has `N` points, and `J_{N+1}` adds one point above (`N`
+`chapter-sandpile.tex` at 65beea4, lines 2326-2375. `J_N = [-⌊(N-1)/2⌋, ⌊N/2⌋]` has `N` points, and `J_{N+1}` adds one point above (`N`
 odd) or below (`N` even). The box `boxF N i` of `ℤ^{n+1}` has sides `J_{N+1}` in the first `i` coordinates and `J_N` in the
 others; `boxF N (i+1)` is `boxF N i` plus a layer, and `boxF N (n+1) = boxF (N+1) 0`. If all these layers (`N ≥ K`) are
 internally spanned by the sites with `η = 2n+1`, then, with `d = n+1` extra grains on `boxF K 0`, every `boxF N i` can be
@@ -150,7 +150,7 @@ theorem sigF_layer (η : (Fin (n + 1) → ℤ) → ℤ) (K N : ℕ) (hK : 1 ≤ 
   rw [if_neg (layer_outside K N hK hKN i x hx)]
   simp
 
-/-- The boxes `boxF N k`, `N ≥ K`, can be toppled once each (`chapter-sandpile.tex` lines 2332-2351, 2371-2379). -/
+/-- The boxes `boxF N k`, `N ≥ K`, can be toppled once each (`chapter-sandpile.tex` lines 2333-2354, 2367-2374). -/
 theorem boxes_good (η : (Fin (n + 1) → ℤ) → ℤ) (hlow : ∀ x, (n : ℤ) + 1 ≤ η x) (K : ℕ) (hK : 1 ≤ K)
     (hspan : ∀ N, K ≤ N → ∀ i : Fin (n + 1),
       IsInternallySpanned n (bpBox (mF N i)) {y | 2 * (n : ℤ) + 1 ≤ η (psi i (cF N i) (loF N (i : ℕ)) y)}) :

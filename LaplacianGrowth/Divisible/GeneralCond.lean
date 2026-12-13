@@ -4,7 +4,7 @@ import LaplacianGrowth.Divisible.LeastAction
 /-!
 # Stabilizable iff some toppling procedure stabilizes (`p.generalcond`)
 
-`chapter-divisible-sandpile.tex`, lines 270-291.
+`chapter-divisible-sandpile.tex` at 65beea4, lines 265-286 (statement 265-270, proof 272-286).
 -/
 
 open scoped ENNReal NNReal
@@ -86,7 +86,7 @@ theorem genCond_jump (c : ℝ) (s r : ℝ≥0) (hsr : s < r)
     exact absurd hlt (lt_irrefl _)
 
 omit [DecidableEq V] in
-/-- The single-jump procedure `U_t^η(v) = f(v) 1_{[1,∞)}(t)` (book lines 285-289) is a toppling procedure when `f ≥ 0`. -/
+/-- The single-jump procedure `U_t^η(v) = f(v) 1_{[1,∞)}(t)` (book lines 280-285) is a toppling procedure when `f ≥ 0`. -/
 theorem isTopplingProcedure_singleJump (f : V → ℝ) (hf : 0 ≤ f) :
     G.IsTopplingProcedure (fun (t : ℝ≥0) (v : V) (_ : V → ℝ) => if 1 ≤ t then f v else 0) := by
   have hfv : ∀ v, 0 ≤ f v := fun v => Pi.le_def.1 hf v
@@ -120,7 +120,7 @@ theorem genCond_odometer_singleJump (f : V → ℝ) (hf : 0 ≤ f) (σ : V → �
   · refine le_iSup_of_le (1 : ℝ≥0) (le_of_eq ?_)
     simp
 
-/-- `p.generalcond` (line 270). -/
+/-- `p.generalcond` (line 265; proof lines 272-286). -/
 theorem divStabilizes_iff_exists_isStabilizing (hs : G.IsSimple) (hc : G.IsStronglyConnected) [Nontrivial V]
     (σ : V → ℝ) : G.DivStabilizes σ ↔ ∃ U, G.IsTopplingProcedure U ∧ G.IsStabilizing U σ := by
   rw [G.divStabilizes_iff_nonempty hs hc σ]

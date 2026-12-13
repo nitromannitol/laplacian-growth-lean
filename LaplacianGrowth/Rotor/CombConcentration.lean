@@ -6,7 +6,7 @@ import Mathlib.Probability.HasLawExists
 /-!
 # Hoeffding's inequality with the constant `2` (`l.comb-concentration`)
 
-Book `chapter-rotor-basic.tex` at `65beea4`, lines 2220-2280. The upper bound is the book's proof: `X² ≤ X`
+Book `chapter-rotor-basic.tex` at `65beea4`, lines 2220-2263. The upper bound is the book's proof: `X² ≤ X`
 gives `f'' ≤ f'(1 - f') ≤ 1/4` for `f = log E e^{λX}` (`iteratedDeriv_two_cgf_le`), Taylor's theorem gives
 `E e^{λ(X - EX)} ≤ e^{λ²/8}` (`cgf_taylor`, `mgf_sub_mean_le`), independence multiplies the moment generating functions
 (`iIndepFun.mgf_sum`), Markov's inequality with `λ = 4u/N` gives the upper tail `e^{-2u²/N}` (`upper_tail`), and the lower tail is the
@@ -34,7 +34,7 @@ theorem integrableExpSet_of_mem_Icc01 (hm : AEMeasurable X μ) (hX : ∀ᵐ ω �
   simp only [integrableExpSet, Set.mem_setOf_eq, Set.mem_univ, iff_true]
   exact integrable_exp_mul_of_mem_Icc hm hX
 
-/-- The book's bound `f'' ≤ 1/4` for `f(λ) = log E e^{λX}`, `X ∈ [0, 1]` (`chapter-rotor-basic.tex` lines 2233-2236): from
+/-- The book's bound `f'' ≤ 1/4` for `f(λ) = log E e^{λX}`, `X ∈ [0, 1]` (`chapter-rotor-basic.tex` lines 2233-2240): from
 `X² ≤ X` one gets `f'' = E[X² e^{λX}]/E e^{λX} - f'² ≤ f'(1 - f') ≤ 1/4`. -/
 theorem iteratedDeriv_two_cgf_le (hm : AEMeasurable X μ) (hX : ∀ᵐ ω ∂μ, X ω ∈ Set.Icc (0 : ℝ) 1) (v : ℝ) :
     iteratedDeriv 2 (cgf X μ) v ≤ 1 / 4 := by
@@ -76,7 +76,7 @@ theorem iteratedDeriv_two_cgf_le (hm : AEMeasurable X μ) (hX : ∀ᵐ ω ∂μ,
   nlinarith [sq_nonneg (A / mgf X μ v - 1 / 2)]
 
 /-- Taylor's theorem with the Lagrange remainder for `f = cgf X μ`, with `f(0) = 0` and `f'(0) = E X`
-(`chapter-rotor-basic.tex` lines 2237-2238). -/
+(`chapter-rotor-basic.tex` line 2241). -/
 theorem cgf_taylor {t : ℝ} (ht : 0 < t) (hs : Set.Icc 0 t ⊆ interior (integrableExpSet X μ)) :
     ∃ u ∈ Set.Ioo 0 t, cgf X μ t = t * μ[X] + iteratedDeriv 2 (cgf X μ) u * t ^ 2 / 2 := by
   have hu : UniqueDiffOn ℝ (Set.Icc 0 t) := uniqueDiffOn_Icc ht
@@ -94,7 +94,7 @@ theorem cgf_taylor {t : ℝ} (ht : 0 < t) (hs : Set.Icc 0 t ⊆ interior (integr
   simp only [Nat.cast_one, inv_one, one_mul, pow_zero, smul_eq_mul, sub_zero, Nat.factorial] at h
   linarith
 
-/-- The book's bound `E e^{λ(X - EX)} ≤ e^{λ²/8}` for `λ ≥ 0` and `X ∈ [0, 1]` (`chapter-rotor-basic.tex` lines 2237-2240). -/
+/-- The book's bound `E e^{λ(X - EX)} ≤ e^{λ²/8}` for `λ ≥ 0` and `X ∈ [0, 1]` (`chapter-rotor-basic.tex` lines 2241-2245). -/
 theorem mgf_sub_mean_le (hm : AEMeasurable X μ) (hX : ∀ᵐ ω ∂μ, X ω ∈ Set.Icc (0 : ℝ) 1) {t : ℝ} (ht : 0 ≤ t) :
     mgf (fun ω => X ω - μ[X]) μ t ≤ Real.exp (t ^ 2 / 8) := by
   rcases ht.eq_or_lt with rfl | ht
@@ -115,7 +115,7 @@ theorem mgf_sub_mean_le (hm : AEMeasurable X μ) (hX : ∀ᵐ ω ∂μ, X ω ∈
 
 end UpperBound
 
-/-- The upper tail with the constant `2` (`chapter-rotor-basic.tex` lines 2241-2243): independence multiplies the moment
+/-- The upper tail with the constant `2` (`chapter-rotor-basic.tex` lines 2246-2251): independence multiplies the moment
 generating functions, Markov's inequality gives `exp(-λu + Nλ²/8)`, and `λ = 4u/N` gives `e^{-2u²/N}`. -/
 theorem upper_tail {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (N : ℕ) (hN : 1 ≤ N)
     (X : Fin N → Ω → ℝ) (hXm : ∀ i, Measurable (X i)) (hind : iIndepFun X P) (hX : ∀ i ω, X i ω ∈ Set.Icc (0 : ℝ) 1)
@@ -164,7 +164,7 @@ theorem upper_tail {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabi
         field_simp
         ring
 
-/-- The upper bound with the constant `2`, for every probability space (`chapter-rotor-basic.tex` lines 2226-2244): the
+/-- The upper bound with the constant `2`, for every probability space (`chapter-rotor-basic.tex` lines 2232-2251): the
 upper tail by `upper_tail`, the lower tail by applying it to `1 - X_i` (the book's `N - Y`), and the sum of the two bounds. -/
 theorem hoeffdingWith_two : HoeffdingWith.{u} 2 := by
   intro Ω _ P _ N hN X hXm hind hX t ht
@@ -233,7 +233,7 @@ theorem gaussian_tail_lower (a : ℝ) (ha : 0 ≤ a) :
         apply div_le_div_of_nonneg_right _ (by norm_num)
         nlinarith
 
-/-- For `c > 2` the Gaussian tail beats `2 e^{-c a^2}` for large `a` (`chapter-rotor-basic.tex` lines 2272-2277). -/
+/-- For `c > 2` the Gaussian tail beats `2 e^{-c a^2}` for large `a` (`chapter-rotor-basic.tex` lines 2258-2262). -/
 theorem exists_gap (c : ℝ) (hc : 2 < c) :
     ∃ a : ℝ, 0 ≤ a ∧ 2 * Real.exp (-c * a ^ 2) < (1 / 2) * gaussianPDFReal 0 (1 / 4 : ℝ).toNNReal (a + 1 / 2) := by
   have hcv : ((1 / 4 : ℝ).toNNReal : ℝ) = 1 / 4 := Real.coe_toNNReal _ (by norm_num)
@@ -297,7 +297,7 @@ theorem measurable_coinVal : Measurable coinVal.{u} := by
 theorem coinVal_mem (b : ULift.{u} Bool) : coinVal b ∈ Set.Icc (0 : ℝ) 1 := by
   unfold coinVal; split_ifs <;> simp
 
-/-- Sharpness (`chapter-rotor-basic.tex` lines 2262-2277): for `c > 2` the inequality fails for sums of fair coins. -/
+/-- Sharpness (`chapter-rotor-basic.tex` lines 2253-2262): for `c > 2` the inequality fails for sums of fair coins. -/
 theorem not_hoeffdingWith (c : ℝ) (hc : 2 < c) : ¬ HoeffdingWith.{u} c := by
   intro H
   obtain ⟨Ω, mΩ, P, X, hXm, hlaw, hind, hP⟩ := exists_iid ℕ coinLaw.{u}
@@ -366,7 +366,7 @@ theorem not_hoeffdingWith (c : ℝ) (hc : 2 < c) : ¬ HoeffdingWith.{u} c := by
   linarith
 
 
-/-- `l.comb-concentration` (`chapter-rotor-basic.tex` lines 2220-2280). -/
+/-- `l.comb-concentration` (`chapter-rotor-basic.tex` lines 2220-2263). -/
 theorem comb_concentration : HoeffdingWith.{u} 2 ∧ ∀ c : ℝ, 2 < c → ¬ HoeffdingWith.{u} c :=
   ⟨hoeffdingWith_two, fun c hc => not_hoeffdingWith c hc⟩
 

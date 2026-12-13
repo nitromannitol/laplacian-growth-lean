@@ -5,8 +5,9 @@ import LaplacianGrowth.Book.Statements.Sandpile
 /-!
 # `chapter-sandpile.tex`: bootstrap percolation
 
-Book statements `l.lemma:large-deviation-bp` (lines 2183-2300) and `p.higherd-exploding` (lines 2315-2379), proved from
-the library (`LaplacianGrowth.Sandpile.BootstrapFacts`, `LaplacianGrowth.Sandpile.BootstrapLD`,
+Book statements `l.lemma:large-deviation-bp` (lines 2183-2300) and `p.higherd-exploding` (65beea4 lines 2314-2375:
+statement 2314-2325, proof 2326-2375), proved from the library
+(`LaplacianGrowth.Sandpile.BootstrapFacts`, `LaplacianGrowth.Sandpile.BootstrapLD`,
 `LaplacianGrowth.Sandpile.HigherdExploding`).
 -/
 

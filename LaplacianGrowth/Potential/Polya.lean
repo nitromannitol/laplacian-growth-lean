@@ -257,7 +257,7 @@ theorem q_two_mul_ge : ∃ B : ℝ, 0 < B ∧ ∀ m : ℕ, B / Real.sqrt ((m : �
   obtain ⟨A, B, hA, hB, hb⟩ := bm_bounds
   exact ⟨B, hB, fun m => by rw [q_two_mul_zero]; exact (hb m).1⟩
 
-/-! ### The walk on `ℤ^d`: conditioning on the coordinates that move (book lines 494-497) -/
+/-! ### The walk on `ℤ^d`: conditioning on the coordinates that move (book lines 498-501) -/
 
 section Lattice
 
@@ -275,7 +275,7 @@ theorem Ncount_cons {n : ℕ} (j : Fin d) (γ : Fin n → Fin d) (i : Fin d) :
 /-- Given the sequence of coordinates that move, the coordinates of `X_n` are independent one-dimensional walks, run for `N_i` steps. -/
 noncomputable def Phi {n : ℕ} (γ : Fin n → Fin d) (x : Fin d → ℤ) : ℝ := ∏ i, q (Ncount γ i) (x i)
 
-/-- `P_0{X_n = x}` for simple random walk on `ℤ^d`, as an average over the sequence of coordinates that move (book lines 494-497). -/
+/-- `P_0{X_n = x}` for simple random walk on `ℤ^d`, as an average over the sequence of coordinates that move (book lines 498-501). -/
 noncomputable def Fker (d n : ℕ) (x : Fin d → ℤ) : ℝ := (1 / (d : ℝ) ^ n) * ∑ γ : Fin n → Fin d, Phi γ x
 
 theorem Phi_nonneg {n : ℕ} (γ : Fin n → Fin d) (x : Fin d → ℤ) : 0 ≤ Phi γ x :=
@@ -585,7 +585,12 @@ theorem Fker_zero (x : Fin d → ℤ) : Fker d 0 x = if x = 0 then 1 else 0 := b
     exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
 
 open DiracPlusOne in
-/-- The law of the walk on `ℤ^d` at time `n` is the kernel `F_n` (book lines 494-497). -/
+/-- The law of the walk on `ℤ^d` at time `n` is the kernel `F_n` (65beea4 lines 498-501).
+FILL (65beea4 lines 498-501, "Given `N_1,…,N_d`, the coordinates of `X_n` are independent, and the `i`th has the law of
+one-dimensional simple random walk at time `N_i`"): the book states the conditional law without proof. Here the mixture
+`Fker` over the sequences of moving coordinates is identified with the law of `X_n` as the solution of the forward
+equation started at `δ_0` (`pj_zd_eq`), whose one-step recursion (`Fker_succ`, `prod_step`) is the uniform choice of
+the coordinate and of the sign. -/
 theorem pj_zd_Fker (hd : 1 ≤ d) (n : ℕ) (w x : Fin d → ℤ) :
     pj (zd d) n w x = ENNReal.ofReal (Fker d n (x - w)) :=
   pj_zd_eq hd (Fker d) Fker_zero Fker_nonneg Fker_succ n w x
@@ -935,7 +940,10 @@ theorem pj_zd_one (n : ℕ) (w x : Fin 1 → ℤ) : DiracPlusOne.pj (zd 1) n w x
       ring) n w x
   simpa using this
 
-/-- The two-dimensional kernel through the rotated coordinates `(x₁ + x₂, x₁ - x₂)` (book `eq:rotated-walks`). -/
+/-- The two-dimensional kernel through the rotated coordinates `(x₁ + x₂, x₁ - x₂)` (book `eq:rotated-walks`).
+FILL (65beea4 lines 441-455, `eq:rotated-walks`, "the four pairs of signs … are equally likely. Hence `U` and `V` are
+independent one-dimensional simple random walks"): the product of the laws of `U` and `V` solves the forward equation of
+the walk, the four sign pairs being its one-step recursion, so it is the law of `X_k` by `pj_zd_eq`. -/
 theorem pj_zd_two (n : ℕ) (w x : Fin 2 → ℤ) :
     DiracPlusOne.pj (zd 2) n w x =
       ENNReal.ofReal (q n ((x 0 - w 0) + (x 1 - w 1)) * q n ((x 0 - w 0) - (x 1 - w 1))) := by

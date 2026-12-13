@@ -2,6 +2,11 @@ import LaplacianGrowth.Rotor.Actuate
 
 /-!
 # The abelian property of rotor walk (`l.abelian-rotor`)
+
+`chapter-rotor-basic.tex` at 65beea4, lines 163-178. (a), lines 164-173 (`count_le_of_isLegalAct`, `count_le_all_aux`):
+the first actuation of the second sequence that exceeds the count of the first, at `x`; every vertex has sent `x` at
+most as many particles, so `x` holds none and the actuation is not legal. (b), lines 175-177
+(`actuateList_eq_of_isStable`): (a) both ways; the counts determine rotors and particles.
 -/
 
 namespace LaplacianGrowth.Digraph

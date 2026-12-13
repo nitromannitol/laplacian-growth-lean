@@ -26,7 +26,7 @@ structure ZdShape (c : (Fin d → ℤ) → ℕ) : Prop where
     c (z + ((Pi.single i (1 : ℤ) : Fin d → ℤ) - (Pi.single j (1 : ℤ) : Fin d → ℤ))) ≤ c z
 
 /-- Symmetry and monotonicity of the final odometer of a legal stabilizing sequence from an invariant, decreasing
-sandpile (`chapter-sandpile.tex`, lines 1626-1641). -/
+sandpile (`chapter-sandpile.tex` at 65beea4, lines 1641-1659). -/
 theorem zd_shape_of_legal (hd : 1 ≤ d) (σ : (Fin d → ℤ) → ℤ)
     (hflip : ∀ i, σ ∘ zdFlip i = σ) (hswap : ∀ i j, σ ∘ zdSwap i j = σ)
     (hdec1 : ∀ (k : Fin d) (x : Fin d → ℤ), 0 ≤ x k → σ (x + (Pi.single k (1 : ℤ) : Fin d → ℤ)) ≤ σ x)

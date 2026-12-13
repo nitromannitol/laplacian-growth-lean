@@ -564,7 +564,7 @@ theorem zd_dominates_a {d : ℕ} (hd : 1 ≤ d) (σ : (Fin d → ℤ) → ℤ) (
         omega
 
 /-- The odometer of the first `t` rounds of parallel toppling is the odometer of a finite legal sequence, provided
-the sandpile stabilizes (`chapter-sandpile.tex`, proof of `l.parallel-dominates` (b)). -/
+the sandpile stabilizes (`chapter-sandpile.tex` lines 1436-1445, proof of `l.parallel-dominates` (b)). -/
 theorem zd_dominates_b {d : ℕ} (hd : 1 ≤ d) (σ : (Fin d → ℤ) → ℤ) (xs : List (zd d).NonSink)
     (hst : (zd d).IsStable ((zd d).toppleList (zdSandpile σ) xs)) (t : ℕ) :
     ∃ L : List (zd d).NonSink, (zd d).IsLegal (zdSandpile σ) L ∧
@@ -614,7 +614,8 @@ theorem zd_dominates_b {d : ℕ} (hd : 1 ≤ d) (σ : (Fin d → ℤ) → ℤ) (
       · rw [if_neg hy]
         refine List.count_eq_zero.2 fun hmem => hy ((hMmem _).1 hmem).2
 
-/-- `l.parallel-dominates` (b): if `σ` stabilizes with final odometer `u`, then `u_t = u` for some `t`. -/
+/-- `l.parallel-dominates` (b) (`chapter-sandpile.tex` lines 1436-1445): if `σ` stabilizes with final odometer `u`, then
+`u_t = u` for some `t`. -/
 theorem zd_dominates_b' {d : ℕ} (hd : 1 ≤ d) (σ : (Fin d → ℤ) → ℤ) (u : (zd d).NonSink → ℕ)
     (h : ∃ l : List (zd d).NonSink, (zd d).IsLegal (zdSandpile σ) l ∧
       (zd d).IsStable ((zd d).toppleList (zdSandpile σ) l) ∧ ∀ v, (zd d).odometer l v = u v) :

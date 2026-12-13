@@ -125,7 +125,8 @@ theorem IsMin.transpose {T : Finset ι} {C : Matrix ι ι ℤ} {m : ℕ} (h : Is
   exact h C'ᵀ (by simpa using hr.transpose) hc.transpose y x hy hx hne
 
 /-- The pivot (`chapter-solutions.tex`, lines 4026-4028): if the remaining submatrix of some matrix reached from `C` is
-not zero, there is a reached matrix with a nonzero entry there of least absolute value. -/
+not zero, there is a reached matrix with a nonzero entry there of least absolute value. The printed descent (lines
+4026-4029) is written as a least-pivot choice. -/
 theorem exists_isMin {T : Finset ι} {C : Matrix ι ι ℤ}
     (h : ∃ C', Reach C C' ∧ Cleared T C' ∧ ∃ x y, x ∉ T ∧ y ∉ T ∧ C' x y ≠ 0) :
     ∃ C₀ i j, Reach C C₀ ∧ Cleared T C₀ ∧ i ∉ T ∧ j ∉ T ∧ C₀ i j ≠ 0 ∧ IsMin T C₀ (C₀ i j).natAbs := by

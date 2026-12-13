@@ -5,6 +5,11 @@ import LaplacianGrowth.Order.FirstReturn
 
 /-!
 # The particle addition operator permutes acyclic configurations (`l.bij`)
+
+`chapter-rotor-basic.tex` at 65beea4, lines 407-417: add the edge `(s, v)` and point the rotor at `s` along it (408,
+`addSinkEdge`, `extRotor`); acyclic configurations are the unicycle pairs with `x = s` (408-411,
+`isUnicyclePair_extRotor_iff`); `l.rotor-cycle-reversal` (411-412, `exists_equiv_walkStep`); the first return to `s`
+permutes them (412-414, `exists_firstReturn_equiv`) and is `E_v` (414-416, `walkStep_addSinkEdge_iterate`).
 -/
 
 namespace LaplacianGrowth.Digraph

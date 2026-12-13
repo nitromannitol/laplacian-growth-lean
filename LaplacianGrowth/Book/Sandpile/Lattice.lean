@@ -24,7 +24,8 @@ theorem l_symmetry_lemma : Statement.l_symmetry_lemma :=
 theorem l_lemma_monotonicity_lemma : Statement.l_lemma_monotonicity_lemma :=
   fun _ hd e he σ₀ hrefl hdec t => zd_monotonicity hd e he σ₀ hrefl hdec t
 
-/-- `l.parallel-dominates`. -/
+/-- `l.parallel-dominates` (`chapter-sandpile.tex` at 65beea4, statement lines 1407-1418, proof lines 1420-1446; (a)
+lines 1421-1434, (b) lines 1436-1445). -/
 theorem l_parallel_dominates : Statement.l_parallel_dominates :=
   fun d hd σ =>
     ⟨fun l hl => by

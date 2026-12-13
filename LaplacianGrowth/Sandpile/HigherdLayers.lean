@@ -5,7 +5,8 @@ import LaplacianGrowth.Sandpile.Bootstrap
 /-!
 # Layers of a growing box on `ℤ^{n+1}` (`p.higherd-exploding`, first step)
 
-`chapter-sandpile.tex`, lines 2332-2351. A box `A = ∏ [lo j, hi j]` of sites each toppled once is enlarged by a layer `L`
+`chapter-sandpile.tex` at 65beea4, lines 2333-2354 (the layers 2333-2342, the step adding one layer 2344-2354).
+A box `A = ∏ [lo j, hi j]` of sites each toppled once is enlarged by a layer `L`
 (one coordinate fixed one step beyond the box). Every site of `L` has a neighbour in `A`. If `L`, identified with a box
 of `ℤ^n` by deleting the fixed coordinate (`Fin.succAbove`), is internally spanned under bootstrap percolation of
 threshold `n` from the infected set `{ω}`, then the sites of `A ∪ L` can be toppled once each: a site with a neighbour in `A`
@@ -284,8 +285,9 @@ theorem bootstrapInfected_congr {B A A' : Set (Fin n → ℤ)} (h : ∀ y ∈ B,
   | init hB hA => exact BootstrapInfected.init hB ((h _ hB).1 hA)
   | step S hB hcard hS _ ih => exact BootstrapInfected.step S hB hcard hS ih
 
-/-- Adding a layer to a box of `ℤ^{n+1}` whose sites are toppled once each (`chapter-sandpile.tex` lines 2332-2351). The
-heights of the layer are `η ≥ n + 1`, and the infected sites of the layer (`η ≥ 2n + 1`) span it. -/
+/-- Adding a layer to a box of `ℤ^{n+1}` whose sites are toppled once each (`chapter-sandpile.tex` lines 2333-2354: the
+layers 2333-2342, the step adding one layer 2344-2354). The heights of the layer are `η ≥ n + 1`, and the infected sites
+of the layer (`η ≥ 2n + 1`) span it. -/
 theorem layer_good {σ η : (Fin (n + 1) → ℤ) → ℤ} {lo hi : Fin (n + 1) → ℤ} (hle : ∀ j, lo j ≤ hi j)
     {i : Fin (n + 1)} {c : ℤ} (hc : c = lo i - 1 ∨ c = hi i + 1) {m : Fin n → ℕ}
     (hm : ∀ t, (m t : ℤ) = hi (i.succAbove t) - lo (i.succAbove t) + 1)

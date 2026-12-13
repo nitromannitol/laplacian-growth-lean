@@ -4,7 +4,8 @@ import LaplacianGrowth.Sandpile.BootstrapLD
 /-!
 # I.i.d. backgrounds with values in `{d, …, 2d-1}` on `ℤ^d` are explosive (`p.higherd-exploding`)
 
-`chapter-sandpile.tex`, lines 2315-2379, from the large deviation lemma for bootstrap percolation
+`chapter-sandpile.tex` at 65beea4, lines 2314-2375 (statement 2314-2325, proof 2326-2375), from the
+large deviation lemma for bootstrap percolation
 `l.lemma:large-deviation-bp` (`LD_all`, `BootstrapLD.lean`, used in dimension `d - 1`). The deterministic part is
 `isExplosive_of_layers` (`HigherdBoxes.lean`), the probability bound for one layer is `measure_bad`
 (`HigherdProb.lean`); here the layers are summed over `N ≥ 1` and Borel-Cantelli gives a random `K` after which all layers
