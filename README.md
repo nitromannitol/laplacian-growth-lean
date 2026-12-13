@@ -55,16 +55,17 @@ Book-level definitions they use), and `python3 tools/frozen.py check` fails if o
 proved by a Book theorem: the statements of the 436 items (the examples `E.poisson` and `E.poisson2` share one; the
 unlabelled definition of lower semicontinuity, `chapter-continuous-potential-theory.tex` line 125, is stated as
 `bridge_lowerSemicontinuousWithinAt_iff_seq`), the earlier forms of six statements whose successors `<name>_v2` state
-the items, the second statement of the two-part exercise `x.reduced-laplacian-positive-definite` (its parts (a) and
-(b) are stated separately), and one bridge
+the items, the other statement of the two-part exercise `x.reduced-laplacian-positive-definite` (part (a),
+`x_reduced_laplacian_positive_definite_a`; the item's statement is part (b)), and one bridge
 (`bridge_isMVHarmonicOn_iff_isHarmonicR`) between the two definitions of a harmonic function in `ℝ^d`.
 (`l_lemma_toppling_inf_often_criteria_v2` replaced a draft before it was frozen and has no earlier form.)
 
 **Standard axioms only.** No `sorry`, `admit`, `native_decide`, `axiom` or `unsafe` occurs in the Lean code (outside
 comments) of [`LaplacianGrowth/`](LaplacianGrowth/) (`python3 tools/forbidden.py LaplacianGrowth`), and every theorem of the library
 depends only on `propext`, `Classical.choice` and `Quot.sound` (`python3 tools/axioms.py` prints `#print axioms` for
-every theorem and lemma and fails on any other axiom). Each Book theorem has exactly the type `Statement.<name>`, so it
-takes no hypothesis, in particular no other result of the book.
+every theorem and lemma and fails on any other axiom). Each of the 443 Book theorems has exactly the type `Statement.<name>`,
+so it takes no hypothesis, in particular no other result of the book (the Book directories also hold eleven sanity
+lemmas about Book-level definitions; they are not results of the book).
 
 **Independent kernel replay.** [`LaplacianGrowthAudit/`](LaplacianGrowthAudit/) states every frozen statement as the type of a
 challenge theorem (the challenge imports its Statements file, so the types are the frozen definitions themselves), one pair per Statements file, and the comparator workflow
@@ -93,7 +94,8 @@ A book item is found from its `\label`:
   LaplacianGrowth/Book` finds it.
 
 Nine items have no `\label`; their statements are named after the item (`rem_after_d_ballaverage`,
-`cor_after_t_harnack`, `d_stabilization`, ...) and their docstrings start with the chapter file and line.
+`cor_after_t_harnack`, `d_stabilization`, ...; the definition of lower semicontinuity is
+`bridge_lowerSemicontinuousWithinAt_iff_seq`, above), and their docstrings begin by naming the item and its book lines.
 
 Every book line number cited in the library and in the Book proofs refers to the pinned revision `65beea4`; the
 docstrings of the frozen statements cite `65beea4` too. A citation names another revision only on purpose, for a

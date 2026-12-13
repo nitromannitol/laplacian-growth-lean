@@ -3,7 +3,7 @@
 *Discrete Laplacian Growth: Sandpiles, Rotors, and DLA*, Volume I, by Ahmed Bou-Rabee, Lionel Levine and Yuval Peres.
 
 One line per error found while formalizing Volume I that the book (revision `65beea4`) has not yet corrected, most
-serious first. Listed are gaps in a printed proof and omitted steps; errors already
+serious first. Listed are gaps in printed proofs and omitted steps (at present one entry, E-075, a gap); errors already
 corrected at `65beea4` are not. All line numbers refer to `65beea4`. Severity: S1 is a false statement or a gap the text
 cannot close; S2 a misleading or ambiguous passage, or a missing hypothesis or step; S3 notation, wording, a
 cross-reference, or a proof-route note with no mathematical problem.
@@ -20,8 +20,8 @@ the entry (`ROUTE DEVIATION (erratum E-075)`, where the Lean proof departs from 
 The docstrings also cite the identifiers below. None of them is an error of the book: no change to the book was needed
 for any of them, and the book at `65beea4` prints the argument as the Lean follows it. They record either a proof that was
 first written along another route and then reworked to follow the book (E-001, E-003), a routine construction the book
-names with its reason and the Lean writes out (E-005), an accepted rephrasing of a printed argument (E-007), or a
-`DIFFERENCE OF FORM`: a printed step carried out on the library's objects in a form the
+names with its reason and the Lean writes out (E-005, marked `FILL`), an accepted rephrasing of a printed argument
+(E-007, marked `DIFFERENCE OF FORM`), or another `DIFFERENCE OF FORM`: a printed step carried out on the library's objects in a form the
 book does not literally print, with the same argument (all others).
 
 - E-001: `l.size` (`chapter-sandpile.tex`): the Lean proof was reworked to count the cosets by volume, as printed.
@@ -41,7 +41,7 @@ book does not literally print, with the same argument (all others).
 - E-043: `l.harmonic-exit` (`chapter-continuous-potential-theory.tex`): form: the expectations `E_z h(Z_{T_k})`.
 - E-044: `l.harmonic-exit`: form: "uniformly distributed on that circle given the path up to time `T_k`".
 - E-045: `l.harmonic-exit`: form: "Fix `z ∈ D`" (the motion from `z` as `z` plus the motion from `0`).
-- E-046: `x.spherical-measure-smoothing` (solutions): form: "by rotational invariance", read as invariance under orthogonal maps (`chapter-continuous-potential-theory.tex` line 524); a reflection carries one point of the sphere to another, which also covers `d = 1`.
+- E-046: `x.spherical-measure-smoothing` (solutions): form: "by rotational invariance" (solution, `chapter-solutions.tex` lines 290-292), read as the invariance under orthogonal maps that the book states at `chapter-continuous-potential-theory.tex` line 524; a reflection carries one point of the sphere to another, which also covers `d = 1`.
 - E-047: `t.dirichletconvergenceC2` (`chapter-discrete-potential-theory.tex`): form: the graph `δℤ^d`.
 - E-048: `t.harmonicsmooth` (`chapter-continuous-potential-theory.tex`): form: "the dominated convergence theorem applies".
 - E-049: `l.harmonic-holomorphic-composition` (`chapter-continuous-potential-theory.tex`): form: "integrating along a path in `Ω` from `z_0` to `z`".
@@ -53,8 +53,8 @@ book does not literally print, with the same argument (all others).
 - E-057: `x.finite-toppling-support` (solutions): form: first toppling times of an infinite sequence, read in a finite prefix.
 - E-058: `x.idla-line` (solutions): form: `Y_n = a_n − b_n` through its square on the interval event.
 - E-061: `t.beurling-projection`, `l.reflection` (`chapter-continuous-potential-theory.tex`): form: the hitting probability `h_x(E)` for the law of `x` plus the motion from `0`.
-- E-062: `c.projection-beurling`, `x.sharp-continuum-beurling`: form: the strong Markov property at `τ_r`.
-- E-063: `c.projection-beurling`, `x.sharp-continuum-beurling`: form: rotation invariance and the motions from `-r`.
+- E-062: `c.projection-beurling` (`chapter-continuous-potential-theory.tex`), `x.sharp-continuum-beurling` (solutions): form: the escape probability `P_y{τ_r < τ_K}` (in the exercise `P_y{τ_R < τ_{K₀}}`) written as `1 − h_y` with the law-level `h_y` of E-061, and the printed strong Markov property (at `τ_1` in the corollary, at `τ_r` in the exercise) stated for `h`.
+- E-063: `c.projection-beurling`, `x.sharp-continuum-beurling`: form: rotation invariance at the law level, and the motions from `-1` (in the exercise also from `-r`), realised as translates of the given motion.
 - E-064: `t.layer`, `x.percolation-annulus-cycle` (solutions): form: the parity property (P) cited from the Jordan curve theorem, proved for each discrete instance by a mod-2 count.
 - E-065: `t.layer`, `x.percolation-annulus-cycle` (solutions): form: "by the Jordan curve theorem `z` lies inside this cycle", by the odd crossing count of the ray.
 - E-066: `t.square-recurrence` (`chapter-rotor-basic.tex`): form: "the directions inside the cycle", by ray parity.

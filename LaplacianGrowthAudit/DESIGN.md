@@ -52,7 +52,7 @@ every Book proof and of everything it uses down to the Lean core.
 A comparator challenge for a single headline theorem often rebuilds its vocabulary from Mathlib primitives. Here the
 object of trust is the set of all 467 frozen records of a whole book, and these are already written as a separate
 layer: the Statements files contain
-only the frozen statements, the Book-level definitions and seven lemmas about those definitions, each statement was checked against the book by a reviewer
+only the frozen statements, the Book-level definitions, seven lemmas about those definitions and one `example` (a sanity check), each statement was checked against the book by a reviewer
 who did not write it (the reviews are not part of this repository), and their bytes are pinned by hash. A challenge that imports a Statements module trusts exactly that file, the
 library definitions it imports, and Mathlib, which is the surface a reader of the formalization checks. Copying the
 library's definition layer into 94 Mathlib-only challenges would duplicate it without adding a check the comparator

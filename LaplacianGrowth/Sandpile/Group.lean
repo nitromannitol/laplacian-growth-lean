@@ -20,7 +20,8 @@ def rLap : Matrix G.NonSink G.NonSink ℤ := fun v w => G.lap v w
 def rowLattice [Fintype G.NonSink] : AddSubgroup (G.NonSink → ℤ) :=
   (LinearMap.range (Matrix.vecMulLinear G.rLap)).toAddSubgroup
 
-/-- The sandpile group `𝒮(G) = ℤ^{n-1} / ℤ^{n-1} Δ'` (`d.groupdef`). -/
+/-- The sandpile group `𝒮(G) = ℤ^{n-1} / ℤ^{n-1} L'` (`d.groupdef`, `chapter-sandpile.tex` lines 611-618);
+`rowLattice` is the row lattice of `rLap = −L'`, the same lattice. -/
 abbrev SandpileGroup [Fintype G.NonSink] := (G.NonSink → ℤ) ⧸ G.rowLattice
 
 end LaplacianGrowth.Digraph
