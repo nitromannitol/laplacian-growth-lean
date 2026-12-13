@@ -76,7 +76,7 @@ theorem measurableSet_EvC' {P : Type*} [Countable P] [DecidableEq P] (𝒞 : Set
     (measurable_pi_apply i.2).comp (measurable_pi_apply i.1)
   exact hm (measurableSet_singleton true)
 
-/-- Steps `1`-`3` of the book (`chapter-rotor-basic.tex` lines 2023-2046), as an inequality between laws: the probability that some
+/-- Step 1 of the book, the two replacements (`chapter-rotor-basic.tex` lines 2023-2046), as an inequality between laws: the probability that some
 cylinder of bits has all its bits open in critical percolation (each open bond oriented both ways) is at most the probability that
 it has all its bits retained by the position-1/4 edges of uniform rotors, whenever each cylinder uses at most one bit of each edge
 and at most one bit of each pair of opposite directions at a vertex. -/

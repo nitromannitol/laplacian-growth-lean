@@ -83,7 +83,10 @@ theorem count_eq_one_of_burn (hH : H.IsEulerian) (s : V) {σ : (H.deleteOut s).S
   have hpos : 0 < l.count v := List.count_pos_iff.2 hmem
   omega
 
-/-- `l.defi`. -/
+/-- `l.defi` (`chapter-sandpile.tex` at 65beea4, statement lines 1188-1192, proof lines 1194-1204): the forward
+direction is the first step of the proof of `l.burn` (lines 1105-1117, `not_hasForbidden_of_isRecurrent`); conversely the
+vertices that never topple induce a forbidden subconfiguration (lines 1135-1139, `hasForbidden_of_not_mem`), so every
+vertex topples and `(σ + β)° = σ` (lines 1142-1143, `toppleList_burnVec_eq_of_mem`), and `l.burn`(a) gives recurrence. -/
 theorem isRecurrent_iff_not_hasForbidden (hH : H.IsEulerian) (s : V) {σ : (H.deleteOut s).Sandpile}
     (hσ : (H.deleteOut s).IsStable σ) :
     (H.deleteOut s).IsRecurrent σ ↔ ¬ (H.deleteOut s).HasForbidden σ := by

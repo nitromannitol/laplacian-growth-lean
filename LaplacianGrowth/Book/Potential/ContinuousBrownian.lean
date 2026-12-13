@@ -58,7 +58,7 @@ theorem c_continuum_beurling : Statement.c_continuum_beurling := by
       (Set.empty_subset _) hmeas hbd hh hhb fun y hy => hlim y hy.1)
     hR hK hKc h0 hKR
 
-/-- `l.slit-escape` (65beea4 lines 2018-2025, proof lines 2026-2085;
+/-- `l.slit-escape` (65beea4 lines 2018-2025, proof lines 2027-2084;
 `LaplacianGrowth.Continuum.Brownian.slit_escape_of_exit`, its hypothesis `hexit` from
 `LaplacianGrowth.Continuum.Brownian.harmonic_exit`): `P_{-1}{τ_r < τ_{[r,1]}} = (4/π) arctan √(2r/(1 + r²))`. -/
 theorem l_slit_escape : Statement.l_slit_escape := by
@@ -80,7 +80,7 @@ theorem t_beurling_projection : Statement.t_beurling_projection := by
   exact beurling_projection_of_reflection hr
     (fun K' hK' hK'r x hx => hitProb_reflect_le hr hK' hK'r hx) hK hKr ha hZ hm hc
 
-/-- `c.projection-beurling` (65beea4 lines 1724-1732, proof lines 2087-2142;
+/-- `c.projection-beurling` (65beea4 lines 1724-1732, proof lines 2113-2143, with `eq:slit-escape-bound` at lines 2097-2105;
 `LaplacianGrowth.Continuum.Brownian.projection_beurling_of`, its hypothesis `hproj` from
 `LaplacianGrowth.Continuum.Brownian.beurling_projection_of_reflection` with `hrefl` from
 `LaplacianGrowth.Continuum.Brownian.hitProb_reflect_le`, and its hypothesis `hslit` from

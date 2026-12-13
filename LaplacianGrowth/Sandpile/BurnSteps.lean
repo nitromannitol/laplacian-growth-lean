@@ -6,7 +6,7 @@ import LaplacianGrowth.Graph.Distance
 /-!
 # Steps of the burning algorithm on a finite digraph with a global sink
 
-`chapter-sandpile.tex`, lines 1126-1150. Throughout, `σ` is stable and `l` is a legal toppling sequence from `σ + β`.
+`chapter-sandpile.tex`, lines 1119-1143 (at 65beea4). Throughout, `σ` is stable and `l` is a legal toppling sequence from `σ + β`.
 -/
 
 namespace LaplacianGrowth.Digraph

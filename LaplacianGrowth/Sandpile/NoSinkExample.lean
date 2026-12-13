@@ -14,7 +14,8 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj]
 
 omit [DecidableEq V] in
-/-- Each edge is counted once, at its endpoint of smaller rank: the forward degrees sum to `|E|`. -/
+/-- FILL (`l.lemma:stabilize-finite-graph-no-sink` (b), the statement's `|E|` grains, not said in the proof, lines
+492-503): each edge is counted once, at its endpoint of smaller rank: the forward degrees sum to `|E|`. -/
 theorem sum_forward_card_eq (rk : V → ℕ) (hrk : Function.Injective rk) :
     ∑ v : V, (Finset.univ.filter fun w => H.Adj v w ∧ rk v < rk w).card = H.edgeFinset.card := by
   have hdeg : ∀ v : V, H.degree v = ∑ w : V, (if H.Adj v w then 1 else 0) := by
@@ -163,7 +164,11 @@ theorem nsChain_legal (hall : ∀ x : V, H.toDigraph.deg x ≠ 0) :
 
 end Chain
 
-/-- A sandpile with `|E|` grains that never stabilizes. -/
+/-- A sandpile with `|E|` grains that never stabilizes: `l.lemma:stabilize-finite-graph-no-sink` (b), book (pin
+`65beea4`) lines 492-503. Order the vertices (`ρ`) and put `σ₀(v_i) = #{j > i : v_j ∼ v_i}` grains at `v_i` (`nsSigma`,
+lines 492-499); the vertices may be toppled in this order (`nsChain_legal`, `nsChain_height_eq_deg`, line 500), after
+which the sandpile is `σ₀` again (`nsChain_final`, lines 500-502); these topplings can be repeated forever, so by
+`l.toppling-sequence-comparison`(a) (`count_le_of_isStable_of_isLegal`) `σ₀` does not stabilize (lines 502-503). -/
 theorem exists_not_stabilizes (hc : H.Connected) (h2 : 2 ≤ Fintype.card V) :
     ∃ σ₀ : H.toDigraph.Sandpile, 0 ≤ σ₀ ∧ ∑ v, σ₀ v = H.edgeFinset.card ∧ ¬ H.toDigraph.Stabilizes σ₀ := by
   have hall : ∀ x : V, H.toDigraph.deg x ≠ 0 := fun x => H.toDigraph_deg_ne_zero hc h2 x

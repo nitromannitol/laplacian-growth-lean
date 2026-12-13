@@ -117,7 +117,8 @@ section Integral
 variable [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V]
 
 omit [DecidableEq V] in
-/-- Truncating `ζ` to a finite set `S` that the walk from `x` does not leave before time `N` does not change the payoff
+/-- FILL (`t.rwrep`, the Markov property at `65beea4` lines 736-744 and 754-760 needs an integrable payoff): truncating
+`ζ` to a finite set `S` that the walk from `x` does not leave before time `N` does not change the payoff
 of a stopping time bounded by `N`, and the payoff is bounded and measurable. -/
 theorem rwRep_payoff_trunc (ζ : V → ℝ) {S : Set V} (hS : S.Finite) {T : (ℕ → V) → ℕ}
     (hT : IsPathStoppingTime T) {N : ℕ} (hTN : ∀ p, T p ≤ N) (x : V)
@@ -175,7 +176,10 @@ theorem rwRep_isPathStoppingTime_tail {T : (ℕ → V) → ℕ} (hT : IsPathStop
   omega
 
 omit [DecidableEq V] in
-/-- The first-step identity for the payoff of a stopping time `T ≤ n + 1` that does not stop at the first step. -/
+/-- `t.rwrep`, the Markov property at the first step (`65beea4` lines 736-744, 754-760): the first-step identity for the
+payoff of a stopping time `T ≤ n + 1` that does not stop at the first step. FILL: `ζ` is first replaced by `ζ · 1_S` on
+the finite set `S` of vertices within `n + 1` steps of `x` (`rwRep_payoff_trunc`), which does not change the payoff and
+makes it bounded. -/
 theorem rwRep_walkExp_step (hdeg : ∀ v, 1 ≤ G.deg v) (ζ : V → ℝ) {T : (ℕ → V) → ℕ}
     (hT : IsPathStoppingTime T) {n : ℕ} (hTn : ∀ p, T p ≤ n + 1) (x : V)
     (hx0 : ∀ p, T (seqCons x p) ≠ 0) :

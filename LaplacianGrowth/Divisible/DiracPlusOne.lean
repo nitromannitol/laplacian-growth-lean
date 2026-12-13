@@ -41,7 +41,8 @@ theorem pj_succ (j : ℕ) (w v : V) (hw : 0 < G.deg w) :
   G.driverLaw_walkPath_firstStep w hw (fun p => p (j + 1) = v) (fun y => G.schr_meas_walk y v j)
 
 
-/-- Last step: `P_w{X_{j+1} = v} = ∑_{y ∼ v} P_w{X_j = y}/deg y`. -/
+/-- FILL (the first equality of `eq:ptlaplacian`, lines 611-615, uses this without proof): last step,
+`P_w{X_{j+1} = v} = ∑_{y ∼ v} P_w{X_j = y}/deg y`. -/
 theorem pj_succ_last (hs : G.IsSimple) (hsym : G.IsSymmetric) (hdeg : ∀ x, 0 < G.deg x) (j : ℕ) :
     ∀ w v : V, pj G (j + 1) w v = ∑ k : Fin (G.deg v), pj G j w (G.head v k) * (G.deg (G.head v k) : ℝ≥0∞)⁻¹ := by
   induction j with
@@ -187,7 +188,7 @@ theorem procOdometer_diracPlusOne (hs : G.IsSimple) (hsym : G.IsSymmetric) (hdeg
   rw [ENNReal.tsum_eq_iSup_nat, ← ENNReal.mul_iSup, ← ENNReal.mul_iSup]
   rfl
 
-/-! ### The dichotomy: the Green function is finite iff the walk is transient (used without proof in the book) -/
+/-! ### FILL (lines 637-638 and 643-644, used without proof): the Green function is finite iff the walk is transient -/
 
 /-- The Markov property, one direction: `P_x{X_{a+b} = z} ≥ P_x{X_a = y} P_y{X_b = z}`. -/
 theorem pj_add_ge (hdeg : ∀ x, 0 < G.deg x) (b : ℕ) (y z : V) (a : ℕ) :
@@ -451,7 +452,7 @@ theorem green_lt_top_of_transient (hdeg : ∀ x, 0 < G.deg x) (hc : G.IsStrongly
   exact ENNReal.mul_lt_top (ENNReal.inv_lt_top.2 (by exact_mod_cast hdeg v)) h3
 
 /-- `p.diracplusone`: the odometer of `σ = 1 + β δ_o` is `β 𝒢(o, ·)` (`U_k^σ = β ∑_{j<k} q_j`, `eq:odomt`); with `l.odometer-sup` (ii) and `t.LAP` (iii) this gives (a) and (b);
-the dichotomy "Green function finite iff transient" that the book uses without proof is `DiracPlusOne.green_lt_top_of_transient` and `green_eq_top_of_recurrent`. -/
+the dichotomy "Green function finite iff transient" that the book uses without proof is `DiracPlusOne.green_lt_top_of_transient` and `green_eq_top_of_recurrent` (FILL, lines 637-638 and 643-644). -/
 theorem p_diracplusone : ∀ {V : Type u} [DecidableEq V] (G : Digraph V), G.IsSimple → G.IsSymmetric →
     G.IsStronglyConnected → Nontrivial V →
     ∀ (o : V) (β : ℝ), 0 < β →

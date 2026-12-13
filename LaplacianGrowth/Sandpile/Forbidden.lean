@@ -4,7 +4,7 @@ import LaplacianGrowth.Sandpile.Burning
 /-!
 # Recurrent sandpiles have no forbidden subconfiguration
 
-The first step of the proof of `l.burn` (`chapter-sandpile.tex`, lines 1112-1124); it uses only a global sink.
+The first step of the proof of `l.burn` (`chapter-sandpile.tex`, lines 1105-1117 at 65beea4); it uses only a global sink.
 -/
 
 namespace LaplacianGrowth.Digraph

@@ -8,7 +8,7 @@ import LaplacianGrowth.Rotor.Range
 /-!
 # Circuits of rotor walk on the comb
 
-`chapter-rotor-basic.tex` at `65beea4`, lines 2160-2219 (`l.comb-circuits`): circuit `k` is a depth-first tour of the finite subtree
+`chapter-rotor-basic.tex` at `65beea4`, lines 2160-2201 (`l.comb-circuits`; statement 2160-2178, proof 2180-2201): circuit `k` is a depth-first tour of the finite subtree
 `H_k = {h ≤ k}`. The walk is followed through its rotors: `Good j σ u` says that the rotor of `u` points to the parent if
 `h u < j` and is still the initial one if `j ≤ h u`.
 -/
@@ -161,7 +161,7 @@ theorem ne_par_of_child {v c : Fin d → ℤ} (hv : v ≠ 0) (hc : c ≠ 0) (hp 
   omega
 
 /-- The children of `v` that precede the parent in the cyclic order after the rotor of `σ` at `v` are exactly the children `c`
-with `h c ≤ k` (`chapter-rotor-basic.tex` lines 2188-2203), if the rotor of `v` points to the parent when `h v < k` and is the
+with `h c ≤ k` (`chapter-rotor-basic.tex` lines 2190-2195), if the rotor of `v` points to the parent when `h v < k` and is the
 initial rotor when `h v = k`. -/
 theorem combLabel_le_iff_pos (hs : G.IsSimple) (k : ℕ) (σ : G.RotorConfig (∅ : Set (Fin d → ℤ))) {v c : Fin d → ℤ}
     (hv0 : v ≠ 0) (hvk : G.combLabel ρ v ≤ k) (hgood : CombGood G ρ k σ v) (hc0 : c ≠ 0) (hpc : combPar c = v)
@@ -262,7 +262,7 @@ def CombS (k : ℕ) (c : Fin d → ℤ) : Set (Fin d → ℤ) := {u | CombDesc c
 def CombVis (k : ℕ) (v : Fin d → ℤ) (r : Fin (G.deg v)) (N : ℕ) : Set (Fin d → ℤ) :=
   {x | x = v ∨ ∃ i, 1 ≤ i ∧ i ≤ N ∧ x ∈ CombS G ρ k (G.childAt v r i)}
 
-/-- The excursion lemma at `c` (`chapter-rotor-basic.tex` lines 2188-2209): the walker, arriving at `c` from its parent with the rotors
+/-- The excursion lemma at `c` (`chapter-rotor-basic.tex` lines 2188-2198): the walker, arriving at `c` from its parent with the rotors
 of the subtree as after the circuit `k - 1`, tours the part of the subtree of `c` with labels `≤ k` and returns to the parent
 after `2 #(H_k ∩ sub c) - 1` steps, leaving the rotors of the tour pointing to the parents. -/
 def CombExc (k : ℕ) (c : Fin d → ℤ) : Prop :=
@@ -353,7 +353,7 @@ theorem comb_loop_vis_succ (k : ℕ) (v : Fin d → ℤ) (r : Fin (G.deg v)) (N 
       exact ⟨m + 1 + s', by omega, by rw [G.rotorWalk_add' σ v (m + 1) c hwc s']; exact hs''⟩
 
 /-- The loop at a vertex `v`: starting at `v` with rotor `r`, the walker makes `N` excursions into the children `c_1, …, c_N` that
-`v` sends it to in turn, each of which returns to `v` (`chapter-rotor-basic.tex` lines 2188-2207 at `65beea4`; lines
+`v` sends it to in turn, each of which returns to `v` (`chapter-rotor-basic.tex` lines
 2187-2198 at `65beea4`). The visited set is `comb_loop_vis_zero` and `comb_loop_vis_succ`. -/
 theorem comb_loop (hs : G.IsSimple) (k : ℕ) (hFk : {x | G.combLabel ρ x ≤ k}.Finite) (v : Fin d → ℤ)
     (hvk : G.combLabel ρ v ≤ k) (σ : G.RotorConfig (∅ : Set (Fin d → ℤ))) (r : Fin (G.deg v)) (hr : G.rt σ v = r)
@@ -588,7 +588,7 @@ theorem combDesc_zero (u : Fin d → ℤ) : CombDesc 0 u := by
   rw [← combDist_eq_zero_iff, combDist_iterate_par]
   omega
 
-/-- One circuit of the walk from the root (`chapter-rotor-basic.tex` lines 2188-2217): if the rotors are as after circuit `k - 1`
+/-- One circuit of the walk from the root (`chapter-rotor-basic.tex` lines 2186-2200): if the rotors are as after circuit `k - 1`
 (`CombGood k`, root rotor initial), then circuit `k` is the tour of `H_k`. -/
 theorem comb_first_circuit (hG : IsCombMechanism G) (k : ℕ) (hk : 1 ≤ k) (hFk : {x | G.combLabel ρ x ≤ k}.Finite)
     (σ : G.RotorConfig (∅ : Set (Fin d → ℤ))) (h0 : G.rt σ 0 = G.rt ρ 0) (hgood : ∀ u, u ≠ 0 → CombGood G ρ k σ u) :
@@ -666,7 +666,7 @@ theorem comb_first_circuit (hG : IsCombMechanism G) (k : ℕ) (hk : 1 ≤ k) (hF
     rw [hW] at this
     exact this
 
-/-- The first `n` circuits, by induction on the circuit (`chapter-rotor-basic.tex` lines 2178-2185): at `T(k)` the walker is at the root,
+/-- The first `n` circuits, by induction on the circuit (`chapter-rotor-basic.tex` lines 2181-2186 and 2198-2200): at `T(k)` the walker is at the root,
 the root rotor is back to its initial value, every vertex has the rotor `CombGood (k + 1)`, the circuit range is `H_k`, and `T(k)`
 is the sum of the lengths `2 (#H_i - 1)`. -/
 theorem comb_circuits_aux (hG : IsCombMechanism G) (n : ℕ) (hF : {x | G.combLabel ρ x ≤ n}.Finite) :
@@ -731,7 +731,7 @@ theorem comb_circuits_aux (hG : IsCombMechanism G) (n : ℕ) (hF : {x | G.combLa
 
 end Loop
 
-/-- `l.comb-circuits` (`chapter-rotor-basic.tex` lines 2160-2185). -/
+/-- `l.comb-circuits` (`chapter-rotor-basic.tex` statement lines 2160-2178, proof lines 2180-2201). -/
 theorem comb_circuits {d : ℕ} (G : Digraph (Fin d → ℤ)) (hG : IsCombMechanism G)
     (ρ : G.RotorConfig (∅ : Set (Fin d → ℤ))) (n : ℕ) (hF : {x | G.combLabel ρ x ≤ n}.Finite) :
     (∀ k : ℕ, 1 ≤ k → k ≤ n → G.circuitTime ρ 0 k < ⊤) ∧

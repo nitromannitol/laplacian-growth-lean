@@ -13,7 +13,7 @@ namespace LaplacianGrowth.Book
 
 open LaplacianGrowth Digraph
 
-/-- `l.comb-circuits`. -/
+/-- `l.comb-circuits` (65beea4 lines 2160-2178, proof 2180-2201). -/
 theorem l_comb_circuits : Statement.l_comb_circuits :=
   fun _ _ G hG ρ n _ hF => comb_circuits G hG ρ n hF
 

@@ -172,6 +172,15 @@ theorem nrm_eq_iff (hd : 1 ≤ d) (x : Fin d → ℤ) (N : ℕ) :
 /-- `g_N(x) = (N - |x|_∞)^+`. -/
 def gN (N : ℕ) (x : Fin d → ℤ) : ℕ := N - nrm x
 
+/-- Proof of `l.lemma:robust-criteria`, `65beea4` lines 2106-2111: `Δg_N(x) ≤ 0` when `|x|_∞ < N`. If `|x|_∞ < N`, every
+neighbour has `|·|_∞ ≤ N`, so `g_N = N - |·|_∞` there. Each neighbour is then inward (`g_N` one more), outward (`g_N`
+one less) or neither. Fix a coordinate `j` attaining `|x|_∞`. In direction `j` one neighbour is outward, and the other
+is at most inward, so the pair contributes at most `0`: this is the printed cancellation when `j` is the only
+maximal coordinate. In every other direction `i`, both neighbours keep the `j`-th coordinate, so neither is inward and
+the pair contributes at most `0`: this is the printed "no inward contribution". The two printed cases (one maximal
+coordinate or several) are therefore covered by one count, and only the printed conclusion `Δg_N(x) ≤ 0` is kept.
+The bound also holds at `x = 0`, which the book treats separately (line 2106, `lapZ_gN_origin`). The proof uses it
+only through `lapZ_gN_of_ne`, and the origin case of the proof uses `lapZ_gN_origin`. -/
 theorem lapZ_gN_of_lt (hd : 1 ≤ d) {N : ℕ} {w : Fin d → ℤ} (h : nrm w < N) : lapZ (gN N) w ≤ 0 := by
   obtain ⟨j, hj⟩ := exists_nrm_eq hd w
   unfold lapZ
@@ -192,6 +201,7 @@ theorem lapZ_gN_of_lt (hd : 1 ≤ d) {N : ℕ} {w : Fin d → ℤ} (h : nrm w < 
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hsum
   nlinarith [hsum]
 
+/-- Proof of `l.lemma:robust-criteria`, `65beea4` lines 2112-2113: `Δg_N(x) = 0` when `|x|_∞ > N`. -/
 theorem lapZ_gN_of_gt {N : ℕ} {w : Fin d → ℤ} (h : N < nrm w) : lapZ (gN N) w = 0 := by
   unfold lapZ
   have hterm : ∀ i : Fin d, gN N (w + Pi.single i 1) = 0 ∧ gN N (w - Pi.single i 1) = 0 := by
@@ -208,6 +218,8 @@ theorem lapZ_gN_of_ne (hd : 1 ≤ d) {N : ℕ} {w : Fin d → ℤ} (h : nrm w �
   · exact lapZ_gN_of_lt hd h
   · exact (lapZ_gN_of_gt h).le
 
+/-- Proof of `l.lemma:robust-criteria`, `65beea4` lines 2111-2112: when `|x|_∞ = N`, at most one neighbour has positive
+`g_N`, so `Δg_N(x) ≤ 1`. -/
 theorem lapZ_gN_shell (hd : 1 ≤ d) {N : ℕ} {w : Fin d → ℤ} (h : nrm w = N) : lapZ (gN N) w ≤ 1 := by
   obtain ⟨j, hj⟩ := exists_nrm_eq hd w
   unfold lapZ
