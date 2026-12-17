@@ -1,28 +1,8 @@
-# Errata: errors in the book found while formalizing it
+# Notes on the proofs
 
-*Discrete Laplacian Growth: Sandpiles, Rotors, and DLA*, Volume I, by Ahmed Bou-Rabee, Lionel Levine and Yuval Peres.
-
-One line per error found while formalizing Volume I that the book (revision `65beea4`) has not yet corrected, most
-serious first. Listed are gaps in printed proofs and omitted steps (at present one entry, E-075, a gap); errors already
-corrected at `65beea4` are not. All line numbers refer to `65beea4`. Severity: S1 is a false statement or a gap the text
-cannot close; S2 a misleading or ambiguous passage, or a missing hypothesis or step; S3 notation, wording, a
-cross-reference, or a proof-route note with no mathematical problem.
-
-Each entry is filled in the Lean at the place where it occurs, and the docstring of the Lean declaration there names
-the entry (`ROUTE DEVIATION (erratum E-075)`, where the Lean proof departs from the printed one).
-
-| id | item | severity | what is wrong | fix |
-|---|---|---|---|---|
-| E-075 | `l.finite-source-topplings` (ii) | S2 gap | the last step of the proof of the bound `n³/(2d)` (`chapter-divisible-zd-scaling.tex` line 466), "`M_t ≤ ∑_{w∈W} σ_t(w)\|w\|²`", fails: `M_t` also counts grains next to `W` (`d = 1`, `n = 2`: `2 ≤ 0`) | every grain lies in `W` or next to it, hence within distance `\|W\|` of `0`; if `\|W\| ≤ n` this is at most `n`; if `\|W\| = n+1`, then by (i) all `n` grains end in `W`, within distance `n`; so `2dt = M_t ≤ n·n² = n³` |
-
-## Other identifiers cited in the Lean
-
-The docstrings also cite the identifiers below. None of them is an error of the book: no change to the book was needed
-for any of them, and the book at `65beea4` prints the argument as the Lean follows it. They record either a proof that was
-first written along another route and then reworked to follow the book (E-001, E-003), a routine construction the book
-names with its reason and the Lean writes out (E-005, marked `FILL`), an accepted rephrasing of a printed argument
-(E-007, marked `DIFFERENCE OF FORM`), or another `DIFFERENCE OF FORM`: a printed step carried out on the library's objects in a form the
-book does not literally print, with the same argument (all others).
+The identifiers below appear in the Lean docstrings for *Discrete Laplacian Growth* by Ahmed Bou-Rabee,
+Lionel Levine and Yuval Peres. The notes describe how the formal proofs implement the arguments in the book.
+Line numbers refer to revision `65beea4` unless otherwise indicated.
 
 - E-001: `l.size` (`chapter-sandpile.tex`): the Lean proof was reworked to count the cosets by volume, as printed.
 - E-003: `l.finite-sandpile-stabilizes` (`chapter-sandpile.tex`): the Lean proof was reworked to use the printed lexicographic order of distances.

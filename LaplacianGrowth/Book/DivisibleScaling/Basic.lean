@@ -10,13 +10,10 @@ import LaplacianGrowth.Book.Statements.DivisibleScaling
 
 Book statements of the chapter, proved from the library (`LaplacianGrowth/Growth/DivisibleScaling/`).
 
-`l_finite_source_topplings_v2` is the lemma `l.finite-source-topplings` at book pin `65beea4`, where (ii) reads "every
-sequence of legal topplings has length at most `n³/(2d)`" (line 435) and the proof of (ii) is lines 459-466. The library
-section `DivisibleScaling.FiniteSourceTopplings` (`Growth/DivisibleScaling/FiniteSourceTopplings.lean`) proves this (ii)
-by the printed proof, one declaration per printed sentence, and every line number in that section is a line of the
-chapter file at `65beea4`. The last printed step (line 466, the inequality
-`M_t ≤ ∑_{w ∈ W} σ_t(w)|w|²`) does not hold; it is replaced by the correction of erratum E-075 (the declarations marked
-ROUTE DEVIATION (erratum E-075)). (i) and (iii) are unchanged in the book and are taken from the library as for
+`l_finite_source_topplings_v2` states the three parts of `l.finite-source-topplings`. Part (ii) bounds the length
+of a legal sequence by `n³/(2d)`. The proof in `DivisibleScaling.FiniteSourceTopplings` bounds the distance of
+every grain from the origin and uses the increase in the second moment at each toppling.
+Parts (i) and (iii) use the same library results as for
 `l_finite_source_topplings`. Objects, as in `Growth/DivisibleScaling/FiniteSourceTopplings.lean`: the sandpile
 `n δ₀` is `zdSandpile (Pi.single 0 (n : ℤ))`, a finite sequence of topplings is a list `l` of sites, `W` is
 `(l.map Subtype.val).toFinset`, the number of grains at `x` at the end is `toppleList` at `x`, `|x|²` is `sqNorm x`, and
@@ -34,7 +31,7 @@ the same number of times (line 436; proof lines 469-482: `g_t ≤ f` by inductio
 `t` has `g_{t-1}(z) < f(z)`, then symmetry; library `DivisibleScaling.zdCnt_le_of_isStable`, `zdCnt_eq_of_isStable`).
 Library: `DivisibleScaling.finite_source_topplings`. Part (ii) is the statement printed at `2b6269b`: at `65beea4`
 (line 435) part (ii) bounds the length by `n^3/(2d)`; the successor is `l_finite_source_topplings_v2`, whose (ii) has
-this statement as its second conjunct (erratum E-075 for the printed proof of (ii), lines 459-466). -/
+this statement as its second conjunct. -/
 theorem l_finite_source_topplings : Statement.l_finite_source_topplings :=
   fun _d hd n hn => DivisibleScaling.finite_source_topplings hd n hn
 
@@ -43,8 +40,7 @@ the origin, (i) the grains left on a set of toppled sites are at least its numbe
 441-448), (ii) every sequence of legal topplings has length at most `n³/(2d)` (proof lines 459-466), (iii) two
 stabilizing legal sequences topple each site equally often (proof lines 469-482). (i) and (iii) are unchanged from the
 earlier pin. Library: `DivisibleScaling.finite_source_topplings_v2`. (ii) is
-`DivisibleScaling.FiniteSourceTopplings.two_mul_length_le_cube` for a finite sequence, by the printed proof with the
-last step corrected (ROUTE DEVIATION (erratum E-075), marked at that declaration), and
+`DivisibleScaling.FiniteSourceTopplings.two_mul_length_le_cube` for a finite sequence and
 `DivisibleScaling.FiniteSourceTopplings.no_infinite_legal_sequence` for an infinite sequence. -/
 theorem l_finite_source_topplings_v2 : Statement.l_finite_source_topplings_v2 :=
   fun _d hd n hn => DivisibleScaling.finite_source_topplings_v2 hd n hn

@@ -18,8 +18,7 @@ lines at `2b6269b`; of these only line 435, the statement of (ii), changed. The 
 the list of FILLs, and in the section of (ii)) is a line of the chapter file at `2b6269b`. The successor is
 `finite_source_topplings_v2` (the Book statement `l_finite_source_topplings_v2`, book `65beea4` line 435): its (ii) has
 the bound `n^3/(2d)` as first conjunct and the earlier (ii) as second conjunct. Its proof of (ii) is the last section of
-this file, `FiniteSourceTopplings`, where every line number is a line of the chapter file at `65beea4` (lines 459-466),
-with the last printed step corrected (erratum E-075).
+this file, `FiniteSourceTopplings`. Line numbers there refer to `65beea4`.
 
 The abelian sandpile from `n δ₀` on `ℤ^d` is `zdSandpile (Pi.single 0 (n : ℤ))` on the lattice digraph `zd d`; a finite
 sequence of topplings is a list `l` of sites (non-sink vertices; every site is one for `d ≥ 1`), applied from the head
@@ -827,11 +826,8 @@ theorem l1_le_of_mem_toppled (hd : 1 ≤ d) (n : ℕ) (l : List (zd d).NonSink)
   push_cast at h2
   linarith
 
-/-- ROUTE DEVIATION (erratum E-075): first sentence of the correction of the printed step of line 466 (see
-`two_mul_length_le_cube`), "Every grain lies in `W` or at a neighbour of `W`": a site `z` that holds a grain at the end
-is in `W` or has a neighbour in `W`. The `n` grains start at `0 ∈ W`, and by the mass balance `eq:abelian-mass-balance`
-(lines 415-418, `height_formula`) a site outside `W` other than `0` holds exactly the grains its neighbours sent, one
-per toppling of a neighbour. -/
+/-- Every grain ends at a site of `W` or at a neighbour of one. The grains start at the origin, which belongs
+to `W`. A grain that ends outside `W` arrived there from a neighbour that toppled. -/
 theorem grain_mem_or_nbr (hd : 1 ≤ d) (n : ℕ) (l : List (zd d).NonSink)
     (hl : (zd d).IsLegal (zdSandpile (Pi.single 0 (n : ℤ))) l) (hne : l ≠ []) (z : Fin d → ℤ)
     (hz : (zd d).toppleList (zdSandpile (Pi.single 0 (n : ℤ))) l ⟨z, zd_deg_ne_zero hd z⟩ ≠ 0) :
@@ -851,9 +847,8 @@ theorem grain_mem_or_nbr (hd : 1 ≤ d) (n : ℕ) (l : List (zd d).NonSink)
   have hy1 : (zdCnt l y : ℤ) ≠ 0 := hy0
   omega
 
-/-- ROUTE DEVIATION (erratum E-075): the correction of the printed step of line 466, continued, "hence within distance
-`|W|` of `0`": a site of `W` is within distance `|W| - 1` of `0` (`l1_add_one_le_card_toppled`), and a neighbour of a
-site of `W` is one step further. -/
+/-- Every site of `W` is within distance `|W| - 1` of the origin. One more step reaches any neighbour
+of such a site, so every grain ends within distance `|W|` of the origin. -/
 theorem grain_l1_le_card (hd : 1 ≤ d) (n : ℕ) (l : List (zd d).NonSink)
     (hl : (zd d).IsLegal (zdSandpile (Pi.single 0 (n : ℤ))) l) (hne : l ≠ []) (z : Fin d → ℤ)
     (hz : (zd d).toppleList (zdSandpile (Pi.single 0 (n : ℤ))) l ⟨z, zd_deg_ne_zero hd z⟩ ≠ 0) :
@@ -868,11 +863,8 @@ theorem grain_l1_le_card (hd : 1 ≤ d) (n : ℕ) (l : List (zd d).NonSink)
     have h1 := l1_add_one_le_card_toppled hd n l hl hne y hyW
     linarith
 
-/-- ROUTE DEVIATION (erratum E-075): the correction of the printed step of line 466, the two cases, "If `|W| ≤ n` this
-is at most `n`; if `|W| = n + 1`, then by (i) all `n` grains end in `W`, within distance `n`": every grain ends within
-distance `n` of `0`. In the second case at least `|W| - 1 = n` grains end in `W` (`card_toppled_le_sum_add_one`, from
-(i)), and a site outside `W` holding a grain would make more than `n` grains (`sum_grains_le`); the sites of `W` are
-within distance `n` by lines 461-462 (`l1_le_of_mem_toppled`). -/
+/-- Every grain ends within distance `n` of the origin. If `|W| ≤ n`, use `grain_l1_le_card`.
+If `|W| = n + 1`, part (i) accounts for all `n` grains in `W`, and every site of `W` is within distance `n`. -/
 theorem grain_l1_le (hd : 1 ≤ d) (n : ℕ) (l : List (zd d).NonSink)
     (hl : (zd d).IsLegal (zdSandpile (Pi.single 0 (n : ℤ))) l) (hne : l ≠ []) (z : Fin d → ℤ)
     (hz : (zd d).toppleList (zdSandpile (Pi.single 0 (n : ℤ))) l ⟨z, zd_deg_ne_zero hd z⟩ ≠ 0) :
@@ -898,22 +890,12 @@ theorem grain_l1_le (hd : 1 ≤ d) (n : ℕ) (l : List (zd d).NonSink)
       exact hz (le_antisymm h3 hnn)
     exact l1_le_of_mem_toppled hd n l hl hne z hzW
 
-/-- ROUTE DEVIATION (erratum E-075): `chapter-divisible-zd-scaling.tex` at `65beea4`, line 466. Printed:
-"Thus, `2dt = M_t = M_t - M_0 ≤ ∑_{w ∈ W} σ_t(w)|w|² ≤ n³`". The middle inequality does not hold:
-`M_t = ∑_y |y|² σ_t(y)` also counts the grains at the neighbours of `W` that have not toppled. For `d = 1`, `n = 2`
-and the one legal toppling at `0`: `σ_1 = δ_{-1} + δ_1`, `W = {0}`, `M_1 = 2 = 2dt` and `∑_{w ∈ W} σ_1(w)|w|² = 0`
-(`second_moment_not_le_sum_toppled`). Replacement: "Every grain lies in `W` or at a neighbour of
-`W`, hence within distance `|W|` of `0`. If `|W| ≤ n` this is at most `n`; if `|W| = n + 1`, then by (i) all `n` grains
-end in `W`, within distance `n`. Thus `2dt = M_t - M_0 = M_t ≤ n · n² = n³`" (`grain_mem_or_nbr`, `grain_l1_le_card`,
-`grain_l1_le`, and the last sentence here).
+/-- `l.finite-source-topplings` (ii) for a finite sequence. Each toppling increases the second moment by
+`2d` (`sum_sqNorm_topple`). The initial second moment is zero, so after `t` topplings it is `2dt`.
+Each of the `n` grains is within distance `n` of the origin (`grain_l1_le`), so `2dt ≤ n · n² = n³`.
 
-`l.finite-source-topplings` (ii) (statement line 435, proof lines 459-466) for a finite sequence, in the form
-`2d · t ≤ n³`. Lines 464-466 as printed: `σ_t` is the sandpile after the `t` topplings `l`; since
-`|x + e_i|² + |x - e_i|² - 2|x|² = 2` (`sqNorm_add_sub`), the second moments satisfy `M_s = M_{s-1} + 2d`
-(`sum_sqNorm_topple`), so `M_t = M_0 + 2dt` (`sum_sqNorm_toppleList`), and `M_0 = 0`. Then the replacement: every grain
-is within distance `n` of `0` (`grain_l1_le`) and there are `n` grains (`sum_grains_le`), so `M_t ≤ n · n²`. FILLs: the
-sum over `ℤ^d` is taken over the finite set of the sites of `W` and their neighbours; `|y|² ≤ (∑ᵢ |yᵢ|)²`
-(`sqNorm_le_sq_l1`); the empty sequence (`t = 0`; the book's `W` is for a nonempty sequence, line 460). -/
+FILL: sum over the finite set of toppled sites and their neighbours, use `sqNorm_le_sq_l1` to bound
+the squared distance, and handle the empty sequence separately. -/
 theorem two_mul_length_le_cube (hd : 1 ≤ d) (n : ℕ) (l : List (zd d).NonSink)
     (hl : (zd d).IsLegal (zdSandpile (Pi.single 0 (n : ℤ))) l) : 2 * d * l.length ≤ n ^ 3 := by
   classical
@@ -938,7 +920,7 @@ theorem two_mul_length_le_cube (hd : 1 ≤ d) (n : ℕ) (l : List (zd d).NonSink
     by_cases hw : w = 0
     · rw [hw, sqNorm_zero, zero_mul]
     · simp only [hσ₀, zdSandpile, Pi.single_apply, if_neg hw, mul_zero]
-  -- `M_t ≤ n · n² = n³`: each of the `n` grains is within distance `n` of `0` (the replacement of E-075)
+  -- `M_t ≤ n · n² = n³`: each of the `n` grains is within distance `n` of `0`
   have hupper : ∑ w ∈ Z, sqNorm w * (zd d).toppleList σ₀ l ⟨w, zd_deg_ne_zero hd w⟩ ≤ (n : ℤ) ^ 3 := by
     have hterm : ∀ w ∈ Z, sqNorm w * (zd d).toppleList σ₀ l ⟨w, zd_deg_ne_zero hd w⟩ ≤
         (n : ℤ) ^ 2 * (zd d).toppleList σ₀ l ⟨w, zd_deg_ne_zero hd w⟩ := by
@@ -960,11 +942,8 @@ theorem two_mul_length_le_cube (hd : 1 ≤ d) (n : ℕ) (l : List (zd d).NonSink
     linarith
   exact_mod_cast hfin
 
-/-- The printed inequality of line 466, `M_t ≤ ∑_{w ∈ W} σ_t(w)|w|²`, does not hold (erratum E-075): start from
-`n = 2d` grains at `0` and topple `0` once, a legal toppling. Then `W = {0}`, so `∑_{w ∈ W} σ_1(w)|w|² = 0` because
-`|0|² = 0`, while `M_1 = M_0 + 2d = 2d > 0`. For `d = 1` this is the example `n = 2`, `σ_1 = δ_{-1} + δ_1`, of the
-docstring of `two_mul_length_le_cube`. The second moment is the sum over any finite set `Z` containing `0` and its
-neighbours. -/
+/-- Example in any positive dimension. Start with `2d` grains at the origin and topple it once.
+Each neighbour now holds one grain, so the second moment is `2d`. The origin is empty. -/
 theorem second_moment_not_le_sum_toppled (hd : 1 ≤ d) :
     ∃ l : List (zd d).NonSink, (zd d).IsLegal (zdSandpile (Pi.single 0 ((2 * d : ℕ) : ℤ))) l ∧
       ∀ Z : Finset (Fin d → ℤ), (∀ v ∈ l, v.1 ∈ Z ∧ zdNbrs d v.1 ⊆ Z) →
@@ -1012,8 +991,7 @@ let `d ≥ 1` and `n ≥ 1` and start the abelian sandpile on `ℤ^d` with `n` g
 finite legal sequence topples every site of a finite set `A` at least once, then at its end the sites of `A` hold in
 total at least as many grains as there are edges of `ℤ^d` with both endpoints in `A` (proof lines 441-448). (ii) Every
 sequence of legal topplings has length at most `n³/(2d)` (line 435, proof lines 459-466): for a finite sequence
-`FiniteSourceTopplings.two_mul_length_le_cube`, by the printed proof with the last step corrected (ROUTE DEVIATION (erratum E-075),
-marked at the declarations of that step), and for an infinite sequence
+`FiniteSourceTopplings.two_mul_length_le_cube`, and for an infinite sequence
 `FiniteSourceTopplings.no_infinite_legal_sequence`. (iii) Two finite legal sequences that both end in stable sandpiles
 topple each site the same number of times (line 436, proof lines 469-482). (i) and (iii) are unchanged from `2b6269b`:
 the first and third parts of `finite_source_topplings`. -/

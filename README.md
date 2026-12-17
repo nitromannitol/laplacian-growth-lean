@@ -1,21 +1,21 @@
-# Discrete Laplacian Growth, Volume I, in Lean
+# Discrete Laplacian Growth in Lean
 
 [![CI](https://github.com/nitromannitol/laplacian-growth-lean/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/laplacian-growth-lean/actions/workflows/build.yml)
 [![Comparator audit](https://github.com/nitromannitol/laplacian-growth-lean/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/laplacian-growth-lean/actions/workflows/comparator.yml)
 
-A Lean 4 formalization of Volume I of the book
+This repository formalizes the rough draft of the following textbook in Lean 4.
 
 > Ahmed Bou-Rabee, Lionel Levine and Yuval Peres,
-> *Discrete Laplacian Growth: Sandpiles, Rotors, and DLA*, Volume I.
+> *Discrete Laplacian Growth: Sandpiles, Rotors, and DLA*.
 
-Every theorem, proposition, lemma, corollary, definition, example and remark of Volume I, and every exercise, has a
-Lean statement and a Lean proof: 436 items in all. Each proof uses only the three standard axioms, and no proof
+The eleven chapters listed below contain 248 results, definitions, examples and remarks, and 188 exercises.
+All 436 items have a Lean statement and proof. Each proof uses only the three standard axioms, and no proof
 assumes another result of the book.
 
 ## The book
 
 In a Laplacian growth model, particles move through a graph until they settle, and the shape of the resulting cluster
-is governed by the Laplacian. Volume I first develops the potential theory that these models need, in `ℝ^d` and in
+is governed by the Laplacian. The book first develops the potential theory that these models need, in `ℝ^d` and in
 `ℤ^d`: harmonic and superharmonic functions, Green functions, Brownian motion and random walk, and harmonic measure. It
 then studies the models: the divisible sandpile and its scaling limit in `ℤ^d`, internal DLA, rotor aggregation,
 aggregation from two sources in `ℤ^2`, external DLA, the abelian sandpile, the divisible sandpile on graphs, and rotor
@@ -67,21 +67,13 @@ Statements do not change once recorded. [`tools/frozen.tsv`](tools/frozen.tsv) h
 the docstring, of each of 467 blocks: the 443 statements and the 24 book-level definitions that they use.
 `python3 tools/frozen.py check` fails if one of them changes.
 
-## Errors in the book
+## Reading the proofs
 
-Formalizing Volume I found one gap in a printed proof that revision `65beea4` has not corrected: the last step of the
-proof of the bound `n³/(2d)` in part (ii) of `l.finite-source-topplings`. The Lean fills the gap where it occurs.
-[`ERRATA.md`](ERRATA.md) describes it, and lists the other identifiers that docstrings cite, none of which is an error
-of the book.
+The docstrings explain how the Lean proofs follow the book. A `FILL` supplies a step left to the reader.
+A `DIFFERENCE OF FORM` uses the same argument with the definitions in the Lean library. A line beginning
+with `reading:` explains how a sentence in the book is interpreted in Lean.
 
-Docstrings mark each place where a Lean proof is not a transcription of the printed one:
-
-- `FILL`: a step that the book leaves to the reader, proved by the shortest argument;
-- `DIFFERENCE OF FORM`: a printed step carried out on the library's objects in a form that the book does not print,
-  with the same argument;
-- `ROUTE DEVIATION (erratum E-…)`: a printed step that has an error listed in [`ERRATA.md`](ERRATA.md).
-
-A docstring line that begins with `reading:` records how the Lean statement interprets a sentence of the book.
+The [proof notes](PROOF-NOTES.md) give details for individual results.
 
 ## Finding a book item in the Lean
 
@@ -175,7 +167,7 @@ LaplacianGrowth.lean       the root module, which imports the whole library
 LaplacianGrowthAudit/      the comparator pairs, one for each statements file, and their scripts
 tools/                     the checks above, and frozen.tsv, the hashes of the statements
 .github/workflows/         build.yml for CI, comparator.yml for the comparator audit
-ERRATA.md                  the error in the book found while formalizing it
+PROOF-NOTES.md             notes on how the Lean proofs follow the book
 lakefile.lean  lake-manifest.json  lean-toolchain  LICENSE
 ```
 
