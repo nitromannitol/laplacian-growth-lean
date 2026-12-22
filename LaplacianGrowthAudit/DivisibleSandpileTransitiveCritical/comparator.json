@@ -1,0 +1,17 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleSandpileTransitiveCritical.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleSandpileTransitiveCritical.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleSandpileTransitiveCritical.t_divsand_transitive_critical",
+    "LaplacianGrowthAudit.DivisibleSandpileTransitiveCritical.t_divsand_transitive_critical_constant_one",
+    "LaplacianGrowthAudit.DivisibleSandpileTransitiveCritical.t_divsand_transitive_critical_invariant_ergodic",
+    "LaplacianGrowthAudit.DivisibleSandpileTransitiveCritical.t_divsand_transitive_critical_satisfiable"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

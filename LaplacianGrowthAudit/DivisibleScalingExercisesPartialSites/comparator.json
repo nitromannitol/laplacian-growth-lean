@@ -1,0 +1,22 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.DivisibleScalingExercisesPartialSites.Challenge",
+  "solution_module": "LaplacianGrowthAudit.DivisibleScalingExercisesPartialSites.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.DivisibleScalingExercisesPartialSites.x_no_partial_sites_new_a",
+    "LaplacianGrowthAudit.DivisibleScalingExercisesPartialSites.x_no_partial_sites_new_a_small",
+    "LaplacianGrowthAudit.DivisibleScalingExercisesPartialSites.x_no_partial_sites_new_b",
+    "LaplacianGrowthAudit.DivisibleScalingExercisesPartialSites.x_no_partial_sites_new_b_count",
+    "LaplacianGrowthAudit.DivisibleScalingExercisesPartialSites.x_no_partial_sites_new_c",
+    "LaplacianGrowthAudit.DivisibleScalingExercisesPartialSites.x_no_partial_sites_new_c_count",
+    "LaplacianGrowthAudit.DivisibleScalingExercisesPartialSites.x_no_partial_sites_new_c_odometer",
+    "LaplacianGrowthAudit.DivisibleScalingExercisesPartialSites.x_no_partial_sites_new_finite",
+    "LaplacianGrowthAudit.DivisibleScalingExercisesPartialSites.x_no_partial_sites_new_sequences"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

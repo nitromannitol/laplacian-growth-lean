@@ -47,3 +47,27 @@ Line numbers refer to revision `65beea4` unless otherwise indicated.
 - E-073: `x.planardualiso` (solutions): form: the circulation along closed walks of the dual, for the plane graph given with its dual; the solution's topological step (a simple closed dual walk separates the vertices of `G`) enters through the field `dual_cycle` of the statement's plane-dual structure (every circulation of the dual is a difference of a function on `G`), since no plane embedding exists in the library.
 - E-074: `t.divsand-bounded-degree` (`chapter-divisible-sandpile.tex`): form: the martingale of revealed masses.
 - E-076: `p.finvol` (`chapter-divisible-sandpile.tex`): form: eq:voltageidentity at the bounded times `τ_{A^c} ∧ n` and a limit (stopping times are `ℕ`-valued on every path).
+
+## Proposed additions of December 2026
+
+**Point sources with no partially filled sites** (`x.no-partial-sites-new`; `LaplacianGrowth/Divisible/PartialSites/`).
+For `m ≤ 2d+1` the odometer is found in closed form, and for `m = 2d²+d+1` a given function is checked to be the
+odometer by uniqueness of the finitely supported solution of the odometer conditions. For `m > 2d+1` take, among the
+sites with positive odometer, one that is extremal in a signed coordinate direction and then in a second coordinate. The
+next site in the first direction receives mass from that site only, and its final mass lies strictly between `0` and `1`.
+The `2d` signed directions give `2d` sites.
+
+**Explosion at mean one** (`t.divsand-transitive-critical`; `LaplacianGrowth/Divisible/CriticalExplosion/`). Suppose that
+the configuration stabilizes with positive probability. By ergodicity it does so almost surely, and by `p.cden` the final
+masses are all `1`. Take two independent copies `σ` and `τ`. Every configuration equal to `τ` on a finite set and to `σ`
+elsewhere also has the law of `σ`; comparing their odometers along an exhaustion shows that `1 + (σ − τ)_+`
+stabilizes. These masses are i.i.d. with mean above `1`, which contradicts `p.notstab`.
+
+Credit. The step of resampling masses and comparing two configurations that both stabilize to `1` is the idea of
+Lemma 4.4 of Levine, Murugan, Peres and Ugurcan (*The divisible sandpile at critical density*, arXiv:1501.07258),
+extended from one vertex to all vertices. The fact that a stabilizing configuration of mean `1` stabilizes to the
+constant `1` is also theirs. Earlier results on explosion at mean one: the same paper (finite positive variance; and
+every law on recurrent vertex-transitive graphs), Cipriani, Hazra and Ruszel (arXiv:1610.09863; symmetric heavy
+tails), and Bou-Rabee, Peres and Sava-Huss (arXiv:2604.13968; bounded degree, with finite positive variance or a
+symmetric law). The theorem here covers every integrable law of mean `1` that is not constant, including transient
+graphs, infinite variance and laws that are not symmetric, for vertex-transitive graphs only.
