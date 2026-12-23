@@ -480,3 +480,5 @@ x_no_partial_sites_new_finite	36298cd2f7ada395	DivisibleScalingExercisesPartialS
 x_no_partial_sites_new_sequences	8b6f3e752cfc7909	DivisibleScalingExercisesPartialSites.lean
 c_rotor_north_settling	bea08d93b5f59975	RotorNorth.lean
 t_rotor_north	c468c1a317f5f04c	RotorNorth.lean
+c_idla_log_as	ff315c416f711def	IDLALog.lean
+t_idla_log	f08d3ec1e16451fc	IDLALog.lean

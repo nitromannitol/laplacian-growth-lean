@@ -85,3 +85,18 @@ satisfies an equation in the plane whose only solution has no radial error. The 
 from the fact that releasing the particles one at a time gives nested aggregates that grow by one site. No theorem from
 the literature is assumed.
 
+**Logarithmic fluctuations of internal DLA** (`t.idla-log`, `c.idla-log-as`; `LaplacianGrowth/Growth/IDLA/Log/`). The
+statements are those of the temporary chapter, which the authors have not yet checked. The theorem is known (Jerison,
+Levine and Sheffield; Asselah and Gaudillière); only the proof is new, and its text has not been refereed. The basic
+tool is a product over the sites where the particles settle: for a function `f` that is superharmonic on a finite set,
+the product of `f(Y)/f(0)` over these sites has mean at most one. To bound the inner error one takes `f` to be one minus
+a small multiple of the Green function of a ball with its pole at a given site, and the product is large when that site
+stays vacant. For the outer error the particles that leave the ball of radius `r + m` are paused, and one has to show
+that with high probability none is. At a first pause, at a site `z`, there are three cases: some site of the inner ball
+is vacant, the cluster has few sites near `z`, or it has many there. The first case is the inner bound. The second is a
+thin tentacle: in a thinly occupied cube one finds sparsely occupied shells, a walk that reaches such a shell has a
+small chance to cross it without leaving the occupied sites, and a product of weights for these trials shows that the
+particles rarely reach the middle of the cube while the cube stays thin. In the third case the product with `f` one plus
+a small multiple of the Green function, with the pole just beyond `z`, is exponentially large. A sum over the sites `z`
+gives the bound, and the Borel–Cantelli lemma gives the almost sure statement. No theorem from the literature is
+assumed.

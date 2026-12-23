@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LaplacianGrowthAudit.IDLALog.Challenge",
+  "solution_module": "LaplacianGrowthAudit.IDLALog.Solution",
+  "theorem_names": [
+    "LaplacianGrowthAudit.IDLALog.c_idla_log_as",
+    "LaplacianGrowthAudit.IDLALog.t_idla_log"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
