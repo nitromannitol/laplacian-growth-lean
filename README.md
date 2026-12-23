@@ -22,8 +22,8 @@ aggregation from two sources in `ℤ^2`, external DLA, the abelian sandpile, the
 walk. The book proves its results from first principles, except for a few standard facts that it cites, such as a
 consequence of the Jordan curve theorem.
 
-The LaTeX source of the book is not public. Book line numbers in the Lean files refer to its revision `65beea4`. A few
-docstrings that record an earlier form of a statement cite the earlier revisions `202e94f`, `e62dbdb` and `2b6269b`.
+The LaTeX source of the book is not public. [`CONTRIBUTING.md`](CONTRIBUTING.md) says which revision of it the line
+numbers in the Lean files refer to.
 
 ## What is proved
 
@@ -45,22 +45,40 @@ docstrings that record an earlier form of a statement cite the earlier revisions
 The 248 body items are 132 lemmas, 38 theorems, 28 propositions, 20 corollaries, 16 definitions, 11 examples and 3
 remarks.
 
-### Proposed additions of December 2026
+### Proposed additions
 
 These results are not among the items counted above.
 
-- `x.no-partial-sites-new` (`chapter-divisible-zd-scaling.tex`): the point sources of the divisible sandpile in `ℤ^d`,
-  `d ≥ 2`, that leave no partially filled site, and at least `2d` such sites when the mass is above `2d+1`.
-- `t.divsand-transitive-critical` (`chapter-divisible-sandpile.tex`): i.i.d. masses of mean `1`, not constant, do not
-  stabilize on an infinite connected vertex-transitive graph.
-- `t.rotor-north` and `c.rotor-north-settling` (`chapter-rotor-north-temporary.tex`, not yet checked by the authors):
-  rotor aggregation in `ℤ^2` with all rotors initially North has radial error bounded by a constant, and each particle
-  settles within a constant of the circle. The Lean proof takes another route than the chapter (see the proof notes).
-- `t.idla-log` and `c.idla-log-as` (`chapter-idla-log-temporary.tex`, not yet checked by the authors): the internal DLA
-  cluster in `ℤ^d`, `d ≥ 2`, differs from the ball of radius `r` of the same volume only within distance `K log r` of
-  its boundary when `d = 2`, and `K √(log r)` when `d ≥ 3`, with probability at least `1 - r^{-p}` (`K` depending on `d`
-  and `p`), and almost surely for all large clusters. The theorem is known (Jerison, Levine and Sheffield; Asselah and
-  Gaudillière); only the proof is new, and its text has not been refereed.
+**Point sources without partially filled sites** (`x.no-partial-sites-new`). In the divisible sandpile on `ℤ^d`, `d ≥ 2`,
+a site holds mass at most `1` and passes any excess in equal parts to its neighbours. Start with mass `m > 0` at the
+origin and topple in any order that visits every site infinitely often. A site is *partially filled* if its final mass is
+neither `0` nor `1`.
+
+- No site is partially filled if and only if `m = 1` or `m = 2d + 1`.
+- If `m > 2d + 1`, at least `2d` sites are partially filled.
+- If `m = 2d² + d + 1`, the partially filled sites are exactly the `2d` sites `±2e_i`.
+
+**Explosion at mean one** (`t.divsand-transitive-critical`). Let `G` be an infinite, connected, locally finite, simple,
+undirected, vertex-transitive graph. Let the masses of the sites be independent with a common law that is integrable, has
+mean `1` and is not constant. Then the probability that the configuration stabilizes is `0`.
+
+**Rotor aggregation with all rotors North** (`t.rotor-north`, `c.rotor-north-settling`;
+`chapter-rotor-north-temporary.tex`, not yet checked by the authors). In `ℤ^2`, with rotors that turn clockwise and all
+point North at the start, and with `n` particles released at the origin, let `A_n` be the occupied set and `r = √(n/π)`.
+There is a constant `C` such that for every `n ≥ 1` each site with `|x| < r − C` has emitted a particle, and `A_n` is
+contained in `{|x| < r + C}`. Moreover the `j`-th particle stops at a site `x_j` with `||x_j| − √(j/π)| ≤ C + 1`, for
+every `j ≥ 1`. The Lean proof takes another route than the chapter (see the proof notes).
+
+**Logarithmic fluctuations of internal DLA** (`t.idla-log`, `c.idla-log-as`; `chapter-idla-log-temporary.tex`, not yet
+checked by the authors). Let `A_n` be the internal DLA cluster of `n` particles started at the origin of `ℤ^d`, `d ≥ 2`,
+let `r` be the radius of the ball of volume `n` in `ℝ^d`, and let `B_s = {y ∈ ℤ^d : |y| < s}`. Put
+`m = K log r` if `d = 2` and `m = K √(log r)` if `d ≥ 3`.
+
+- For every `p > 0` there are `K > 0` and `n₀`, depending only on `d` and `p`, such that for every `n ≥ n₀` the inclusions
+  `B_{r−m} ⊆ A_n ⊆ B_{r+m}` hold with probability at least `1 − r^{−p}`.
+- There is `K > 0`, depending only on `d`, such that almost surely both inclusions hold for all large `n`.
+
+The theorem is due to Jerison, Levine and Sheffield and to Asselah and Gaudillière. The chapter gives a different proof.
 
 The statement of each item is a `def <name> : Prop` in
 [`LaplacianGrowth/Book/Statements/`](LaplacianGrowth/Book/Statements/), and its proof is a theorem
@@ -120,7 +138,7 @@ unlabelled definition of lower semicontinuity, at line 125 of `chapter-continuou
   as the type of a theorem, and proves it by an intentional `sorry`; the matching solution proves it from the library.
   [leanprover/comparator](https://github.com/leanprover/comparator) checks that the Book theorems prove exactly these
   statements, with every definition they mention unchanged and only the standard axioms, and it replays the proofs
-  through the Lean kernel and through nanoda, an independent implementation of the Lean kernel. Building
+  through the Lean kernel and through nanoda, another implementation of the Lean kernel. Building
   `LaplacianGrowthAudit` therefore prints one `declaration uses 'sorry'` warning for each of the 460 challenge
   theorems. The design is described in [`LaplacianGrowthAudit/README.md`](LaplacianGrowthAudit/README.md) and
   [`LaplacianGrowthAudit/DESIGN.md`](LaplacianGrowthAudit/DESIGN.md).
