@@ -16,7 +16,7 @@ For every pair and every theorem in its `comparator.json`, comparator checks tha
 - the exported solution, proofs included, is accepted by the Lean kernel (replay from an empty environment) and by
   nanoda.
 
-The pairs cover all 480 frozen records of [`tools/frozen.tsv`](../tools/frozen.tsv): the 456
+The pairs cover all 482 frozen records of [`tools/frozen.tsv`](../tools/frozen.tsv): the 458
 statements are the challenge theorems, and the 24 Book-level definitions are compared inside the closures of the
 statements that use them.
 

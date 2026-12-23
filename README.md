@@ -47,12 +47,15 @@ remarks.
 
 ### Proposed additions of December 2026
 
-These two results are not among the items counted above.
+These results are not among the items counted above.
 
 - `x.no-partial-sites-new` (`chapter-divisible-zd-scaling.tex`): the point sources of the divisible sandpile in `ℤ^d`,
   `d ≥ 2`, that leave no partially filled site, and at least `2d` such sites when the mass is above `2d+1`.
 - `t.divsand-transitive-critical` (`chapter-divisible-sandpile.tex`): i.i.d. masses of mean `1`, not constant, do not
   stabilize on an infinite connected vertex-transitive graph.
+- `t.rotor-north` and `c.rotor-north-settling` (`chapter-rotor-north-temporary.tex`, not yet checked by the authors):
+  rotor aggregation in `ℤ^2` with all rotors initially North has radial error bounded by a constant, and each particle
+  settles within a constant of the circle. The Lean proof takes another route than the chapter (see the proof notes).
 
 The statement of each item is a `def <name> : Prop` in
 [`LaplacianGrowth/Book/Statements/`](LaplacianGrowth/Book/Statements/), and its proof is a theorem
@@ -62,10 +65,10 @@ the book's definition, and the proof unfolds the library's declarations. Every o
 step by step and in the book's order, with the lemmas that the book cites, except for the few items that the book does
 not prove.
 
-The statement files hold 456 statements, each proved by a theorem of the same name. They are the statements of the 436
+The statement files hold 458 statements, each proved by a theorem of the same name. They are the statements of the 436
 items, except that the examples `E.poisson` and `E.poisson2` share one statement, together with:
 
-- thirteen statements for the two proposed additions;
+- fifteen statements for the proposed additions;
 - the earlier forms of six corrected statements, kept beside their successors `<name>_v2`, which state the book items;
 - part (a) of the two-part exercise `x.reduced-laplacian-positive-definite`, whose part (b) is the item;
 - the equivalence `bridge_isMVHarmonicOn_iff_isHarmonicR` of the two definitions of a harmonic function in `ℝ^d`.
@@ -74,7 +77,7 @@ The item `l.lemma-toppling-inf-often-criteria` is stated only as `l_lemma_toppli
 directories also hold eleven lemmas about the book-level definitions that are not results of the book.
 
 Statements do not change once recorded. [`tools/frozen.tsv`](tools/frozen.tsv) holds a hash of the Lean text, without
-the docstring, of each of 480 blocks: the 456 statements and the 24 book-level definitions that they use.
+the docstring, of each of 482 blocks: the 458 statements and the 24 book-level definitions that they use.
 `python3 tools/frozen.py check` fails if one of them changes.
 
 ## Reading the proofs
@@ -90,7 +93,7 @@ The [proof notes](PROOF-NOTES.md) give details for individual results.
 The Lean name of a labelled item is usually its `\label` with `.`, `-` and `:` replaced by `_`: `t.IDLAinner` is
 `t_IDLAinner`, and `x.finite-toppling-support` is `x_finite_toppling_support`.
 
-- The statement is in one of the 96 files `LaplacianGrowth/Book/Statements/<Stem>.lean`, grouped by chapter and topic.
+- The statement is in one of the 97 files `LaplacianGrowth/Book/Statements/<Stem>.lean`, grouped by chapter and topic.
   Its docstring begins with the book label and the book lines of the statement.
 - The proof is under `LaplacianGrowth/Book/`, in one directory per chapter. Both potential theory chapters are in
   `Potential/`, and most definitions are in `Definitions/`. The docstrings of the proofs cite the book lines of the
@@ -107,18 +110,18 @@ unlabelled definition of lower semicontinuity, at line 125 of `chapter-continuou
   [`LaplacianGrowth/`](LaplacianGrowth/), and the CI build fails on any warning.
 - **Standard axioms only.** [`tools/axioms.py`](tools/axioms.py) prints the axioms of every theorem and lemma of the
   library, and fails on any axiom other than `propext`, `Classical.choice` and `Quot.sound`.
-- **Independent check of the statements.** [`LaplacianGrowthAudit/`](LaplacianGrowthAudit/) holds 96 comparator
+- **Independent check of the statements.** [`LaplacianGrowthAudit/`](LaplacianGrowthAudit/) holds 97 comparator
   pairs, one for each statements file. A challenge imports its statements file, states every statement of that file
   as the type of a theorem, and proves it by an intentional `sorry`; the matching solution proves it from the library.
   [leanprover/comparator](https://github.com/leanprover/comparator) checks that the Book theorems prove exactly these
   statements, with every definition they mention unchanged and only the standard axioms, and it replays the proofs
   through the Lean kernel and through nanoda, an independent implementation of the Lean kernel. Building
-  `LaplacianGrowthAudit` therefore prints one `declaration uses 'sorry'` warning for each of the 456 challenge
+  `LaplacianGrowthAudit` therefore prints one `declaration uses 'sorry'` warning for each of the 458 challenge
   theorems. The design is described in [`LaplacianGrowthAudit/README.md`](LaplacianGrowthAudit/README.md) and
   [`LaplacianGrowthAudit/DESIGN.md`](LaplacianGrowthAudit/DESIGN.md).
 - **Continuous integration.** The **CI** workflow builds the library, runs the first four checks below, and checks
   that no library file imports `Book`; it does not run on changes to documentation alone. The **Comparator audit**
-  workflow runs the last two checks and the comparator on all 96 pairs. It is started by hand and takes several hours
+  workflow runs the last two checks and the comparator on all 97 pairs. It is started by hand and takes several hours
   over eight jobs, so its badge can refer to an earlier commit than the CI badge.
 
 ## Building

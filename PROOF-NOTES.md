@@ -71,3 +71,17 @@ every law on recurrent vertex-transitive graphs), Cipriani, Hazra and Ruszel (ar
 tails), and Bou-Rabee, Peres and Sava-Huss (arXiv:2604.13968; bounded degree, with finite positive variance or a
 symmetric law). The theorem here covers every integrable law of mean `1` that is not constant, including transient
 graphs, infinite variance and laws that are not symmetric, for vertex-transitive graphs only.
+
+**Rotor aggregation with all rotors initially North** (`t.rotor-north`, `c.rotor-north-settling`;
+`LaplacianGrowth/Rotor/Aligned/`). The statements are those of the temporary chapter, which the authors have not yet
+checked. The Lean proof does not follow the chapter's proof. Let `D` be the largest radial error for `n` particles. The
+number of departures, divided by four, is compared with the solution of the obstacle problem for the disk; the
+difference solves a Laplace equation whose right-hand side is the divergence of a bounded field. This field averages
+out near the circle: the average is computed for periodic patterns of rotors and carried over to the aggregate by an
+energy inequality, which uses that the net flows are integers and that the last rotors form no cycle. So the difference
+is close to an affine function on every scale, and the sum of the changes of the slope over all scales is bounded. If
+`D` were unbounded, the aggregates near a point of largest error, rescaled by `D`, would have a limit; the limit
+satisfies an equation in the plane whose only solution has no radial error. The corollary follows from the theorem and
+from the fact that releasing the particles one at a time gives nested aggregates that grow by one site. No theorem from
+the literature is assumed.
+

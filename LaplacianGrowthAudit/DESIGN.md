@@ -28,10 +28,10 @@ what it would write, if a frozen `Prop` statement has no Book theorem, or if a B
 not frozen. It prints the coverage:
 
 ```
-pairs: OK 96 pairs, 456 theorems; 480 frozen records (456 statements proved by Book theorems, 24 Book-level definitions)
+pairs: OK 97 pairs, 458 theorems; 482 frozen records (458 statements proved by Book theorems, 24 Book-level definitions)
 ```
 
-The 480 frozen records are the 456 statements, all of them challenge theorems, and 24 Book-level definitions (the
+The 482 frozen records are the 458 statements, all of them challenge theorems, and 24 Book-level definitions (the
 `def` and `abbrev` blocks of the Statements files that the statements use, such as `completeDigraph3` or
 `homogeneousPolys`). The definitions are not theorems; they are checked as part of the dependency closure of the
 statements that use them (below).
@@ -50,12 +50,12 @@ every Book proof and of everything it uses down to the Lean core.
 ## Why the challenge imports the Statements module
 
 A comparator challenge for a single headline theorem often rebuilds its vocabulary from Mathlib primitives. Here the
-object of trust is the set of all 480 frozen records of a whole book, and these are already written as a separate
+object of trust is the set of all 482 frozen records of a whole book, and these are already written as a separate
 layer: the Statements files contain
 only the frozen statements, the Book-level definitions, seven lemmas about those definitions and one `example` (a sanity check), each statement was checked against the book by a reviewer
 who did not write it (the reviews are not part of this repository), and their bytes are pinned by hash. A challenge that imports a Statements module trusts exactly that file, the
 library definitions it imports, and Mathlib, which is the surface a reader of the formalization checks. Copying the
-library's definition layer into 96 Mathlib-only challenges would duplicate it without adding a check the comparator
+library's definition layer into 97 Mathlib-only challenges would duplicate it without adding a check the comparator
 does not already make: the comparator compares the full closure of each statement, so a solution can neither replace
 a definition nor prove a different statement.
 
@@ -75,7 +75,7 @@ comparator `5756749`, nanoda `6ae1f0c`, landrun `811cfff`, both kernels, on a sh
 | `ContinuousPotential` | 40 | 779 s | `Your solution is okay!` |
 | `Rotor` | 45 | 825 s | `Your solution is okay!` |
 
-At about five to fifteen minutes a pair, the 96 pairs take far longer than one job's time limit (the workflow sets 350
+At about five to fifteen minutes a pair, the 97 pairs take far longer than one job's time limit (the workflow sets 350
 minutes; GitHub's limit is six hours).
 The workflow [`.github/workflows/comparator.yml`](../.github/workflows/comparator.yml) therefore builds the library and
 the pairs once, builds the verification tools once, and runs the pairs in eight parallel jobs, the pairs being split
